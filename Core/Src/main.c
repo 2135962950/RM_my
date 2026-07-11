@@ -30,8 +30,9 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "test_task.h"
-#include "bsp_rc.h"
 #include "Serial.h"
+#include "uart_bsp.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/

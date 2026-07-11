@@ -8,7 +8,7 @@
  * ============================================================
  */
 
-#include "bsp_rc.h"
+#include "uart_bsp.h"
 #include "string.h"
 
 /* ======================== SBUS 协议常量 ======================== */
@@ -238,13 +238,27 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef * huart, uint16_t Size)
  */
 void HAL_UART_ErrorCallback(UART_HandleTypeDef * huart)
 {
+    // if(huart->Instance == UART5)
+    // {
+    //     /**
+    //      * 发生错误后，DMA 接收可能已经停止，
+    //      * 需要重新启动 DMA 接收并清空缓冲区，恢复正常的接收状态
+    //      */
+    //     HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
+    //     memset(rx_buff, 0, BUFF_SIZE);
+    // }
     if(huart->Instance == UART5)
     {
-        /**
-         * 发生错误后，DMA 接收可能已经停止，
-         * 需要重新启动 DMA 接收并清空缓冲区，恢复正常的接收状态
-         */
-        HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
+        // 1. 先中止当前传输（会清除错误标志）
+        HAL_UART_Abort(&huart5);
+        
+        // 2. 清除接收缓冲区
         memset(rx_buff, 0, BUFF_SIZE);
+        
+        // 3. 等待一段时间（防止频繁重启）
+        HAL_Delay(1);
+        
+        // 4. 重新启动 DMA 接收
+        HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
     }
 }

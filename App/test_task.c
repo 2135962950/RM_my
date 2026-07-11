@@ -4,10 +4,9 @@
 #include "key.h"
 #include "Serial.h"
 #include "BMI088driver.h"
-#include "bsp_rc.h"   /* 引入 SBUS 遥控器解析相关定义 */
+#include "uart_bsp.h"   /* 引入 SBUS 遥控器解析相关定义 */
 
-uint8_t data = 0;
-HAL_StatusTypeDef RX_FLAG;
+uint32_t ssy = 0;
 
 int8_t r = 0, g = 0, b = 0;
 
@@ -51,18 +50,14 @@ void StarttestTask(void *argument)
   // HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
   // HAL_UARTEx_ReceiveToIdle_DMA(&huart8, rx_buff, BUFF_SIZE);
 
+    
+  // HAL_StatusTypeDef ret = HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
 
- // 在这里设断点，看 ret 的值：
- // HAL_OK(0x00) = 正常
- // HAL_ERROR(0x01) = 错误
- // HAL_BUSY(0x02) = 忙碌
- // HAL_TIMEOUT(0x03) = 超时
-
-
+      
   for(;;)
   { 
 
-
+    ssy++;
 
     /*ws2812测试代码*/
       // WS2812_Ctrl(r, g, b);
@@ -106,12 +101,10 @@ void StarttestTask(void *argument)
     // }
     
 
-    // //串口测试代码
+    //串口测试代码
     // Serial_Printf("Hello, World!\r\n");
-    // osDelay(10);
-    // HAL_UART_Receive(&huart7, &data, 1, 1000);
-    // Serial_Printf("%d\r\n",data);
-    // osDelay(10);
+    // Serial_Printf("%d",Serial_RxData);
+    // osDelay(500);
     
 
     // //IMU测试代码

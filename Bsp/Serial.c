@@ -88,7 +88,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 
 		Serial_RxData = 22;  // 临时：强制写一个固定值
         Serial_RxFlag = 1;
-
+		
 		// 重新开启下一次接收中断
 		HAL_UART_Receive_IT(&UARTPORT, &Serial_RxData, 1);
 	}
