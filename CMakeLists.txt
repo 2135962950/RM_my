@@ -54,6 +54,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Bsp/BMI088driver.c
     Bsp/BMI088Middleware.c
     Bsp/uart_bsp.c
+    Bsp/bsp_can.c
 
 
     App/test_task.c
