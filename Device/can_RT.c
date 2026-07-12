@@ -33,17 +33,6 @@ DM_motor_measure_t DM_motor[4]; //DM-J4310电机反馈数据(已解析)
 	    (ptr)->T_Rotor = (float)(data[7]);\
     }
 
-//     //DM-J4310电机反馈帧解析	(无映射版)
-// #define get_DM_motor_measure(ptr, data)\
-//     {\
-//         (ptr)->ID = data[0] & 0x0F;\
-//         (ptr)->ERR = (data[0] >> 4) & 0x0F;\
-//         (ptr)->POS = (int16_t) ( data[1] << 8 | data[2]);\
-//         (ptr)->VEL = (int16_t) ( (data [3] << 4) | (data[4]>>4) & 0x0F);\
-//         (ptr)->TOR = ((data[4] & 0x0F) << 8) | data[5];\
-// 		(ptr)->T_MOS = data[6];\
-// 		(ptr)->T_Rotor = data[7];\
-//     }
 
 //接收反馈数据
 void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t Rxfifo0ITs)
@@ -161,10 +150,39 @@ void DM_Motor_speed_control(FDCAN_TxFrame_TypeDef *TxFrame , DM_can_id_e id , fl
     HAL_FDCAN_AddMessageToTxFifoQ(TxFrame->hcan, &TxFrame->Header, data);
 }
 
+
+
+//达秒电机MIT控制模式(数据解析有问题 重新写)
+void DM_Motor_MIT_control(FDCAN_TxFrame_TypeDef *TxFrame , DM_can_id_e id , float pos, float vel,float kp, float kd, float tor)
+{
+	uint8_t data[8];
+	uint16_t pos_tmp,vel_tmp,kp_tmp,kd_tmp,tor_tmp;
+
+	TxFrame->Header.Identifier = id + DM_MODE_MIT;
+    TxFrame->Header.DataLength = 8;
+
+	pos_tmp = float_to_uint(pos, POS_MAX, POS_MAX, 16);
+	vel_tmp = float_to_uint(vel, VEL_MAX, VEL_MAX, 12);
+	tor_tmp = float_to_uint(tor, TOR_MAX, TOR_MAX, 12);
+	kp_tmp  = float_to_uint(kp,  KP_MIN, KP_MAX, 12);
+	kd_tmp  = float_to_uint(kd,  KD_MIN, KD_MAX, 12);
+
+	data[0] = (pos_tmp >> 8);
+	data[1] = pos_tmp;
+	data[2] = (vel_tmp >> 4);
+	data[3] = ((vel_tmp&0xF)<<4)|(kp_tmp>>8);
+	data[4] = kp_tmp;
+	data[5] = (kd_tmp >> 4);
+	data[6] = ((kd_tmp&0xF)<<4)|(tor_tmp>>8);
+	data[7] = tor_tmp;
+	
+    HAL_FDCAN_AddMessageToTxFifoQ(TxFrame->hcan, &TxFrame->Header, data);
+}
+
+
 //大疆电机控制
 void DJ_Motor_control(FDCAN_TxFrame_TypeDef *TxFrame ,DJ_can_id_e id ,int16_t DJ_motor_speed[4])
 {
-    uint8_t data[8];
     TxFrame->Header.Identifier = id;
     TxFrame->Header.DataLength = 8;
 
@@ -180,6 +198,7 @@ void DJ_Motor_control(FDCAN_TxFrame_TypeDef *TxFrame ,DJ_can_id_e id ,int16_t DJ
     HAL_FDCAN_AddMessageToTxFifoQ(TxFrame->hcan, &TxFrame->Header, TxFrame->Data);
     
 }
+
 
 
 /**

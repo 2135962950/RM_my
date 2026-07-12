@@ -67,10 +67,8 @@ void StarttestTask(void *argument)
 
   can_filter_init(); //CAN初始化
 
-  // DM_Motor_Enable(&hfdcan1TxFrame , DM_MODE_SPD , DM_CAN_ID_M1);//达秒电机使能
+  DM_Motor_Enable(&hfdcan1TxFrame , DM_MODE_MIT , DM_CAN_ID_M1);//达秒电机使能
       
-
-  // ret_1 = HAL_FDCAN_ActivateNotification(&hfdcan2, FDCAN_IT_RX_FIFO0_NEW_MESSAGE, 0);
 
 
   for(;;)
@@ -78,14 +76,20 @@ void StarttestTask(void *argument)
 
     ssy++;
 
-    DJ_Motor_control(&hfdcan2TxFrame, DJ_CHASSIS_ALL_ID , speed);   //底盘电机
+
+    // //遥控控制大疆电机
+    // DJ_Motor_control(&hfdcan2TxFrame, DJ_CHASSIS_ALL_ID , speed);   //底盘电机
     // DJ_Motor_control(&hfdcan2TxFrame, DJ_GIMBAL_ALL_ID , speed);       //云台电机
-    osDelay(2);
+    // osDelay(2);
 
 
-    // //遥控控制达秒电机
+    // // //遥控控制达秒电机
+    //速度模式控制
     // DM_Motor_speed_control(&hfdcan1TxFrame, DM_CAN_ID_M1, speed[0]);
     // osDelay(1);
+    //MIT模式控制
+    DM_Motor_MIT_control(&hfdcan1TxFrame , DM_CAN_ID_M1, 2, 1.00 , 5.00, 1.0 , 0); ///////数据解析有问题
+    osDelay(1);
 
     /*ws2812测试代码*/
     // WS2812_Ctrl(r, g, b);
@@ -145,6 +149,7 @@ void HAL_TIM_23(void)
     {
       counter = 0;
       speed[0] = (remoter1.ch3) * 10;
+      speed[1] = (remoter1.ch2) ;
       if(speed[0] > 5000)
       {
         speed[0] = 5000;

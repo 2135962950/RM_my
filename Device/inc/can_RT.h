@@ -3,10 +3,16 @@
 
 #include "bsp_can.h"
 
-//电机反馈值映射范围
-#define POS_MAX 180.0f         //位置范围
-#define VEL_MAX 100.0f         //速度范围
-#define TOR_MAX 10000.0f    //扭矩范围
+//电机 反馈/MIT控制 值映射范围
+#define POS_MAX 3.141593         //位置范围
+#define VEL_MAX 30              //速度范围
+#define TOR_MAX 10              //扭矩范围
+
+//MIT控制值KP KD 范围
+#define KP_MIN 0
+#define KP_MAX 500
+#define KD_MIN 0
+#define KD_MAX 5
 
 
 /* CAN send and receive ID */
@@ -97,7 +103,10 @@ float uint_to_float(int x_int, float x_min, float x_max, int bits);
 void DM_Motor_Enable(FDCAN_TxFrame_TypeDef *TxFrame ,DM_control_mode_e mode , DM_can_id_e id);
 void DM_Motor_Disable(FDCAN_TxFrame_TypeDef *TxFrame ,DM_control_mode_e mode , DM_can_id_e id);
 void DM_Motor_speed_control(FDCAN_TxFrame_TypeDef *TxFrame , DM_can_id_e id , float target_speed );
+void DM_Motor_MIT_control(FDCAN_TxFrame_TypeDef *TxFrame , DM_can_id_e id , float pos, float vel,float kp, float kd, float tor);
+
 void DJ_Motor_control(FDCAN_TxFrame_TypeDef *TxFrame ,DJ_can_id_e id ,int16_t DJ_motor_speed[4]);
+
 
 
 
