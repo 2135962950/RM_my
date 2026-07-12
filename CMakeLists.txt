@@ -56,6 +56,8 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Bsp/uart_bsp.c
     Bsp/bsp_can.c
 
+    Device/can_RT.c
+
 
     App/test_task.c
 )
@@ -64,6 +66,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
     Bsp/inc
+    Device/inc
     App/inc
 )
 

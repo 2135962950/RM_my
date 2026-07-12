@@ -1,0 +1,220 @@
+#include "can_RT.h"
+#include <fdcan.h>
+
+DJ_motor_measure_t DJ_motor[7]; //DJ电机反馈数据(已解析)
+DM_motor_measure_t DM_motor[4]; //DM-J4310电机反馈数据(已解析)
+
+
+//DJ电机反馈帧解析
+#define get_DJ_motor_measure(ptr, data)                                    \
+    {                                                                   \
+        (ptr)->last_ecd = (ptr)->ecd;                                   \
+        (ptr)->ecd = (uint16_t)((data)[0] << 8 | (data)[1]);            \
+        (ptr)->speed_rpm = (uint16_t)((data)[2] << 8 | (data)[3]);      \
+        (ptr)->given_current = (uint16_t)((data)[4] << 8 | (data)[5]);  \
+        (ptr)->temperate = (data)[6];                                   \
+    }
+	
+//DM-J4310电机反馈帧解析(映射版)
+#define get_DM_motor_measure(ptr, data)\
+    {\
+        int pos;\
+        int vel;\
+        int tor;\
+	    (ptr)->ID = (data[0])&0x0F;\
+	    (ptr)->ERR = (data[0])>>4;\
+	    pos = (data[1]<<8)|data[2];\
+	    vel = (data[3]<<4)|(data[4]>>4);\
+	    tor = ((data[4]&0xF)<<8)|data[5];\
+	    (ptr)->POS = uint_to_float(pos, -POS_MAX, POS_MAX, 16);\
+	    (ptr)->VEL = uint_to_float(vel, -VEL_MAX, VEL_MAX, 12);\
+	    (ptr)->TOR = uint_to_float(tor, -TOR_MAX, TOR_MAX, 12);\
+	    (ptr)->T_MOS = (float)(data[6]);\
+	    (ptr)->T_Rotor = (float)(data[7]);\
+    }
+
+//     //DM-J4310电机反馈帧解析	(无映射版)
+// #define get_DM_motor_measure(ptr, data)\
+//     {\
+//         (ptr)->ID = data[0] & 0x0F;\
+//         (ptr)->ERR = (data[0] >> 4) & 0x0F;\
+//         (ptr)->POS = (int16_t) ( data[1] << 8 | data[2]);\
+//         (ptr)->VEL = (int16_t) ( (data [3] << 4) | (data[4]>>4) & 0x0F);\
+//         (ptr)->TOR = ((data[4] & 0x0F) << 8) | data[5];\
+// 		(ptr)->T_MOS = data[6];\
+// 		(ptr)->T_Rotor = data[7];\
+//     }
+
+//接收反馈数据
+void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t Rxfifo0ITs)
+{
+    UNUSED(Rxfifo0ITs);//未使用标记
+    FDCAN_RxHeaderTypeDef fdcan_rx_header; 
+    static uint8_t fdcan_rx_data[8];
+
+    HAL_FDCAN_GetRxMessage(hfdcan, FDCAN_RX_FIFO0, &fdcan_rx_header, fdcan_rx_data);
+    if (hfdcan == &hfdcan1)
+    {
+        //DM电机反馈帧解析
+        get_DM_motor_measure(&DM_motor[0],fdcan_rx_data);
+        switch (fdcan_rx_header.Identifier)
+	    {
+ 		    case 0x201: 
+                get_DM_motor_measure(&DM_motor[0],fdcan_rx_data);
+                break;
+ 		    case 0x202: 
+                get_DM_motor_measure(&DM_motor[1],fdcan_rx_data);
+                break;
+ 		    case 0x203: 
+                get_DM_motor_measure(&DM_motor[2],fdcan_rx_data);
+                break;
+ 		    case 0x204: 
+                get_DM_motor_measure(&DM_motor[3],fdcan_rx_data);
+                break;
+            default:
+                break;          
+	    }
+    }   
+    else if(hfdcan == &hfdcan2)
+    {
+        // DJ电机反馈帧解析
+        switch (fdcan_rx_header.Identifier)
+        {
+            case CAN_3508_M1_ID:
+            case CAN_3508_M2_ID:
+            case CAN_3508_M3_ID:
+            case CAN_3508_M4_ID:
+            case CAN_YAW_MOTOR_ID:
+            case CAN_PIT_MOTOR_ID:
+            case CAN_TRIGGER_MOTOR_ID:
+            {
+                static uint8_t i = 0;
+                //get motor id
+                i = fdcan_rx_header.Identifier - CAN_3508_M1_ID;
+                get_DJ_motor_measure(&DJ_motor[i], fdcan_rx_data);
+                break;
+            }
+        
+            default:
+            {
+                break;
+            }
+        }
+    }
+
+}
+
+//使能达秒电机
+void DM_Motor_Enable(FDCAN_TxFrame_TypeDef *TxFrame ,DM_control_mode_e mode ,DM_can_id_e id)
+{
+    TxFrame->Header.Identifier = mode + id;
+    TxFrame->Header.DataLength = 8;
+
+    TxFrame->Data[0] = 0xFF;
+    TxFrame->Data[1] = 0xFF;
+    TxFrame->Data[2] = 0xFF;
+    TxFrame->Data[3] = 0xFF;
+    TxFrame->Data[4] = 0xFF;
+    TxFrame->Data[5] = 0xFF;
+    TxFrame->Data[6] = 0xFF;
+    TxFrame->Data[7] = 0xFC;
+
+    HAL_FDCAN_AddMessageToTxFifoQ(TxFrame->hcan, &TxFrame->Header,TxFrame->Data);
+    
+}
+
+//失能达秒电机
+void DM_Motor_Disable(FDCAN_TxFrame_TypeDef *TxFrame ,DM_control_mode_e mode ,DM_can_id_e id)
+{
+    TxFrame->Header.Identifier = mode + id;
+    TxFrame->Header.DataLength = 8;
+
+    TxFrame->Data[0] = 0xFF;
+    TxFrame->Data[1] = 0xFF;
+    TxFrame->Data[2] = 0xFF;
+    TxFrame->Data[3] = 0xFF;
+    TxFrame->Data[4] = 0xFF;
+    TxFrame->Data[5] = 0xFF;
+    TxFrame->Data[6] = 0xFF;
+    TxFrame->Data[7] = 0xFD;
+
+    HAL_FDCAN_AddMessageToTxFifoQ(TxFrame->hcan, &TxFrame->Header,TxFrame->Data);
+    
+}
+
+
+//达秒电机速度模式控制
+void DM_Motor_speed_control(FDCAN_TxFrame_TypeDef *TxFrame , DM_can_id_e id , float target_speed )
+{
+	uint8_t *vbuf;
+	uint8_t data[4];
+	vbuf=(uint8_t*)&target_speed;
+	
+    TxFrame->Header.Identifier = id + DM_MODE_SPD;
+    TxFrame->Header.DataLength = 4;
+
+	data[0] = *vbuf;
+    data[1] = *(vbuf+1);
+    data[2] = *(vbuf+2);
+    data[3] = *(vbuf+3);
+	
+    HAL_FDCAN_AddMessageToTxFifoQ(TxFrame->hcan, &TxFrame->Header, data);
+}
+
+//大疆电机控制
+void DJ_Motor_control(FDCAN_TxFrame_TypeDef *TxFrame ,DJ_can_id_e id ,int16_t DJ_motor_speed[4])
+{
+    uint8_t data[8];
+    TxFrame->Header.Identifier = id;
+    TxFrame->Header.DataLength = 8;
+
+    TxFrame->Data[0] = DJ_motor_speed[0] >> 8;
+    TxFrame->Data[1] = DJ_motor_speed[0];
+    TxFrame->Data[2] = DJ_motor_speed[1] >> 8;
+    TxFrame->Data[3] = DJ_motor_speed[1];
+    TxFrame->Data[4] = DJ_motor_speed[2] >> 8;
+    TxFrame->Data[5] = DJ_motor_speed[2];
+    TxFrame->Data[6] = DJ_motor_speed[3] >> 8;
+    TxFrame->Data[7] = DJ_motor_speed[3];
+
+    HAL_FDCAN_AddMessageToTxFifoQ(TxFrame->hcan, &TxFrame->Header, TxFrame->Data);
+    
+}
+
+
+/**
+************************************************************************
+* @brief:      	float_to_uint: 浮点数转换为无符号整数函数
+* @param[in]:   x_float:	待转换的浮点数
+* @param[in]:   x_min:		范围最小值
+* @param[in]:   x_max:		范围最大值
+* @param[in]:   bits: 		目标无符号整数的位数
+* @retval:     	无符号整数结果
+* @details:    	将给定的浮点数 x 在指定范围 [x_min, x_max] 内进行线性映射，映射结果为一个指定位数的无符号整数
+************************************************************************
+**/
+int float_to_uint(float x_float, float x_min, float x_max, int bits)
+{
+	/* Converts a float to an unsigned int, given range and number of bits */
+	float span = x_max - x_min;
+	float offset = x_min;
+	return (int) ((x_float-offset)*((float)((1<<bits)-1))/span);
+}
+/**
+************************************************************************
+* @brief:      	uint_to_float: 无符号整数转换为浮点数函数
+* @param[in]:   x_int: 待转换的无符号整数
+* @param[in]:   x_min: 范围最小值
+* @param[in]:   x_max: 范围最大值
+* @param[in]:   bits:  无符号整数的位数
+* @retval:     	浮点数结果
+* @details:    	将给定的无符号整数 x_int 在指定范围 [x_min, x_max] 内进行线性映射，映射结果为一个浮点数
+************************************************************************
+**/
+float uint_to_float(int x_int, float x_min, float x_max, int bits)
+{
+	/* converts unsigned int to float, given range and number of bits */
+	float span = x_max - x_min;
+	float offset = x_min;
+	return ((float)x_int)*span/((float)((1<<bits)-1)) + offset;
+}

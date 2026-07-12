@@ -5,7 +5,8 @@
 #include "Serial.h"
 #include "BMI088driver.h"
 #include "uart_bsp.h"  
-#include "bsp_can.h"
+#include "can_RT.h"
+#include <fdcan.h>
 
 uint32_t ssy = 0;
 
@@ -15,7 +16,12 @@ float gyro[3], accel[3], temp;
 
 remoter_DR16_t remoter1 = rc_Init; // 遥控器数据初始化
 
-int16_t speed = 0;
+int16_t speed[4] = {0};
+
+
+HAL_StatusTypeDef ret_1;
+//  读取 FDCAN2 的协议错误状态
+FDCAN_ProtocolStatusTypeDef status;
 
 void StarttestTask(void *argument)
 {
@@ -57,21 +63,32 @@ void StarttestTask(void *argument)
 
 
     
-  // HAL_StatusTypeDef ret = HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
+  // HAL_StatusTypeDef ret = HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE); //开启遥控器DMA接收,已放到main中
 
-  can_filter_init();
+  can_filter_init(); //CAN初始化
 
-  DM_Motor_Enable(&hfdcan1TxFrame);
+  // DM_Motor_Enable(&hfdcan1TxFrame , DM_MODE_SPD , DM_CAN_ID_M1);//达秒电机使能
       
+
+  // ret_1 = HAL_FDCAN_ActivateNotification(&hfdcan2, FDCAN_IT_RX_FIFO0_NEW_MESSAGE, 0);
+
+
   for(;;)
   { 
 
     ssy++;
-    DM_Motor_control(&hfdcan1TxFrame, speed);
-    osDelay(1);
+
+    DJ_Motor_control(&hfdcan2TxFrame, DJ_CHASSIS_ALL_ID , speed);   //底盘电机
+    // DJ_Motor_control(&hfdcan2TxFrame, DJ_GIMBAL_ALL_ID , speed);       //云台电机
+    osDelay(2);
+
+
+    // //遥控控制达秒电机
+    // DM_Motor_speed_control(&hfdcan1TxFrame, DM_CAN_ID_M1, speed[0]);
+    // osDelay(1);
 
     /*ws2812测试代码*/
-      // WS2812_Ctrl(r, g, b);
+    // WS2812_Ctrl(r, g, b);
       // r++;
       // g += 5;
       // b += 10;
@@ -84,12 +101,6 @@ void StarttestTask(void *argument)
       // osDelay(100);
       // WS2812_Ctrl(0, 0, 200);
       // osDelay(100);
-
-      // WS2812_Ctrl(r,g,b);
-      // osDelay(100);
-
-      // WS2812_Ctrl(0,0,0);
-      // osDelay(10);
 
 
     // /*按键测试代码*/
@@ -133,14 +144,14 @@ void HAL_TIM_23(void)
     if(counter >= 10) 
     {
       counter = 0;
-      speed = remoter1.ch3;
-      if(speed > 100)
+      speed[0] = (remoter1.ch3) * 10;
+      if(speed[0] > 5000)
       {
-        speed = 100;
+        speed[0] = 5000;
       }
-      else if (speed < -100)
+      else if (speed[0] < -5000)
       {
-        speed = -100;
+        speed[0] = -5000;
       }
       
       // r += 100;

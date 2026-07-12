@@ -3,6 +3,9 @@
 #include "main.h"
 
 
+
+
+//fdcan发送结构体
 typedef struct 
 {
     FDCAN_HandleTypeDef *hcan;
@@ -10,6 +13,7 @@ typedef struct
     uint8_t      Data[8];
 }FDCAN_TxFrame_TypeDef;
 
+//fdcan接收结构体
 typedef struct 
 {
     FDCAN_HandleTypeDef *hcan;
@@ -19,14 +23,14 @@ typedef struct
 
 
 extern FDCAN_TxFrame_TypeDef hfdcan1TxFrame ;
+extern FDCAN_TxFrame_TypeDef hfdcan2TxFrame ;
+extern FDCAN_RxFrame_TypeDef FDCAN1_RxFrame;
+extern FDCAN_RxFrame_TypeDef FDCAN2_RxFrame;
 
 
 
 
 void can_filter_init();
-void DM_Motor_Enable(FDCAN_TxFrame_TypeDef *TxFrame);
-void DM_Motor_Disable(FDCAN_TxFrame_TypeDef *TxFrame);
-void DM_Motor_control(FDCAN_TxFrame_TypeDef *TxFrame , float target_speed);
 
 
 

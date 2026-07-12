@@ -26,5 +26,6 @@
             "task": "Flash(J-Link)",
             "tooltip": "Run Flash(J-Link) Task"
         }
-    ]
+    ],
+    "cortex-debug.variableUseNaturalFormat": true
 }
