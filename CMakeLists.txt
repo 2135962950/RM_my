@@ -48,26 +48,26 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
-    Bsp/ws2812.c
-    Bsp/key.c
-    Bsp/Serial.c
-    Bsp/BMI088driver.c
-    Bsp/BMI088Middleware.c
-    Bsp/uart_bsp.c
-    Bsp/bsp_can.c
+    ${CMAKE_SOURCE_DIR}/Bsp/ws2812.c
+    ${CMAKE_SOURCE_DIR}/Bsp/key.c
+    ${CMAKE_SOURCE_DIR}/Bsp/Serial.c
+    ${CMAKE_SOURCE_DIR}/Bsp/BMI088driver.c
+    ${CMAKE_SOURCE_DIR}/Bsp/BMI088Middleware.c
+    ${CMAKE_SOURCE_DIR}/Bsp/uart_bsp.c
+    ${CMAKE_SOURCE_DIR}/Bsp/bsp_can.c
 
-    Device/can_RT.c
+    ${CMAKE_SOURCE_DIR}/Device/can_RT.c
 
 
-    App/test_task.c
+    ${CMAKE_SOURCE_DIR}/App/test_task.c
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
-    Bsp/inc
-    Device/inc
-    App/inc
+    ${CMAKE_SOURCE_DIR}/Bsp/inc
+    ${CMAKE_SOURCE_DIR}/Device/inc
+    ${CMAKE_SOURCE_DIR}/App/inc
 )
 
 # Add project symbols (macros)

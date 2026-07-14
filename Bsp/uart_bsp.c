@@ -10,9 +10,10 @@
 
 #include "uart_bsp.h"
 #include "string.h"
+#include "Serial.h"
 #include <stdlib.h>
 
-extern remoter_DR16_t remoter1;
+extern remoter_DR16_t remoter_DR16;
 
 /* ======================== 全局变量 ======================== */
 
@@ -80,6 +81,14 @@ void rc_to_remoter(remoter_DR16_t *rc , uint8_t *buff)
 void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef * huart, uint16_t Size)
 {
     /* 判断是哪个 UART 触发了回调 */
+    // if(huart->Instance == USART1)
+    // {
+
+    // }
+    if(huart->Instance == UART7)
+    {
+        HAL_UART7_RxEventCallback();
+    }
     if(huart->Instance == UART5)
     {
         /**
@@ -99,7 +108,7 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef * huart, uint16_t Size)
             HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
 
             /* 解析刚收到的 DBUS 数据帧，结果存入全局变量 remoter_1 */
-            rc_to_remoter(&remoter1, rx_buff);
+            rc_to_remoter(&remoter_DR16, rx_buff);
 
             /**
              * 注意：memset 被注释掉了

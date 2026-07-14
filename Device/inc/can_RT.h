@@ -1,20 +1,11 @@
-#ifndef __CAN_RT_H__
-#define __CAN_RT_H__
+#ifndef __CAN_RT_H
+#define __CAN_RT_H
 
 #include "bsp_can.h"
 
-//电机 反馈/MIT控制 值映射范围
-#define POS_MAX 3.141593         //位置范围
-#define VEL_MAX 30              //速度范围
-#define TOR_MAX 10              //扭矩范围
-
-//MIT控制值KP KD 范围
-#define KP_MIN 0
-#define KP_MAX 500
-#define KD_MIN 0
-#define KD_MAX 5
 
 
+/*---------------------------------------can ID 设置------------------------------------------------------------------*/
 /* CAN send and receive ID */
 typedef enum
 {
@@ -30,17 +21,6 @@ typedef enum
     DJ_GIMBAL_ALL_ID = 0x1FF,
 
 } DJ_can_id_e;
-
-// //DJ电机速度设置
-// typedef struct 
-// {
-//     int16_t motor1;
-//     int16_t motor2;
-//     int16_t motor3;
-//     int16_t motor4
-// }DJ_motor_speed;
-
-
 
 /* 达秒控制模式枚举 */
 typedef enum {
@@ -66,6 +46,37 @@ typedef enum {
     DM_MASTER_ID_M4 = 0x204
 } DM_master_id_e;
 
+/*---------------------------------------can ID 设置------------------------------------------------------------------*/
+
+/*------------------------------------------DM电机MIT模式---------------------------------------------------------*/
+
+//MIT模式物理量范围（请根据你的实际调试助手设置修改）
+#define P_des_MAX  3.14f   //位置给定范围
+#define V_des_MAX  20.0f   //速度给定范围
+#define KP_MAX 500.0f       //位置比例系数范围
+#define KD_MAX 5.0f         //位置微分系数范围
+#define T_ff_MAX 1.0f  //转矩给定值范围
+
+//DM MIT模式控制帧
+typedef struct 
+{
+    int16_t p_des;
+    int16_t v_des; 
+    uint16_t kp; 
+    uint16_t kd; 
+    int16_t t_ff;
+
+}MIT_control_frame;
+
+/* ------------------------------------------------DM电机MIT模式--------------------------------------------------*/
+
+
+/*--------------------------------接收电机反馈数据数据结构体--------------------*/
+
+//达秒电机 反馈 值映射范围
+#define POS_MAX 3.14f             //位置范围
+#define VEL_MAX 20.0f             //速度范围
+#define TOR_MAX 1.0f             //扭矩范围
 
 //DJ motor data
 typedef struct
@@ -76,9 +87,6 @@ typedef struct
     uint8_t temperate;
     int16_t last_ecd;
 } DJ_motor_measure_t;
-
-
-extern DJ_motor_measure_t motor_chassis[7];
 
 //DM motor data
 typedef struct
@@ -93,20 +101,26 @@ typedef struct
 
 } DM_motor_measure_t;
 
+extern DJ_motor_measure_t motor_chassis[7]; //DJ电机
 extern DM_motor_measure_t damiao_motor[4]; //DM-J4310电机
+/*-------------------------------------接收电机数据数据结构体--------------------------------*/
 
-
+/*-----------------------------------------------------------------函数声明----------------------------------------------------------------------------*/
 int float_to_uint(float x_float, float x_min, float x_max, int bits);
 float uint_to_float(int x_int, float x_min, float x_max, int bits);
-
+int float_to_sint(float x_float, float x_min, float x_max, int bits);
+float sint_to_float(int x_int, float x_min, float x_max, int bits);
 
 void DM_Motor_Enable(FDCAN_TxFrame_TypeDef *TxFrame ,DM_control_mode_e mode , DM_can_id_e id);
 void DM_Motor_Disable(FDCAN_TxFrame_TypeDef *TxFrame ,DM_control_mode_e mode , DM_can_id_e id);
 void DM_Motor_speed_control(FDCAN_TxFrame_TypeDef *TxFrame , DM_can_id_e id , float target_speed );
 void DM_Motor_MIT_control(FDCAN_TxFrame_TypeDef *TxFrame , DM_can_id_e id , float pos, float vel,float kp, float kd, float tor);
+void DM_Motor_POS_control(FDCAN_TxFrame_TypeDef *TxFrame , DM_can_id_e id , float P_des , float V_des);
+
 
 void DJ_Motor_control(FDCAN_TxFrame_TypeDef *TxFrame ,DJ_can_id_e id ,int16_t DJ_motor_speed[4]);
 
+/*-------------------------------------------------------------------函数声明-----------------------------------------------------------------------------------*/
 
 
 

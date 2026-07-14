@@ -14,72 +14,50 @@ int8_t r = 0, g = 0, b = 0;
 
 float gyro[3], accel[3], temp;
 
-remoter_DR16_t remoter1 = rc_Init; // 遥控器数据初始化
+remoter_DR16_t remoter_DR16 = rc_Init; // 遥控器数据初始化
 
 int16_t speed[4] = {0};
-
-
-HAL_StatusTypeDef ret_1;
-//  读取 FDCAN2 的协议错误状态
-FDCAN_ProtocolStatusTypeDef status;
+float vel = 0;
+float pos = 0;
 
 void StarttestTask(void *argument)
 {
   /* USER CODE BEGIN StarttestTask */
   /* Infinite loop */
 
+  (void)argument;  // 未使用参数
+
+  /*-----------------------------------------------------初始化---------------------------------------------------*/
+  /*串口*/
   // Serial_Init();
 
-    //BMI
-    // while(BMI088_init())
-    // {
-    //     ;
-    // }
+  //BMI初始化
+  // while(BMI088_init())
+  // {
+  //     ;
+  // }
 
-      /**
-   * ============================================================
-   * 启动 UART5 的 DMA + 空闲中断接收
-   * ============================================================
-   * 
-   * HAL_UARTEx_ReceiveToIdle_DMA() 是 STM32H7 HAL 库提供的高级函数，
-   * 它做了以下事情：
-   * 
-   * 1. 配置 DMA，将 UART5 接收到的数据自动搬运到 rx_buff 缓冲区
-   * 2. 使能 UART 空闲中断（Idle Line Interrupt）
-   * 3. 当一帧数据接收完毕（总线空闲）时，触发空闲中断
-   * 4. 在中断服务函数中，HAL 库会调用回调函数：
-   *    HAL_UARTEx_RxEventCallback()
-   * 
-   * 参数说明：
-   *   &huart5    - UART5 的句柄
-   *   rx_buff    - 接收缓冲区（25 字节，正好一帧 SBUS 数据）
-   *   BUFF_SIZE  - 期望接收的字节数（25）
-   * 
-   * 注意：USART1 和 UART8 的接收被注释掉了，当前只使用 UART5
-   */
-  // HAL_UARTEx_ReceiveToIdle_DMA(&huart1, rx_buff, BUFF_SIZE);
-  // HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
-  // HAL_UARTEx_ReceiveToIdle_DMA(&huart8, rx_buff, BUFF_SIZE);
-
-
-    
-  // HAL_StatusTypeDef ret = HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE); //开启遥控器DMA接收,已放到main中
-
+  /*CAN*/
   can_filter_init(); //CAN初始化
 
-  DM_Motor_Enable(&hfdcan1TxFrame , DM_MODE_MIT , DM_CAN_ID_M1);//达秒电机使能
-      
+  // DM_Motor_Enable(&hfdcan1TxFrame , DM_MODE_POS , DM_CAN_ID_M1);//达秒电机使能
+
+  /*遥控器接收*/
+  HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
+
+
+  /*-------------------------------------------------------初始化---------------------------------------------------*/
 
 
   for(;;)
   { 
 
     ssy++;
-
+    osDelay(1);
 
     // //遥控控制大疆电机
     // DJ_Motor_control(&hfdcan2TxFrame, DJ_CHASSIS_ALL_ID , speed);   //底盘电机
-    // DJ_Motor_control(&hfdcan2TxFrame, DJ_GIMBAL_ALL_ID , speed);       //云台电机
+    // DJ_Motor_control(&hfdcan2TxFrame, DJ_GIMBAL_ALL_ID , speed);    //云台电机
     // osDelay(2);
 
 
@@ -88,8 +66,12 @@ void StarttestTask(void *argument)
     // DM_Motor_speed_control(&hfdcan1TxFrame, DM_CAN_ID_M1, speed[0]);
     // osDelay(1);
     //MIT模式控制
-    DM_Motor_MIT_control(&hfdcan1TxFrame , DM_CAN_ID_M1, 2, 1.00 , 5.00, 1.0 , 0); ///////数据解析有问题
-    osDelay(1);
+    // DM_Motor_MIT_control(&hfdcan1TxFrame , DM_CAN_ID_M1 , pos ,2 , 5, 0.8 , 0);
+    // osDelay(2);
+    // 位置速度模式
+    // DM_Motor_POS_control(&hfdcan1TxFrame , DM_CAN_ID_M1 , pos , vel);
+    // osDelay(2);
+
 
     /*ws2812测试代码*/
     // WS2812_Ctrl(r, g, b);
@@ -127,10 +109,10 @@ void StarttestTask(void *argument)
     // }
     
 
-    //串口测试代码
+    // // 串口测试代码
     // Serial_Printf("Hello, World!\r\n");
     // Serial_Printf("%d",Serial_RxData);
-    // osDelay(500);
+    // osDelay(300);
     
 
     // //IMU测试代码
@@ -145,11 +127,17 @@ void HAL_TIM_23(void)
 {
     static uint16_t counter = 0; // 定义一个静态计数器变量
     counter++; // 每次中断发生时计数器加1
-    if(counter >= 10) 
+    if(counter >= 5) 
     {
       counter = 0;
-      speed[0] = (remoter1.ch3) * 10;
-      speed[1] = (remoter1.ch2) ;
+      speed[0] = (remoter_DR16.ch3) * 10;
+
+      /*MIT控制达秒电机*/
+      // pos = sint_to_float((remoter_DR16.ch2 * 2048.0f / 660.0f) , -3.14f , 3.14f , 12);
+      /*POS模式控制达秒电机*/
+      // vel = sint_to_float((remoter_DR16.ch2 * 2048.0f / 660.0f) , -20.0f , 20.0f , 12);//左手左右控速
+      // pos = sint_to_float((remoter_DR16.ch1 * 2048.0f / 660.0f) , -3.14f , 3.14f , 12);//右手上下旋转
+
       if(speed[0] > 5000)
       {
         speed[0] = 5000;

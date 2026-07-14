@@ -102,17 +102,16 @@ int main(void)
   MX_SPI6_Init();
   MX_USART1_UART_Init();
   MX_TIM24_Init();
-  MX_UART7_Init();
-  MX_USART10_UART_Init();
   MX_SPI2_Init();
   MX_FDCAN1_Init();
   MX_FDCAN2_Init();
   MX_UART5_Init();
+  MX_UART7_Init();
   /* USER CODE BEGIN 2 */
   
 	// HAL_UART_Transmit(&huart10, data, 8, 0xffff);
 
-  HAL_StatusTypeDef ret = HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
+  // HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
 
 
   /* USER CODE END 2 */

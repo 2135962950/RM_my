@@ -1,5 +1,5 @@
-#ifndef __WS2812_H__
-#define __WS2812_H__
+#ifndef __WS2812_H
+#define __WS2812_H
  
  
 #include "main.h" 

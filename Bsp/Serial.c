@@ -3,14 +3,14 @@
 #include <stdio.h>
 #include <stdarg.h>
 
-volatile uint8_t Serial_RxData = 0;
-volatile uint8_t Serial_RxFlag = 0;
+volatile uint8_t Serial_RxData;
+volatile uint8_t Serial_RxFlag;
 
 void Serial_Init(void)
 {
 	Serial_RxData = 0;
 	Serial_RxFlag = 0;
-	HAL_UART_Receive_IT(&UARTPORT, &Serial_RxData, 1);
+	HAL_UART_Receive_IT(&UARTPORT, (uint8_t *)&Serial_RxData, 1);
 }
 
 void Serial_SendByte(uint8_t Byte)
@@ -78,18 +78,28 @@ uint8_t Serial_GetRxData(void)
 	return Serial_RxData;
 }
 
-// HAL库的USART中断回调函数
-// 当HAL_UART_Receive_IT接收完成一个字节后，会自动调用此回调
-void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
-{
-	if (huart->Instance == UARTInstance)
-	{
-		// Serial_RxFlag = 1;
+/*----------------------------------------已经在uart_bsp.c中重定义------------------------------------------------------*/
+// // HAL库的USART中断回调函数
+// // 当HAL_UART_Receive_IT接收完成一个字节后，会自动调用此回调
+// void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
+// {
+// 	if (huart->Instance == UARTInstance)
+// 	{
+// 		// Serial_RxFlag = 1;
 
-		Serial_RxData = 22;  // 临时：强制写一个固定值
-        Serial_RxFlag = 1;
+// 		Serial_RxData = 22;  // 临时：强制写一个固定值
+//         Serial_RxFlag = 1;
+		
+// 		// 重新开启下一次接收中断
+// 		HAL_UART_Receive_IT(&UARTPORT, &Serial_RxData, 1);
+// 	}
+// }
+
+void HAL_UART7_RxEventCallback(void)
+{
+		Serial_RxFlag = 1;
 		
 		// 重新开启下一次接收中断
-		HAL_UART_Receive_IT(&UARTPORT, &Serial_RxData, 1);
-	}
+		HAL_UART_Receive_IT(&UARTPORT, (uint8_t *)&Serial_RxData, 1);
+
 }

@@ -1,5 +1,5 @@
-#ifndef __UART_BSP_H__
-#define __UART_BSP_H__
+#ifndef __UART_BSP_H
+#define __UART_BSP_H
 
 #include "main.h"
 #include "usart.h"
@@ -44,7 +44,7 @@ extern uint8_t rx_buff[BUFF_SIZE];
  * 存储从 DBUS 协议解析出来的所有遥控器数据，
  * 包括原始通道值、摇杆值、开关按键值等。
  */
-typedef __packed struct 
+typedef struct 
 {
    int16_t ch0;   //摇杆
    int16_t ch1;
@@ -54,7 +54,7 @@ typedef __packed struct
    uint8_t sw1;    //拨杆1
    uint8_t sw2;    //拨杆2
 
-}remoter_DR16_t;
+}__attribute__((packed)) remoter_DR16_t;
 
 void rc_to_remoter(remoter_DR16_t *rc , uint8_t *buff);
 

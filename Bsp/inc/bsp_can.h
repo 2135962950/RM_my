@@ -1,5 +1,5 @@
-#ifndef __BSP_CAN_H__
-#define __BSP_CAN_H__
+#ifndef __BSP_CAN_H
+#define __BSP_CAN_H
 #include "main.h"
 
 

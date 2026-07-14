@@ -8,6 +8,8 @@
 #define UARTPORT huart7
 #define UARTInstance UART7
 
+
+
 extern volatile uint8_t Serial_RxData;
 extern volatile uint8_t Serial_RxFlag;
 
@@ -20,5 +22,8 @@ void Serial_Printf(char *format, ...);
 
 uint8_t Serial_GetRxFlag(void);
 uint8_t Serial_GetRxData(void);
+
+
+void HAL_UART7_RxEventCallback(void);
 
 #endif
