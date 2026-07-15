@@ -4,6 +4,7 @@
 #include "main.h"
 #include "usart.h"
 
+
 #define rc_Init \
 {     \
     0,\
@@ -56,7 +57,11 @@ typedef struct
 
 }__attribute__((packed)) remoter_DR16_t;
 
+extern remoter_DR16_t remoter_DR16;
+
 void rc_to_remoter(remoter_DR16_t *rc , uint8_t *buff);
+void HAL_UART5_RxEventCallback( uint16_t Size);
+void HAL_UART5_ErrorCallback();
 
 
 #endif /*__UART_BSP_H__ */

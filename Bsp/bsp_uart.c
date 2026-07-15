@@ -8,12 +8,12 @@
  * ============================================================
  */
 
-#include "uart_bsp.h"
+#include "bsp_uart.h"
 #include "string.h"
-#include "Serial.h"
+#include "bsp_serial.h"
 #include <stdlib.h>
 
-extern remoter_DR16_t remoter_DR16;
+remoter_DR16_t remoter_DR16 = rc_Init; // 遥控器数据初始化
 
 /* ======================== 全局变量 ======================== */
 
@@ -62,35 +62,76 @@ void rc_to_remoter(remoter_DR16_t *rc , uint8_t *buff)
 
 /* ======================== UART 接收回调函数 ======================== */
 
-/**
- * @brief  UART 扩展接收事件回调函数（空闲中断回调）
- * 
- * 当使用 HAL_UARTEx_ReceiveToIdle_DMA() 启动接收后，
- * 每收到一帧数据（UART 总线空闲时），此函数会被自动调用。
- * 
- * 这是 STM32H7 HAL 库的弱函数（__weak），
- * 我们在本文件中重新实现了它，覆盖默认的空实现。
- * 
- * 触发条件：
- *   1. DMA 接收到了指定长度的数据
- *   2. UART 总线检测到空闲状态（Idle Line）
- * 
- * @param huart  触发回调的 UART 句柄指针
- * @param Size   本次接收到的数据字节数
- */
-void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef * huart, uint16_t Size)
-{
-    /* 判断是哪个 UART 触发了回调 */
-    // if(huart->Instance == USART1)
-    // {
+// /**
+//  * @brief  UART 扩展接收事件回调函数（空闲中断回调）
+//  * 
+//  * 当使用 HAL_UARTEx_ReceiveToIdle_DMA() 启动接收后，
+//  * 每收到一帧数据（UART 总线空闲时），此函数会被自动调用。
+//  * 
+//  * 这是 STM32H7 HAL 库的弱函数（__weak），
+//  * 我们在本文件中重新实现了它，覆盖默认的空实现。
+//  * 
+//  * 触发条件：
+//  *   1. DMA 接收到了指定长度的数据
+//  *   2. UART 总线检测到空闲状态（Idle Line）
+//  * 
+//  * @param huart  触发回调的 UART 句柄指针
+//  * @param Size   本次接收到的数据字节数
+//  */
+// void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef * huart, uint16_t Size)
+// {
+//     /* 判断是哪个 UART 触发了回调 */
+//     // if(huart->Instance == USART1)
+//     // {
 
-    // }
-    if(huart->Instance == UART7)
-    {
-        HAL_UART7_RxEventCallback();
-    }
-    if(huart->Instance == UART5)
-    {
+//     // }
+//     if(huart->Instance == UART7)
+//     {
+//         HAL_UART7_RxEventCallback();
+//     }
+//     if(huart->Instance == UART5)
+//     {
+//         /**
+//          * 检查接收到的数据长度是否在合理范围内
+//          * 正常情况下 SBUS 一帧就是 25 字节
+//          */
+//         if (Size <= BUFF_SIZE)
+//         {
+//             /**
+//              * 【关键】重新启动 DMA 接收，准备接收下一帧数据
+//              * 
+//              * 因为 DMA 配置为 NORMAL 模式（单次传输模式），
+//              * 每次接收完成后 DMA 就停止了，需要手动重新启动。
+//              * 
+//              * 这里在解析之前就重启 DMA，可以最大程度避免丢帧。
+//              */
+//             HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
+
+//             /* 解析刚收到的 DBUS 数据帧，结果存入全局变量 remoter_1 */
+//             rc_to_remoter(&remoter_DR16, rx_buff);
+
+//             /**
+//              * 注意：memset 被注释掉了
+//              * 因为每次解析前都会校验帧头帧尾，不清零也没关系
+//              * 不清零还能保留上一帧的数据，便于调试
+//              */
+//             // memset(rx_buff, 0, BUFF_SIZE);
+//         }
+//         else
+//         {
+//             /**
+//              * 接收数据长度异常（大于 BUFF_SIZE）
+//              * 可能是通信错误导致的数据错位
+//              * 重启 DMA 并清空缓冲区，重新开始接收
+//              */
+//             HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
+//             memset(rx_buff, 0, BUFF_SIZE);
+//         }
+//     }
+// }
+
+void HAL_UART5_RxEventCallback( uint16_t Size)
+{
         /**
          * 检查接收到的数据长度是否在合理范围内
          * 正常情况下 SBUS 一帧就是 25 字节
@@ -127,7 +168,7 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef * huart, uint16_t Size)
             HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
             memset(rx_buff, 0, BUFF_SIZE);
         }
-    }
+
 }
 
 /* ======================== UART 错误回调函数 ======================== */
@@ -140,19 +181,45 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef * huart, uint16_t Size)
  * 
  * @param huart  发生错误的 UART 句柄指针
  */
-void HAL_UART_ErrorCallback(UART_HandleTypeDef * huart)
+// void HAL_UART_ErrorCallback(UART_HandleTypeDef * huart)
+// {
+//     // if(huart->Instance == UART5)
+//     // {
+//     //     /**
+//     //      * 发生错误后，DMA 接收可能已经停止，
+//     //      * 需要重新启动 DMA 接收并清空缓冲区，恢复正常的接收状态
+//     //      */
+//     //     HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
+//     //     memset(rx_buff, 0, BUFF_SIZE);
+//     // }
+//     if(huart->Instance == UART5)
+//     {
+//         // 1. 先中止当前传输（会清除错误标志）
+//         HAL_UART_Abort(&huart5);
+        
+//         // 2. 清除接收缓冲区
+//         memset(rx_buff, 0, BUFF_SIZE);
+        
+//         // 3. 等待一段时间（防止频繁重启）
+//         HAL_Delay(1);
+        
+//         // 4. 重新启动 DMA 接收
+//         HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
+//     }
+// }
+void HAL_UART5_ErrorCallback()
 {
-    // if(huart->Instance == UART5)
-    // {
-    //     /**
-    //      * 发生错误后，DMA 接收可能已经停止，
-    //      * 需要重新启动 DMA 接收并清空缓冲区，恢复正常的接收状态
-    //      */
-    //     HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
-    //     memset(rx_buff, 0, BUFF_SIZE);
-    // }
-    if(huart->Instance == UART5)
-    {
+
+/*------------------------------处理方法一--------------------------------------*/
+//     //     /**
+//     //      * 发生错误后，DMA 接收可能已经停止，
+//     //      * 需要重新启动 DMA 接收并清空缓冲区，恢复正常的接收状态
+//     //      */
+//     //     HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
+//     //     memset(rx_buff, 0, BUFF_SIZE);
+
+
+/*------------------------------处理方法二--------------------------------------*/
         // 1. 先中止当前传输（会清除错误标志）
         HAL_UART_Abort(&huart5);
         
@@ -164,5 +231,4 @@ void HAL_UART_ErrorCallback(UART_HandleTypeDef * huart)
         
         // 4. 重新启动 DMA 接收
         HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
-    }
 }

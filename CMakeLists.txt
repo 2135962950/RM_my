@@ -48,25 +48,28 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
-    ${CMAKE_SOURCE_DIR}/Bsp/ws2812.c
-    ${CMAKE_SOURCE_DIR}/Bsp/key.c
-    ${CMAKE_SOURCE_DIR}/Bsp/Serial.c
+    ${CMAKE_SOURCE_DIR}/Bsp/bsp_IT_Mange.c
+    ${CMAKE_SOURCE_DIR}/Bsp/bsp_ws2812.c
+    ${CMAKE_SOURCE_DIR}/Bsp/bsp_key.c
+    ${CMAKE_SOURCE_DIR}/Bsp/bsp_serial.c
     ${CMAKE_SOURCE_DIR}/Bsp/BMI088driver.c
     ${CMAKE_SOURCE_DIR}/Bsp/BMI088Middleware.c
-    ${CMAKE_SOURCE_DIR}/Bsp/uart_bsp.c
+    ${CMAKE_SOURCE_DIR}/Bsp/bsp_uart.c
     ${CMAKE_SOURCE_DIR}/Bsp/bsp_can.c
 
-    ${CMAKE_SOURCE_DIR}/Device/can_RT.c
-
+    ${CMAKE_SOURCE_DIR}/Mid/can_RT.c
+    ${CMAKE_SOURCE_DIR}/Mid/pid.c
+    ${CMAKE_SOURCE_DIR}/Mid/vofa.c
 
     ${CMAKE_SOURCE_DIR}/App/test_task.c
+    ${CMAKE_SOURCE_DIR}/App/Motor_task.c
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
     ${CMAKE_SOURCE_DIR}/Bsp/inc
-    ${CMAKE_SOURCE_DIR}/Device/inc
+    ${CMAKE_SOURCE_DIR}/Mid/inc
     ${CMAKE_SOURCE_DIR}/App/inc
 )
 

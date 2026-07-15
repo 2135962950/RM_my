@@ -1,4 +1,4 @@
-#include "key.h"
+#include "bsp_key.h"
 
 KeyState g_keyState = KEY_STATE_IDLE;
 

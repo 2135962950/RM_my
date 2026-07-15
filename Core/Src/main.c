@@ -30,8 +30,9 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "test_task.h"
-#include "Serial.h"
-#include "uart_bsp.h"
+#include "bsp_serial.h"
+#include "bsp_uart.h"
+#include "bsp_IT_Mange.h"
 
 /* USER CODE END Includes */
 
@@ -212,14 +213,16 @@ void SystemClock_Config(void)
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
   /* USER CODE BEGIN Callback 0 */
-  HAL_TIM_23();
+
   /* USER CODE END Callback 0 */
   if (htim->Instance == TIM23)
   {
     HAL_IncTick();
   }
   /* USER CODE BEGIN Callback 1 */
-
+  
+    TIM_Callback(htim);
+  
   /* USER CODE END Callback 1 */
 }
 

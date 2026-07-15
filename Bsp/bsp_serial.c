@@ -1,7 +1,14 @@
-#include "Serial.h"
+#include "bsp_serial.h"
 #include "usart.h"				// 包含HAL库的USART头文件，使用huart1句柄
 #include <stdio.h>
 #include <stdarg.h>
+#include <stdlib.h>
+
+// 新增：环形缓冲区
+
+volatile uint8_t rx_buf[RX_BUF_SIZE];
+volatile uint16_t rx_write_idx = 0;  // 中断写入位置
+volatile uint16_t rx_read_idx  = 0;  // 主循环读取位置
 
 volatile uint8_t Serial_RxData;
 volatile uint8_t Serial_RxFlag;
@@ -78,6 +85,28 @@ uint8_t Serial_GetRxData(void)
 	return Serial_RxData;
 }
 
+// 从环形缓冲区中读取一行（以 \n 或 \r 结束）
+// 每次调用只读取一行，不消耗多余数据
+uint8_t Serial_ReadLine(char *line_buf, uint16_t max_len)
+{
+    uint16_t i = 0;
+    
+    while (rx_read_idx != rx_write_idx) {
+        uint8_t ch = rx_buf[rx_read_idx++ % RX_BUF_SIZE];
+        
+        if (ch == '\n' || ch == '\r') {
+            line_buf[i] = '\0';   // 字符串结尾
+            return 1;             // 成功读到一行
+        } else {
+            if (i < max_len - 1) {
+                line_buf[i++] = ch;
+            }
+        }
+    }
+    return 0;  // 没有完整行
+}
+
+
 /*----------------------------------------已经在uart_bsp.c中重定义------------------------------------------------------*/
 // // HAL库的USART中断回调函数
 // // 当HAL_UART_Receive_IT接收完成一个字节后，会自动调用此回调
@@ -95,11 +124,10 @@ uint8_t Serial_GetRxData(void)
 // 	}
 // }
 
-void HAL_UART7_RxEventCallback(void)
+void HAL_UART7_RxCpltCallback(void)
 {
-		Serial_RxFlag = 1;
-		
-		// 重新开启下一次接收中断
-		HAL_UART_Receive_IT(&UARTPORT, (uint8_t *)&Serial_RxData, 1);
+    Serial_RxFlag = 1;
+    rx_buf[rx_write_idx++ % RX_BUF_SIZE] = Serial_RxData;
+    HAL_UART_Receive_IT(&UARTPORT, (uint8_t *)&Serial_RxData, 1);
 
 }

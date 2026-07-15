@@ -4,7 +4,6 @@
 #include "bsp_can.h"
 
 
-
 /*---------------------------------------can ID 设置------------------------------------------------------------------*/
 /* CAN send and receive ID */
 typedef enum
@@ -101,16 +100,18 @@ typedef struct
 
 } DM_motor_measure_t;
 
-extern DJ_motor_measure_t motor_chassis[7]; //DJ电机
-extern DM_motor_measure_t damiao_motor[4]; //DM-J4310电机
+extern DJ_motor_measure_t DJ_motor[7]; //DJ电机
+extern DM_motor_measure_t DM_motor[4]; //DM-J4310电机
+
 /*-------------------------------------接收电机数据数据结构体--------------------------------*/
 
-/*-----------------------------------------------------------------函数声明----------------------------------------------------------------------------*/
+/**-----------------------------------------------------------------函数声明----------------------------------------------------------------------------*/
 int float_to_uint(float x_float, float x_min, float x_max, int bits);
 float uint_to_float(int x_int, float x_min, float x_max, int bits);
 int float_to_sint(float x_float, float x_min, float x_max, int bits);
 float sint_to_float(int x_int, float x_min, float x_max, int bits);
 
+/*---------------------------------------------达秒电机控制-----------------------------------------------------*/
 void DM_Motor_Enable(FDCAN_TxFrame_TypeDef *TxFrame ,DM_control_mode_e mode , DM_can_id_e id);
 void DM_Motor_Disable(FDCAN_TxFrame_TypeDef *TxFrame ,DM_control_mode_e mode , DM_can_id_e id);
 void DM_Motor_speed_control(FDCAN_TxFrame_TypeDef *TxFrame , DM_can_id_e id , float target_speed );
@@ -118,9 +119,14 @@ void DM_Motor_MIT_control(FDCAN_TxFrame_TypeDef *TxFrame , DM_can_id_e id , floa
 void DM_Motor_POS_control(FDCAN_TxFrame_TypeDef *TxFrame , DM_can_id_e id , float P_des , float V_des);
 
 
-void DJ_Motor_control(FDCAN_TxFrame_TypeDef *TxFrame ,DJ_can_id_e id ,int16_t DJ_motor_speed[4]);
+/*--------------------------------------------大疆电机控制------------------------------------------------*/
+// void DJ_Motor_control(FDCAN_TxFrame_TypeDef *TxFrame ,DJ_can_id_e id ,int16_t DJ_motor_speed[4]); //数组型
+void DJ_Motor_control(FDCAN_TxFrame_TypeDef *TxFrame ,DJ_can_id_e id ,int16_t motor0,int16_t motor1,int16_t motor2,int16_t motor3); //单个型
 
-/*-------------------------------------------------------------------函数声明-----------------------------------------------------------------------------------*/
+/*--------------------------------FDCAN中断回调函数can_RT版(已经在bsp_IT.c中调用)------------------------------------------------*/
+void HAL_FDCAN_RxFifo0Callback_can_RT(FDCAN_HandleTypeDef *hfdcan, uint32_t Rxfifo0ITs);
+
+/**-------------------------------------------------------------------函数声明-----------------------------------------------------------------------------------*/
 
 
 

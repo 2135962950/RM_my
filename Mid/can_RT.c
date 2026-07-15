@@ -34,7 +34,7 @@ DM_motor_measure_t DM_motor[4]; //DM-J4310电机反馈数据(已解析)
     }
 
 //接收反馈数据
-void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t Rxfifo0ITs)
+void HAL_FDCAN_RxFifo0Callback_can_RT(FDCAN_HandleTypeDef *hfdcan, uint32_t Rxfifo0ITs)
 {
     UNUSED(Rxfifo0ITs);//未使用标记
     FDCAN_RxHeaderTypeDef fdcan_rx_header; 
@@ -216,23 +216,44 @@ void DM_Motor_POS_control(FDCAN_TxFrame_TypeDef *TxFrame , DM_can_id_e id , floa
 
 /*--------------------------------------------------大疆电机控制-------------------------------------------------------------------*/
 //大疆电机控制
-void DJ_Motor_control(FDCAN_TxFrame_TypeDef *TxFrame ,DJ_can_id_e id ,int16_t DJ_motor_speed[4])
+/*数组型*/
+// void DJ_Motor_control(FDCAN_TxFrame_TypeDef *TxFrame ,DJ_can_id_e id ,int16_t DJ_motor_speed[4])
+// {
+//     TxFrame->Header.Identifier = id;
+//     TxFrame->Header.DataLength = 8;
+
+//     TxFrame->Data[0] = DJ_motor_speed[0] >> 8;
+//     TxFrame->Data[1] = DJ_motor_speed[0];
+//     TxFrame->Data[2] = DJ_motor_speed[1] >> 8;
+//     TxFrame->Data[3] = DJ_motor_speed[1];
+//     TxFrame->Data[4] = DJ_motor_speed[2] >> 8;
+//     TxFrame->Data[5] = DJ_motor_speed[2];
+//     TxFrame->Data[6] = DJ_motor_speed[3] >> 8;
+//     TxFrame->Data[7] = DJ_motor_speed[3];
+
+//     HAL_FDCAN_AddMessageToTxFifoQ(TxFrame->hcan, &TxFrame->Header, TxFrame->Data);
+    
+// }
+
+/*单个型*/
+void DJ_Motor_control(FDCAN_TxFrame_TypeDef *TxFrame ,DJ_can_id_e id ,int16_t motor0,int16_t motor1,int16_t motor2,int16_t motor3)
 {
     TxFrame->Header.Identifier = id;
     TxFrame->Header.DataLength = 8;
 
-    TxFrame->Data[0] = DJ_motor_speed[0] >> 8;
-    TxFrame->Data[1] = DJ_motor_speed[0];
-    TxFrame->Data[2] = DJ_motor_speed[1] >> 8;
-    TxFrame->Data[3] = DJ_motor_speed[1];
-    TxFrame->Data[4] = DJ_motor_speed[2] >> 8;
-    TxFrame->Data[5] = DJ_motor_speed[2];
-    TxFrame->Data[6] = DJ_motor_speed[3] >> 8;
-    TxFrame->Data[7] = DJ_motor_speed[3];
+    TxFrame->Data[0] = motor0 >> 8;
+    TxFrame->Data[1] = motor0;
+    TxFrame->Data[2] = motor1 >> 8;
+    TxFrame->Data[3] = motor1;
+    TxFrame->Data[4] = motor2 >> 8;
+    TxFrame->Data[5] = motor2;
+    TxFrame->Data[6] = motor3 >> 8;
+    TxFrame->Data[7] = motor3;
 
     HAL_FDCAN_AddMessageToTxFifoQ(TxFrame->hcan, &TxFrame->Header, TxFrame->Data);
     
 }
+
 /*--------------------------------------------------大疆电机控制-------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------数据变换---------------------------------------------------------------*/

@@ -1,0 +1,74 @@
+/**bsp_IT_Mange
+ * 
+ * brief : 中断管理文件
+ *         将HAL库提供的可重定义的中断函数在此重定义
+ *         为不同的文件提供各种中断回调函数
+ *         方便管理
+ * 
+ * 
+*/
+
+
+#include "tim.h"
+#include "test_task.h"
+#include "Motor_task.h"
+#include "bsp_uart.h"
+#include "bsp_serial.h"
+#include "can_RT.h"
+
+/*--------------------------------------TIM接收中断回调函数--------------------------------------------*/
+//TIM中断回调函数,已经在main.c的//HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)//中调用
+void TIM_Callback(TIM_HandleTypeDef *htim)  
+{
+    if (htim->Instance == TIM23) //1ms定时器中断
+    {
+        /*--------test_task专用----------*/
+        HAL_TIM23_Callback_test_task();
+        /*--------Motor_task专用---------*/
+        HAL_TIM23_Callback_Motor_task();
+    }
+    
+}
+/*--------------------------------------TIM接收中断回调函数--------------------------------------------*/
+
+/*--------------------------------------UART接收中断回调函数--------------------------------------------*/
+
+//串口空闲中断
+void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef * huart, uint16_t Size)
+{
+    if(huart->Instance == UART5)
+    {
+        HAL_UART5_RxEventCallback(Size);
+    }
+}
+
+//串口接收中断
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+{
+    if(huart->Instance == UART7)
+    {
+        HAL_UART7_RxCpltCallback();
+    }
+}
+
+//串口错误中断
+void HAL_UART_ErrorCallback(UART_HandleTypeDef * huart)
+{
+    if(huart->Instance == UART5)
+    {
+        HAL_UART5_ErrorCallback();
+    }
+}
+/*--------------------------------------UART接收中断回调函数--------------------------------------------*/
+
+/*----------------------------------------FDCAN接收中断回调------------------------------------------------*/
+void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t Rxfifo0ITs)
+{
+    /*------------can_RT中CAN接收中断---------------------*/
+    HAL_FDCAN_RxFifo0Callback_can_RT(hfdcan, Rxfifo0ITs); 
+    /*------------Motor_task中CAN接收中断---------------------*/
+    HAL_FDCAN_RxFifo0Callback_Motor_task();  
+
+}
+/*----------------------------------------FDCAN接收中断回调------------------------------------------------*/
+

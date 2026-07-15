@@ -8,6 +8,11 @@
 #define UARTPORT huart7
 #define UARTInstance UART7
 
+/*环形缓冲区*/
+#define RX_BUF_SIZE 256
+extern volatile uint8_t rx_buf[RX_BUF_SIZE];
+extern volatile uint16_t rx_write_idx ;  // 中断写入位置
+extern volatile uint16_t rx_read_idx ;  // 主循环读取位置
 
 
 extern volatile uint8_t Serial_RxData;
@@ -23,7 +28,8 @@ void Serial_Printf(char *format, ...);
 uint8_t Serial_GetRxFlag(void);
 uint8_t Serial_GetRxData(void);
 
+uint8_t Serial_ReadLine(char *line_buf, uint16_t max_len);
 
-void HAL_UART7_RxEventCallback(void);
+void HAL_UART7_RxCpltCallback(void);
 
 #endif

@@ -1,12 +1,15 @@
 #include "test_task.h"
-#include "ws2812.h"
+#include "bsp_ws2812.h"
 #include "cmsis_os2.h"
-#include "key.h"
-#include "Serial.h"
+#include "bsp_key.h"
+#include "bsp_serial.h"
 #include "BMI088driver.h"
-#include "uart_bsp.h"  
+#include "bsp_uart.h"  
 #include "can_RT.h"
+#include "vofa.h"
 #include <fdcan.h>
+#include <stdlib.h>   // for atof
+
 
 uint32_t ssy = 0;
 
@@ -14,11 +17,13 @@ int8_t r = 0, g = 0, b = 0;
 
 float gyro[3], accel[3], temp;
 
-remoter_DR16_t remoter_DR16 = rc_Init; // 遥控器数据初始化
 
-int16_t speed[4] = {0};
 float vel = 0;
 float pos = 0;
+
+int16_t speed[4] = {0};
+
+
 
 void StarttestTask(void *argument)
 {
@@ -29,7 +34,8 @@ void StarttestTask(void *argument)
 
   /*-----------------------------------------------------初始化---------------------------------------------------*/
   /*串口*/
-  // Serial_Init();
+  Serial_Init();
+  // vofa_init();
 
   //BMI初始化
   // while(BMI088_init())
@@ -54,6 +60,26 @@ void StarttestTask(void *argument)
 
     ssy++;
     osDelay(1);
+
+    /*------------------------vofa测试代码----------------------------------*/
+    //
+    // // 循环读取所有待处理的行
+    // while (Serial_ReadLine(line, sizeof(line))) {
+    //     if (strncmp(line, "Kp:", 3) == 0) {
+    //         kp = atof(line + 3);
+    //     } else if (strncmp(line, "Ki:", 3) == 0) {
+    //         ki = atof(line + 3);
+    //     } else if (strncmp(line, "Kd:", 3) == 0) {
+    //         kd = atof(line + 3);
+    //     }
+    //     // 以后想加别的命令，加 else if 即可
+    // }
+
+    // vofa_JustFloat(ssy , 3.14159);
+    // osDelay(100);
+
+    /*------------------------vofa测试代码----------------------------------*/
+
 
     // //遥控控制大疆电机
     // DJ_Motor_control(&hfdcan2TxFrame, DJ_CHASSIS_ALL_ID , speed);   //底盘电机
@@ -109,7 +135,7 @@ void StarttestTask(void *argument)
     // }
     
 
-    // // 串口测试代码
+    // 串口测试代码
     // Serial_Printf("Hello, World!\r\n");
     // Serial_Printf("%d",Serial_RxData);
     // osDelay(300);
@@ -123,14 +149,15 @@ void StarttestTask(void *argument)
   /* USER CODE END StarttestTask */
 }
 
-void HAL_TIM_23(void)
+void HAL_TIM23_Callback_test_task(void)
 {
-    static uint16_t counter = 0; // 定义一个静态计数器变量
-    counter++; // 每次中断发生时计数器加1
-    if(counter >= 5) 
+    static uint16_t count = 0; // 定义一个静态计数器变量
+    count++; // 每次中断发生时计数器加1
+    if(count >= 5) 
     {
-      counter = 0;
-      speed[0] = (remoter_DR16.ch3) * 10;
+      count = 0;
+      /*遥控器控制大疆电机*/
+      speed[0] = (remoter_DR16.ch3) * 5000.0f / 660.0f;
 
       /*MIT控制达秒电机*/
       // pos = sint_to_float((remoter_DR16.ch2 * 2048.0f / 660.0f) , -3.14f , 3.14f , 12);

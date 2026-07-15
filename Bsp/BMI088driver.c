@@ -13,7 +13,7 @@ float BMI088_GYRO_SEN = BMI088_GYRO_2000_SEN;
 ************************************************************************
 * @brief:      	BMI088_accel_write_single_reg(reg, data)
 * @param:       reg - �Ĵ�����ַ
-*               data - д�������
+*               data - д�������?
 * @retval:     	void
 * @details:    	ͨ��BMI088���ٶȼƵ�SPI����д�뵥���Ĵ����ĺ궨��
 ************************************************************************
@@ -48,7 +48,7 @@ float BMI088_GYRO_SEN = BMI088_GYRO_2000_SEN;
 *               data - �洢��ȡ���ݵĻ�����
 *               len - Ҫ��ȡ���ֽ���
 * @retval:     	void
-* @details:    	ͨ��BMI088���ٶȼƵ�SPI����������ȡ����Ĵ����ĺ궨��
+* @details:    	ͨ��BMI088���ٶȼƵ�SPI����������ȡ����Ĵ����ĺ�?��
 ************************************************************************
 **/
 #define BMI088_accel_read_muli_reg(reg, data, len) \
@@ -62,7 +62,7 @@ float BMI088_GYRO_SEN = BMI088_GYRO_2000_SEN;
 ************************************************************************
 * @brief:      	BMI088_gyro_write_single_reg(reg, data)
 * @param:       reg - �Ĵ�����ַ
-*               data - д�������
+*               data - д�������?
 * @retval:     	void
 * @details:    	ͨ��BMI088�����ǵ�SPI����д�뵥���Ĵ����ĺ궨��
 ************************************************************************
@@ -95,7 +95,7 @@ float BMI088_GYRO_SEN = BMI088_GYRO_2000_SEN;
 *               data - �洢��ȡ���ݵĻ�����
 *               len - Ҫ��ȡ���ֽ���
 * @retval:     	void
-* @details:    	ͨ��BMI088�����ǵ�SPI����������ȡ����Ĵ����ĺ궨��
+* @details:    	ͨ��BMI088�����ǵ�SPI����������ȡ����Ĵ����ĺ�?��
 ************************************************************************
 **/
 #define BMI088_gyro_read_muli_reg(reg, data, len)   \
@@ -119,7 +119,7 @@ static void BMI088_read_muli_reg(uint8_t reg, uint8_t *buf, uint8_t len);
 * @brief:      	write_BMI088_accel_reg_data_error_init(void)
 * @param:       void
 * @retval:     	void
-* @details:    	BMI088���ٶȴ������Ĵ�������д���������ʼ��
+* @details:    	BMI088���ٶȴ������Ĵ�������д���������ʼ��?
 ************************************************************************
 **/
 static uint8_t write_BMI088_accel_reg_data_error[BMI088_WRITE_ACCEL_REG_NUM][3] =
@@ -137,7 +137,7 @@ static uint8_t write_BMI088_accel_reg_data_error[BMI088_WRITE_ACCEL_REG_NUM][3] 
 * @brief:      	write_BMI088_gyro_reg_data_error_init(void)
 * @param:       void
 * @retval:     	void
-* @details:    	BMI088�����Ǵ������Ĵ�������д���������ʼ��
+* @details:    	BMI088�����Ǵ������Ĵ�������д���������ʼ��?
 ************************************************************************
 **/
 static uint8_t write_BMI088_gyro_reg_data_error[BMI088_WRITE_GYRO_REG_NUM][3] =
@@ -154,7 +154,7 @@ static uint8_t write_BMI088_gyro_reg_data_error[BMI088_WRITE_GYRO_REG_NUM][3] =
 ************************************************************************
 * @brief:      	BMI088_init(void)
 * @param:       void
-* @retval:     	uint8_t - �������
+* @retval:     	uint8_t - �������?
 * @details:    	BMI088��������ʼ������������GPIO��SPI��ʼ�����Լ����ٶȺ������ǵĳ�ʼ��
 ************************************************************************
 **/
@@ -174,8 +174,8 @@ uint8_t BMI088_init(void)
 ************************************************************************
 * @brief:      	bmi088_accel_init(void)
 * @param:       void
-* @retval:     	uint8_t - �������
-* @details:    	BMI088���ٶȴ�������ʼ������������ͨ�ż�顢������λ�����üĴ���д�뼰���
+* @retval:     	uint8_t - �������?
+* @details:    	BMI088���ٶȴ�������ʼ������������ͨ�ż��?������λ�����üĴ���д�뼰���?
 ************************************************************************
 **/
 uint8_t bmi088_accel_init(void)
@@ -226,8 +226,8 @@ uint8_t bmi088_accel_init(void)
 ************************************************************************
 * @brief:      	bmi088_gyro_init(void)
 * @param:       void
-* @retval:     	uint8_t - �������
-* @details:    	BMI088�����Ǵ�������ʼ������������ͨ�ż�顢������λ�����üĴ���д�뼰���
+* @retval:     	uint8_t - �������?
+* @details:    	BMI088�����Ǵ�������ʼ������������ͨ�ż��?������λ�����üĴ���д�뼰���?
 ************************************************************************
 **/
 uint8_t bmi088_gyro_init(void)
@@ -325,7 +325,7 @@ void BMI088_read(float gyro[3], float accel[3], float *temperate)
 ************************************************************************
 * @brief:      	BMI088_write_single_reg(uint8_t reg, uint8_t data)
 * @param:       reg - �Ĵ�����ַ
-* @param:       data - д�������
+* @param:       data - д�������?
 * @retval:     	void
 * @details:    	��BMI088������д�뵥���Ĵ���������
 ************************************************************************
@@ -369,7 +369,7 @@ static void BMI088_read_single_reg(uint8_t reg, uint8_t *return_data)
 *               buf - �洢��ȡ���ݵĻ�����
 *               len - Ҫ��ȡ���ֽ���
 * @retval:     	void
-* @details:    	��BMI088������������ȡ����Ĵ���������
+* @details:    	��BMI088������������ȡ����Ĵ���������?
 ************************************************************************
 **/
 static void BMI088_read_muli_reg(uint8_t reg, uint8_t *buf, uint8_t len)

@@ -28,4 +28,33 @@
         }
     ],
     "cortex-debug.variableUseNaturalFormat": true
+
+
+// /*-------------------------------注释设置-----------------------------------------*/
+// //注释
+//     "editor.tokenColorCustomizations": {
+//     "textMateRules": [
+//         {
+//             "scope": "comment",
+//             "settings": {
+//                 "foreground": "#556e6e",  // 普通注释颜色
+//                 "fontStyle": "italic"
+//             }
+//         },
+//         {
+//             "scope": "comment.line.double-slash",  // // 注释
+//             "settings": {
+//                 "foreground": "#6cab42"
+//             }
+//         },
+//         {
+//             "scope": "comment.block.documentation",  // /** */ 文档注释
+//             "settings": {
+//                 "foreground": "#3a9732fd",
+//                 "fontStyle": "italic"
+//             }
+//         }
+//     ]
+// }
+
 }
