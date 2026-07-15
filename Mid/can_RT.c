@@ -188,7 +188,7 @@ void DM_Motor_MIT_control(FDCAN_TxFrame_TypeDef *TxFrame , DM_can_id_e id , floa
 	
     HAL_FDCAN_AddMessageToTxFifoQ(TxFrame->hcan, &TxFrame->Header, data);
 }
-
+//达秒电机位置控制
 void DM_Motor_POS_control(FDCAN_TxFrame_TypeDef *TxFrame , DM_can_id_e id , float P_des , float V_des)
 {
 	uint8_t *vbuf;
@@ -252,6 +252,28 @@ void DJ_Motor_control(FDCAN_TxFrame_TypeDef *TxFrame ,DJ_can_id_e id ,int16_t mo
 
     HAL_FDCAN_AddMessageToTxFifoQ(TxFrame->hcan, &TxFrame->Header, TxFrame->Data);
     
+}
+
+/**
+  * @brief          发送ID为0x700的CAN包,它会设置3508电机进入快速设置ID
+  * @param[in]      none
+  * @retval         none
+  */
+void CAN_cmd_chassis_reset_ID(FDCAN_TxFrame_TypeDef *TxFrame)
+{
+    TxFrame->Header.Identifier = 0x700;
+    TxFrame->Header.DataLength = 8;
+
+    TxFrame->Data[0] = 0;
+    TxFrame->Data[1] = 0;
+    TxFrame->Data[2] = 0;
+    TxFrame->Data[3] = 0;
+    TxFrame->Data[4] = 0;
+    TxFrame->Data[5] = 0;
+    TxFrame->Data[6] = 0;
+    TxFrame->Data[7] = 0;
+
+    HAL_FDCAN_AddMessageToTxFifoQ(TxFrame->hcan, &TxFrame->Header, TxFrame->Data);
 }
 
 /*--------------------------------------------------大疆电机控制-------------------------------------------------------------------*/

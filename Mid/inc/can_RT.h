@@ -106,22 +106,23 @@ extern DM_motor_measure_t DM_motor[4]; //DM-J4310电机
 /*-------------------------------------接收电机数据数据结构体--------------------------------*/
 
 /**-----------------------------------------------------------------函数声明----------------------------------------------------------------------------*/
-int float_to_uint(float x_float, float x_min, float x_max, int bits);
+int float_to_uint(float x_float, float x_min, float x_max, int bits);   
 float uint_to_float(int x_int, float x_min, float x_max, int bits);
 int float_to_sint(float x_float, float x_min, float x_max, int bits);
 float sint_to_float(int x_int, float x_min, float x_max, int bits);
 
 /*---------------------------------------------达秒电机控制-----------------------------------------------------*/
-void DM_Motor_Enable(FDCAN_TxFrame_TypeDef *TxFrame ,DM_control_mode_e mode , DM_can_id_e id);
-void DM_Motor_Disable(FDCAN_TxFrame_TypeDef *TxFrame ,DM_control_mode_e mode , DM_can_id_e id);
-void DM_Motor_speed_control(FDCAN_TxFrame_TypeDef *TxFrame , DM_can_id_e id , float target_speed );
-void DM_Motor_MIT_control(FDCAN_TxFrame_TypeDef *TxFrame , DM_can_id_e id , float pos, float vel,float kp, float kd, float tor);
-void DM_Motor_POS_control(FDCAN_TxFrame_TypeDef *TxFrame , DM_can_id_e id , float P_des , float V_des);
+void DM_Motor_Enable(FDCAN_TxFrame_TypeDef *TxFrame ,DM_control_mode_e mode , DM_can_id_e id);  //使能达秒电机
+void DM_Motor_Disable(FDCAN_TxFrame_TypeDef *TxFrame ,DM_control_mode_e mode , DM_can_id_e id);  //失能达秒电机
+void DM_Motor_speed_control(FDCAN_TxFrame_TypeDef *TxFrame , DM_can_id_e id , float target_speed ); //达秒电机速度控制
+void DM_Motor_MIT_control(FDCAN_TxFrame_TypeDef *TxFrame , DM_can_id_e id , float pos, float vel,float kp, float kd, float tor);    //达秒电机MIT控制
+void DM_Motor_POS_control(FDCAN_TxFrame_TypeDef *TxFrame , DM_can_id_e id , float P_des , float V_des); //达秒电机位置速度控制
 
 
 /*--------------------------------------------大疆电机控制------------------------------------------------*/
 // void DJ_Motor_control(FDCAN_TxFrame_TypeDef *TxFrame ,DJ_can_id_e id ,int16_t DJ_motor_speed[4]); //数组型
 void DJ_Motor_control(FDCAN_TxFrame_TypeDef *TxFrame ,DJ_can_id_e id ,int16_t motor0,int16_t motor1,int16_t motor2,int16_t motor3); //单个型
+void CAN_cmd_chassis_reset_ID(FDCAN_TxFrame_TypeDef *TxFrame);  //快速设置3508电机(C620电调)ID
 
 /*--------------------------------FDCAN中断回调函数can_RT版(已经在bsp_IT.c中调用)------------------------------------------------*/
 void HAL_FDCAN_RxFifo0Callback_can_RT(FDCAN_HandleTypeDef *hfdcan, uint32_t Rxfifo0ITs);
