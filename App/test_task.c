@@ -58,7 +58,7 @@ void StarttestTask(void *argument)
   for(;;)
   { 
 
-    ssy++;
+    // ssy++;
     osDelay(1);
 
     /*------------------------vofa测试代码----------------------------------*/

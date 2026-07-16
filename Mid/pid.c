@@ -27,8 +27,8 @@ pid_type_def pid_3508_single =
     .Kp = 9.4117,
     .Ki = 0.2353,
     .Kd = 0,
-    .max_out = 0,  //最大输出
-    .max_iout = 0, //最大积分输出
+    .max_out = 5000,  //最大输出
+    .max_iout = 5000, //最大积分输出
     .set = 0,
     .fdb = 0,
     .out = 0,
@@ -82,9 +82,38 @@ pid_type_def pid_4310_single =
 
 pid_type_def pid_35008_double_inside =
 {
-    .Kp = 0,
-    .Ki = 0,
-    .Kd = 0,
+    .Kp = 6.0f,
+    .Ki = 0.05f,
+    .Kd = 0.08f,
+    .max_out = 5000,  //最大输出
+    .max_iout = 5000, //最大积分输出
+    .set = 0,
+    .fdb = 0,
+    .out = 0,
+    .Pout = 0,
+    .Iout = 0,
+    .Dout = 0
+};
+pid_type_def pid_35008_double_outside =
+{
+    .Kp = 1.0f,
+    .Ki = 0.1f,
+    .Kd = 0.30f,
+    .max_out = 5000,  //最大输出
+    .max_iout = 5000, //最大积分输出
+    .set = 0,
+    .fdb = 0,
+    .out = 0,
+    .Pout = 0,
+    .Iout = 0,
+    .Dout = 0
+};
+
+pid_type_def pid_6020_double_inside =
+{
+    .Kp = 0.0f,
+    .Ki = 0.00f,
+    .Kd = 0.00f,
     .max_out = 0,  //最大输出
     .max_iout = 0, //最大积分输出
     .set = 0,
@@ -94,7 +123,7 @@ pid_type_def pid_35008_double_inside =
     .Iout = 0,
     .Dout = 0
 };
-pid_type_def pid_35008_double_outside =
+pid_type_def pid_6020_double_outside =
 {
     .Kp = 0,
     .Ki = 0,
