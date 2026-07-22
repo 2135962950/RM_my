@@ -22,17 +22,17 @@ void Serial_Init(void)
 
 void Serial_SendByte(uint8_t Byte)
 {
-	HAL_UART_Transmit(&UARTPORT, &Byte, 1, HAL_MAX_DELAY);
+	HAL_UART_Transmit(&UARTPORT, &Byte, 1, SERIAL_TX_TIMEOUT_MS);
 }
 
 void Serial_SendArray(uint8_t *Array, uint16_t Length)
 {
-	HAL_UART_Transmit(&UARTPORT, Array, Length, HAL_MAX_DELAY);
+	HAL_UART_Transmit(&UARTPORT, Array, Length, SERIAL_TX_TIMEOUT_MS);
 }
 
 void Serial_SendString(char *String)
 {
-	HAL_UART_Transmit(&UARTPORT, (uint8_t *)String, strlen(String), HAL_MAX_DELAY);
+	HAL_UART_Transmit(&UARTPORT, (uint8_t *)String, strlen(String), SERIAL_TX_TIMEOUT_MS);
 }
 
 uint32_t Serial_Pow(uint32_t X, uint32_t Y)
@@ -65,8 +65,8 @@ void Serial_Printf(char *format, ...)
 	char String[100];
 	va_list arg;
 	va_start(arg, format);
-	vsprintf(String, format, arg);
-	va_end(arg);
+	// vsprintf(String, format, arg);
+	vsnprintf(String, sizeof(String), format, arg);  // ← 安全：限制最大 100 字节	va_end(arg);
 	Serial_SendString(String);
 }
 

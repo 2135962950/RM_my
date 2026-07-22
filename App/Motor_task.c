@@ -35,7 +35,7 @@ void StartMotorTask(void *argument)
   {
   
     
-    DJ_Motor_control(&hfdcan2TxFrame, DJ_CHASSIS_ALL_ID , pid_35008_double_inside.out, 0,0,0);   //大疆0x200电机
+    // DJ_Motor_control(&hfdcan2TxFrame, DJ_CHASSIS_ALL_ID , pid_35008_double_inside.out, 0,0,0);   //大疆0x200电机
     osDelay(2);
 
     //接收vofa数据
@@ -51,17 +51,17 @@ void StartMotorTask(void *argument)
         // 要加别的命令，加 else if 即可
     }
 
-    //给vofa发送数据
-    if(vofa_send_flag == 1)
-  {    
-    vofa_send_flag = 0;
-    vofa_JustFloat(pid_35008_double_outside.set , pid_35008_double_outside.fdb);  //发送 设定值 和 反馈值
+  //   //给vofa发送数据
+  //   if(vofa_send_flag == 1)
+  // {    
+  //   vofa_send_flag = 0;
+  //   vofa_JustFloat(pid_35008_double_outside.set , pid_35008_double_outside.fdb);  //发送 设定值 和 反馈值
 
-  }  
-}
+  // }  
+  }
 }
 
-void HAL_TIM23_Callback_Motor_task()  //1ms
+void HAL_TIM24_Callback_Motor_task()  //1ms
 {
   static uint16_t count_1 = 0;
   static uint16_t count_2 = 0;

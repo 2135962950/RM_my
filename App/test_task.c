@@ -81,10 +81,10 @@ void StarttestTask(void *argument)
     /*------------------------vofa测试代码----------------------------------*/
 
 
-    // //遥控控制大疆电机
-    // DJ_Motor_control(&hfdcan2TxFrame, DJ_CHASSIS_ALL_ID , speed);   //底盘电机
-    // DJ_Motor_control(&hfdcan2TxFrame, DJ_GIMBAL_ALL_ID , speed);    //云台电机
-    // osDelay(2);
+    //遥控控制大疆电机
+    // DJ_Motor_control(&hfdcan2TxFrame, DJ_CHASSIS_ALL_ID , 300,0,0,0);   //底盘电机
+    // DJ_Motor_control(&hfdcan2TxFrame, DJ_GIMBAL_ALL_ID , speed[0]);    //云台电机
+    osDelay(2);
 
 
     // // //遥控控制达秒电机
@@ -149,7 +149,7 @@ void StarttestTask(void *argument)
   /* USER CODE END StarttestTask */
 }
 
-void HAL_TIM23_Callback_test_task(void)
+void HAL_TIM24_Callback_test_task(void)
 {
     static uint16_t count = 0; // 定义一个静态计数器变量
     count++; // 每次中断发生时计数器加1

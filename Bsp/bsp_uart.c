@@ -134,7 +134,7 @@ void HAL_UART5_RxEventCallback( uint16_t Size)
 {
         /**
          * 检查接收到的数据长度是否在合理范围内
-         * 正常情况下 SBUS 一帧就是 25 字节
+         * 正常情况下 SBUS 一帧就是 18 字节
          */
         if (Size <= BUFF_SIZE)
         {

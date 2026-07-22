@@ -5,6 +5,11 @@
 #include <stdint.h>
 #include <string.h>
 
+/* 串口发送超时（毫秒）
+    115200bps: 单字节 ~87us, 100字节 ~8.7ms
+    50ms 提供 ~5.7x 安全余量，远小于看门狗周期 */
+#define SERIAL_TX_TIMEOUT_MS    50U
+
 #define UARTPORT huart7
 #define UARTInstance UART7
 

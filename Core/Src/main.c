@@ -113,7 +113,8 @@ int main(void)
 	// HAL_UART_Transmit(&huart10, data, 8, 0xffff);
 
   // HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
-
+  
+  TIM_Start_IT();
 
   /* USER CODE END 2 */
 

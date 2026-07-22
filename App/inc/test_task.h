@@ -3,6 +3,6 @@
 #include "main.h"
 
 
-void HAL_TIM23_Callback_test_task(void);
+void HAL_TIM24_Callback_test_task(void);
 
 #endif /* __TEST_H */

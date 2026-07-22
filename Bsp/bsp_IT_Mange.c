@@ -17,15 +17,22 @@
 #include "can_RT.h"
 
 /*--------------------------------------TIM接收中断回调函数--------------------------------------------*/
+
+//开启接收中断
+void TIM_Start_IT()
+{
+    HAL_TIM_Base_Start_IT(&htim24);
+}
+
 //TIM中断回调函数,已经在main.c的//HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)//中调用
 void TIM_Callback(TIM_HandleTypeDef *htim)  
 {
-    if (htim->Instance == TIM23) //1ms定时器中断
+    if (htim->Instance == TIM24) //1ms定时器中断
     {
         /*--------test_task专用----------*/
-        HAL_TIM23_Callback_test_task();
+        HAL_TIM24_Callback_test_task();
         /*--------Motor_task专用---------*/
-        HAL_TIM23_Callback_Motor_task();
+        HAL_TIM24_Callback_Motor_task();
     }
     
 }
