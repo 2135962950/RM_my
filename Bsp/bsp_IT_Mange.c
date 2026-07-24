@@ -12,9 +12,10 @@
 #include "tim.h"
 #include "test_task.h"
 #include "Motor_task.h"
-#include "bsp_uart.h"
 #include "bsp_serial.h"
 #include "can_RT.h"
+#include "remote.h"
+#include "chassis_task.h"
 
 /*--------------------------------------TIM接收中断回调函数--------------------------------------------*/
 
@@ -33,6 +34,8 @@ void TIM_Callback(TIM_HandleTypeDef *htim)
         HAL_TIM24_Callback_test_task();
         /*--------Motor_task专用---------*/
         HAL_TIM24_Callback_Motor_task();
+        /*--------chassis_task专用---------*/
+        HAL_TIM24_Callback_chassis_task();
     }
     
 }
@@ -45,8 +48,10 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef * huart, uint16_t Size)
 {
     if(huart->Instance == UART5)
     {
-        HAL_UART5_RxEventCallback(Size);
+        HAL_UART5_RxEventCallback(huart, Size);
     }
+    // HAL_UART5_RxEventCallback(huart, Size);
+
 }
 
 //串口接收中断
@@ -63,7 +68,7 @@ void HAL_UART_ErrorCallback(UART_HandleTypeDef * huart)
 {
     if(huart->Instance == UART5)
     {
-        HAL_UART5_ErrorCallback();
+        // HAL_UART5_ErrorCallback();
     }
 }
 /*--------------------------------------UART接收中断回调函数--------------------------------------------*/
@@ -71,6 +76,8 @@ void HAL_UART_ErrorCallback(UART_HandleTypeDef * huart)
 /*----------------------------------------FDCAN接收中断回调------------------------------------------------*/
 void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t Rxfifo0ITs)
 {
+    /*------------chassis_task中CAN接收中断--------------------*/
+    HAL_FDCAN_RxFifo0Callback_chassis_task();
     /*------------can_RT中CAN接收中断---------------------*/
     HAL_FDCAN_RxFifo0Callback_can_RT(hfdcan, Rxfifo0ITs); 
     /*------------Motor_task中CAN接收中断---------------------*/

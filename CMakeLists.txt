@@ -54,15 +54,17 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_SOURCE_DIR}/Bsp/bsp_serial.c
     ${CMAKE_SOURCE_DIR}/Bsp/BMI088driver.c
     ${CMAKE_SOURCE_DIR}/Bsp/BMI088Middleware.c
-    ${CMAKE_SOURCE_DIR}/Bsp/bsp_uart.c
+    
     ${CMAKE_SOURCE_DIR}/Bsp/bsp_can.c
 
     ${CMAKE_SOURCE_DIR}/Mid/can_RT.c
     ${CMAKE_SOURCE_DIR}/Mid/pid.c
     ${CMAKE_SOURCE_DIR}/Mid/vofa.c
+    ${CMAKE_SOURCE_DIR}/Mid/remote.c
 
     ${CMAKE_SOURCE_DIR}/App/test_task.c
     ${CMAKE_SOURCE_DIR}/App/Motor_task.c
+    ${CMAKE_SOURCE_DIR}/App/chassis_task.c
 )
 
 # Add include paths

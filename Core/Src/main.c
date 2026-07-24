@@ -31,8 +31,8 @@
 /* USER CODE BEGIN Includes */
 #include "test_task.h"
 #include "bsp_serial.h"
-#include "bsp_uart.h"
 #include "bsp_IT_Mange.h"
+#include "remote.h"
 
 /* USER CODE END Includes */
 
@@ -112,7 +112,7 @@ int main(void)
   
 	// HAL_UART_Transmit(&huart10, data, 8, 0xffff);
 
-  // HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
+  USART_DMAEx_MultiBuffer_Init(&huart5, SBUS_MultiRx_Buf[0], SBUS_MultiRx_Buf[1], 18);
   
   TIM_Start_IT();
 

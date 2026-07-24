@@ -4,7 +4,7 @@
 #include "test_task.h"
 #include "bsp_serial.h"
 #include "vofa.h"
-#include "bsp_uart.h"
+#include "remote.h"
 #include <stdlib.h>   // for atof
 
 
@@ -38,18 +38,18 @@ void StartMotorTask(void *argument)
     // DJ_Motor_control(&hfdcan2TxFrame, DJ_CHASSIS_ALL_ID , pid_35008_double_inside.out, 0,0,0);   //大疆0x200电机
     osDelay(2);
 
-    //接收vofa数据
-    while (Serial_ReadLine(line, sizeof(line))) 
-    {
-        if (strncmp(line, "Kp:", 3) == 0) {
-            pid_35008_double_outside.Kp = atof(line + 3);
-        } else if (strncmp(line, "Ki:", 3) == 0) {
-            pid_35008_double_outside.Ki = atof(line + 3);
-        } else if (strncmp(line, "Kd:", 3) == 0) {
-            pid_35008_double_outside.Kd = atof(line + 3);
-        }
-        // 要加别的命令，加 else if 即可
-    }
+    // //接收vofa数据
+    // while (Serial_ReadLine(line, sizeof(line))) 
+    // {
+    //     if (strncmp(line, "Kp:", 3) == 0) {
+    //         pid_35008_double_outside.Kp = atof(line + 3);
+    //     } else if (strncmp(line, "Ki:", 3) == 0) {
+    //         pid_35008_double_outside.Ki = atof(line + 3);
+    //     } else if (strncmp(line, "Kd:", 3) == 0) {
+    //         pid_35008_double_outside.Kd = atof(line + 3);
+    //     }
+    //     // 要加别的命令，加 else if 即可
+    // }
 
   //   //给vofa发送数据
   //   if(vofa_send_flag == 1)
@@ -75,11 +75,11 @@ void HAL_TIM24_Callback_Motor_task()  //1ms
     count_3 = 0;
   /*----------------------------------pid双环---------------------------------------------*/
   /*外环位置环(位置式PID)*/
-    // pid_35008_double_outside.set = (remoter_DR16.ch0 + 660) * 8200.0f / 1320.0f;  //外环设定值(双环时使用)--单圈
-    // pid_35008_double_outside.set = (remoter_DR16.ch0 + 660) * 8200.0f / 660.0f;  //外环设定值(双环时使用)--双圈
-    pid_35008_double_outside.set = (remoter_DR16.ch0 + 660) * 8200.0f / 330.0f;  //外环设定值(双环时使用)--四圈
+    // // pid_35008_double_outside.set = (remoter_DR16.ch0 + 660) * 8200.0f / 1320.0f;  //外环设定值(双环时使用)--单圈
+    // // pid_35008_double_outside.set = (remoter_DR16.ch0 + 660) * 8200.0f / 660.0f;  //外环设定值(双环时使用)--双圈
+    // pid_35008_double_outside.set = (remoter_DR16.ch0 + 660) * 8200.0f / 330.0f;  //外环设定值(双环时使用)--四圈
 
-    pid_35008_double_inside.set = PID_calc(&pid_35008_double_outside, pid_35008_double_outside.fdb, pid_35008_double_outside.set);  //外环计算后放入内环设定值
+    // pid_35008_double_inside.set = PID_calc(&pid_35008_double_outside, pid_35008_double_outside.fdb, pid_35008_double_outside.set);  //外环计算后放入内环设定值
     
   }
   if(count_1 >= 2)
@@ -94,7 +94,7 @@ void HAL_TIM24_Callback_Motor_task()  //1ms
     // pid_35008_double_inside.set = remoter_DR16.ch3 * 5000.0f / 660.0f;  //内环设定值(单环时使用)
     // PID_calc(&pid_35008_double_inside , pid_35008_double_inside.fdb , pid_35008_double_inside.set); //内环计算(单环时使用)
 
-    PID_calc(&pid_35008_double_inside , pid_35008_double_inside.fdb , pid_35008_double_inside.set); //内环计算 (双环时使用)
+    // PID_calc(&pid_35008_double_inside , pid_35008_double_inside.fdb , pid_35008_double_inside.set); //内环计算 (双环时使用)
   }
   if(count_2 >= 50)
   {
@@ -109,18 +109,18 @@ void HAL_FDCAN_RxFifo0Callback_Motor_task(void)
   // pid_3508_single.fdb = DJ_motor[0].speed_rpm;  //更新3508单环PID的反馈值
 
   /*----------------------------------pid双环---------------------------------------------*/
-  int16_t delta = DJ_motor[0].ecd - DJ_motor[0].last_ecd;  //计算位置变化量
-  if(delta > 4100)//如果位置变化量大于4100 (即正方向转超过半圈)
-  {
-    delta -= 8200;   // 正向过零
-  }
-  else if (delta < -4100)
-  {
-    delta += 8200;   // 负向过零
-  }
-  continuous_angle += delta;
-  pid_35008_double_outside.fdb = continuous_angle; //更新3508内环PID的反馈值
-  pid_35008_double_inside.fdb = DJ_motor[0].speed_rpm; //更新3508内环PID的反馈值
+  // int16_t delta = DJ_motor[0].ecd - DJ_motor[0].last_ecd;  //计算位置变化量
+  // if(delta > 4100)//如果位置变化量大于4100 (即正方向转超过半圈)
+  // {
+  //   delta -= 8200;   // 正向过零
+  // }
+  // else if (delta < -4100)
+  // {
+  //   delta += 8200;   // 负向过零
+  // }
+  // continuous_angle += delta;
+  // pid_35008_double_outside.fdb = continuous_angle; //更新3508内环PID的反馈值
+  // pid_35008_double_inside.fdb = DJ_motor[0].speed_rpm; //更新3508内环PID的反馈值
 }
 
 

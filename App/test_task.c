@@ -4,7 +4,7 @@
 #include "bsp_key.h"
 #include "bsp_serial.h"
 #include "BMI088driver.h"
-#include "bsp_uart.h"  
+#include "remote.h"
 #include "can_RT.h"
 #include "vofa.h"
 #include <fdcan.h>
@@ -49,7 +49,7 @@ void StarttestTask(void *argument)
   // DM_Motor_Enable(&hfdcan1TxFrame , DM_MODE_POS , DM_CAN_ID_M1);//达秒电机使能
 
   /*遥控器接收*/
-  HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
+  // HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE);
 
 
   /*-------------------------------------------------------初始化---------------------------------------------------*/
@@ -82,7 +82,7 @@ void StarttestTask(void *argument)
 
 
     //遥控控制大疆电机
-    // DJ_Motor_control(&hfdcan2TxFrame, DJ_CHASSIS_ALL_ID , 300,0,0,0);   //底盘电机
+    // DJ_Motor_control(&hfdcan2TxFrame, DJ_CHASSIS_ALL_ID , speed[0],0,0,0);   //底盘电机
     // DJ_Motor_control(&hfdcan2TxFrame, DJ_GIMBAL_ALL_ID , speed[0]);    //云台电机
     osDelay(2);
 
