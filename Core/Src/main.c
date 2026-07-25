@@ -112,9 +112,9 @@ int main(void)
   
 	// HAL_UART_Transmit(&huart10, data, 8, 0xffff);
 
-  USART_DMAEx_MultiBuffer_Init(&huart5, SBUS_MultiRx_Buf[0], SBUS_MultiRx_Buf[1], 18);
+  USART_DMAEx_MultiBuffer_Init(&huart5, SBUS_MultiRx_Buf[0], SBUS_MultiRx_Buf[1], 18); //开启遥控器接收
   
-  TIM_Start_IT();
+  TIM_Start_IT(); //开启定时器
 
   /* USER CODE END 2 */
 

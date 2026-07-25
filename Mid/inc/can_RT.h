@@ -17,7 +17,7 @@ typedef enum
     CAN_YAW_MOTOR_ID = 0x205,
     CAN_PIT_MOTOR_ID = 0x206,
     CAN_TRIGGER_MOTOR_ID = 0x207,
-    DJ_GIMBAL_ALL_ID = 0x1FF,
+    DJ_GIMBAL_ALL_ID = 0x1FE,
 
 } DJ_can_id_e;
 

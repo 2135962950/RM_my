@@ -50,18 +50,21 @@ typedef struct
 /*------------------------------------------------pid结构体声明----------------------------------------------------*/
 /*-----------------------------pid单环(速度环[位置式])------------------------------*/
 extern pid_type_def pid_3508_single[4] ;
-extern pid_type_def pid_2006_single ;
-extern pid_type_def pid_6020_single ;
-extern pid_type_def pid_4310_single ;
+extern pid_type_def pid_2006_single[4];
+extern pid_type_def pid_6020_single[4];
+extern pid_type_def pid_4310_single[4];
 /*-------------------pid双环(内:速度环[增量式]+外:位置环[位置式])----------------------*/
-extern pid_type_def pid_35008_double_inside;
-extern pid_type_def pid_35008_double_outside;
+extern pid_type_def pid_35008_double_inside[4];
+extern pid_type_def pid_35008_double_outside[4];
 
+extern pid_type_def pid_6020_double_inside[4];
+extern pid_type_def pid_6020_double_outside[4];
 
 /*------------------------------------------------pid结构体声明----------------------------------------------------*/
 
-/*-------------------------------------------------PID参数-------------------------------------*/
-extern float pid_3508_parm[3];
+extern float pid_6020_double_inside_param[3];
+extern float pid_6020_double_outside_param[3];
+
 
 
 

@@ -44,7 +44,7 @@ void StarttestTask(void *argument)
   // }
 
   /*CAN*/
-  can_filter_init(); //CAN初始化
+  // can_filter_init(); //CAN初始化
 
   // DM_Motor_Enable(&hfdcan1TxFrame , DM_MODE_POS , DM_CAN_ID_M1);//达秒电机使能
 
@@ -83,7 +83,7 @@ void StarttestTask(void *argument)
 
     //遥控控制大疆电机
     // DJ_Motor_control(&hfdcan2TxFrame, DJ_CHASSIS_ALL_ID , speed[0],0,0,0);   //底盘电机
-    // DJ_Motor_control(&hfdcan2TxFrame, DJ_GIMBAL_ALL_ID , speed[0]);    //云台电机
+    // DJ_Motor_control(&hfdcan2TxFrame, DJ_GIMBAL_ALL_ID , speed[0],0,0,0);    //云台电机
     osDelay(2);
 
 
@@ -157,7 +157,7 @@ void HAL_TIM24_Callback_test_task(void)
     {
       count = 0;
       /*遥控器控制大疆电机*/
-      speed[0] = (remoter_DR16.ch3) * 5000.0f / 660.0f;
+      // speed[0] = (remoter_DR16.ch3) * 5000.0f / 660.0f;
 
       /*MIT控制达秒电机*/
       // pos = sint_to_float((remoter_DR16.ch2 * 2048.0f / 660.0f) , -3.14f , 3.14f , 12);

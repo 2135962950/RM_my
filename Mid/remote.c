@@ -87,7 +87,7 @@ void rc_to_remoter( uint8_t *buff, remoter_DR16_t *rc)
 
 
 
-//
+//串口5空闲中断
 void HAL_UART5_RxEventCallback(UART_HandleTypeDef *huart,uint16_t Size)
 { 
 

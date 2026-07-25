@@ -22,109 +22,22 @@
 /*------------------------------------PID结构体定义--------------------------------------------*/
 /*-----------------------------pid单环(速度环[增量式])------------------------------*/
 pid_type_def pid_3508_single[4];  
-float pid_3508_parm[3] = {9.4117, 0.2353, 0};
-pid_type_def pid_2006_single =
-{
-    .Kp = 0,
-    .Ki = 0,
-    .Kd = 0,
-    .max_out = 0,  //最大输出
-    .max_iout = 0, //最大积分输出
-    .set = 0,
-    .fdb = 0,
-    .out = 0,
-    .Pout = 0,
-    .Iout = 0,
-    .Dout = 0
-};
-pid_type_def pid_6020_single =
-{
-    .Kp = 0,
-    .Ki = 0,
-    .Kd = 0,
-    .max_out = 0,  //最大输出
-    .max_iout = 0, //最大积分输出
-    .set = 0,
-    .fdb = 0,
-    .out = 0,
-    .Pout = 0,
-    .Iout = 0,
-    .Dout = 0
-};
-pid_type_def pid_4310_single =
-{
-    .Kp = 0,
-    .Ki = 0,
-    .Kd = 0,
-    .max_out = 0,  //最大输出
-    .max_iout = 0, //最大积分输出
-    .set = 0,
-    .fdb = 0,
-    .out = 0,
-    .Pout = 0,
-    .Iout = 0,
-    .Dout = 0
-};
+pid_type_def pid_2006_single[4];
+pid_type_def pid_6020_single[4];
+pid_type_def pid_4310_single[4];
 /*-------------------pid双环(内:速度环[增量式]+外:位置环[位置式])----------------------*/
 
-pid_type_def pid_35008_double_inside =
-{
-    .Kp = 6.0f,
-    .Ki = 0.05f,
-    .Kd = 0.08f,
-    .max_out = 5000,  //最大输出
-    .max_iout = 5000, //最大积分输出
-    .set = 0,
-    .fdb = 0,
-    .out = 0,
-    .Pout = 0,
-    .Iout = 0,
-    .Dout = 0
-};
-pid_type_def pid_35008_double_outside =
-{
-    .Kp = 1.0f,
-    .Ki = 0.1f,
-    .Kd = 0.30f,
-    .max_out = 5000,  //最大输出
-    .max_iout = 5000, //最大积分输出
-    .set = 0,
-    .fdb = 0,
-    .out = 0,
-    .Pout = 0,
-    .Iout = 0,
-    .Dout = 0
-};
+pid_type_def pid_35008_double_inside[4];
+float pid_35008_double_inside_param[3]={6.0f,0.05f,0.08f};
 
-pid_type_def pid_6020_double_inside =
-{
-    .Kp = 0.0f,
-    .Ki = 0.00f,
-    .Kd = 0.00f,
-    .max_out = 0,  //最大输出
-    .max_iout = 0, //最大积分输出
-    .set = 0,
-    .fdb = 0,
-    .out = 0,
-    .Pout = 0,
-    .Iout = 0,
-    .Dout = 0
-};
-pid_type_def pid_6020_double_outside =
-{
-    .Kp = 0,
-    .Ki = 0,
-    .Kd = 0,
-    .max_out = 0,  //最大输出
-    .max_iout = 0, //最大积分输出
-    .set = 0,
-    .fdb = 0,
-    .out = 0,
-    .Pout = 0,
-    .Iout = 0,
-    .Dout = 0
-};
+pid_type_def pid_35008_double_outside[4];
+float pid_35008_double_outside_param[3]={1.0f,0.1f,0.30f};
 
+pid_type_def pid_6020_double_inside[4];
+float pid_6020_double_inside_param[3]={0.3f,0.02f,0.01f};
+
+pid_type_def pid_6020_double_outside[4];
+float pid_6020_double_outside_param[3]={5.5f,0.01f,0.05f};
 
 /*------------------------------------PID结构体定义--------------------------------------------*/
 
