@@ -15,7 +15,8 @@
 #include "bsp_serial.h"
 #include "can_RT.h"
 #include "remote.h"
-#include "chassis_task.h"
+#include "Chassis_task.h"
+#include "IMU_task.h"
 
 /*--------------------------------------TIM接收中断回调函数--------------------------------------------*/
 
@@ -30,6 +31,8 @@ void TIM_Callback(TIM_HandleTypeDef *htim)
 {
     if (htim->Instance == TIM24) //1ms定时器中断
     {
+        /*--------IMU_task专用---------*/
+        HAL_TIM24_Callback_IMU_task();
         /*--------test_task专用----------*/
         HAL_TIM24_Callback_test_task();
         /*--------Motor_task专用---------*/

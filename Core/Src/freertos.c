@@ -83,6 +83,13 @@ const osThreadAttr_t IMUTask_attributes = {
   .stack_size = 1024 * 4,
   .priority = (osPriority_t) osPriorityHigh,
 };
+/* Definitions for GiobalTask */
+osThreadId_t GiobalTaskHandle;
+const osThreadAttr_t GiobalTask_attributes = {
+  .name = "GiobalTask",
+  .stack_size = 256 * 4,
+  .priority = (osPriority_t) osPriorityLow,
+};
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
@@ -94,6 +101,7 @@ void StarttestTask(void *argument);
 void StartMotorTask(void *argument);
 void StartchassisTask(void *argument);
 void StartIMUTask(void *argument);
+void StartGiobalTask(void *argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
@@ -138,6 +146,9 @@ void MX_FREERTOS_Init(void) {
 
   /* creation of IMUTask */
   IMUTaskHandle = osThreadNew(StartIMUTask, NULL, &IMUTask_attributes);
+
+  /* creation of GiobalTask */
+  GiobalTaskHandle = osThreadNew(StartGiobalTask, NULL, &GiobalTask_attributes);
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
@@ -237,6 +248,24 @@ __weak void StartIMUTask(void *argument)
     osDelay(1);
   }
   /* USER CODE END StartIMUTask */
+}
+
+/* USER CODE BEGIN Header_StartGiobalTask */
+/**
+* @brief Function implementing the GiobalTask thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_StartGiobalTask */
+__weak void StartGiobalTask(void *argument)
+{
+  /* USER CODE BEGIN StartGiobalTask */
+  /* Infinite loop */
+  for(;;)
+  {
+    osDelay(1);
+  }
+  /* USER CODE END StartGiobalTask */
 }
 
 /* Private application code --------------------------------------------------*/

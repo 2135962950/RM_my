@@ -15,7 +15,7 @@ uint32_t ssy = 0;
 
 int8_t r = 0, g = 0, b = 0;
 
-float gyro[3], accel[3], temp;
+static float gyro[3], accel[3], temp;
 
 
 float vel = 0;

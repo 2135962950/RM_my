@@ -64,8 +64,9 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
 
     ${CMAKE_SOURCE_DIR}/App/test_task.c
     ${CMAKE_SOURCE_DIR}/App/Motor_task.c
-    ${CMAKE_SOURCE_DIR}/App/chassis_task.c
+    ${CMAKE_SOURCE_DIR}/App/Chassis_task.c
     ${CMAKE_SOURCE_DIR}/App/IMU_task.c
+    ${CMAKE_SOURCE_DIR}/App/Global_task.c
 )
 
 # Add include paths

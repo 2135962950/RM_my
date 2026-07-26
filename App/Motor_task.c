@@ -41,28 +41,28 @@ void StartMotorTask(void *argument)
   
     
     // DJ_Motor_control(&hfdcan2TxFrame, DJ_CHASSIS_ALL_ID , pid_35008_double_inside.out, 0,0,0);   //大疆0x200电机
-    DJ_Motor_control(&hfdcan2TxFrame, DJ_GIMBAL_ALL_ID , pid_6020_double_inside[0].out, 0,0,0);   //大疆0x1FE电机
+    // DJ_Motor_control(&hfdcan2TxFrame, DJ_GIMBAL_ALL_ID , pid_6020_double_inside[0].out, 0,0,0);   //大疆0x1FE电机
     osDelay(2);
 
     //接收vofa数据
-    while (Serial_ReadLine(line, sizeof(line))) 
-    {
-        if (strncmp(line, "Kp:", 3) == 0) {
-            pid_6020_double_outside[0].Kp = atof(line + 3);
-        } else if (strncmp(line, "Ki:", 3) == 0) {
-            pid_6020_double_outside[0].Ki = atof(line + 3);
-        } else if (strncmp(line, "Kd:", 3) == 0) {
-            pid_6020_double_outside[0].Kd = atof(line + 3);
-        }
-        // 要加别的命令，加 else if 即可
-    }
+    // while (Serial_ReadLine(line, sizeof(line))) 
+    // {
+    //     if (strncmp(line, "Kp:", 3) == 0) {
+    //         pid_6020_double_outside[0].Kp = atof(line + 3);
+    //     } else if (strncmp(line, "Ki:", 3) == 0) {
+    //         pid_6020_double_outside[0].Ki = atof(line + 3);
+    //     } else if (strncmp(line, "Kd:", 3) == 0) {
+    //         pid_6020_double_outside[0].Kd = atof(line + 3);
+    //     }
+    //     // 要加别的命令，加 else if 即可
+    // }
 
     //给vofa发送数据
-    if(vofa_send_flag == 1)
-  {    
-    vofa_send_flag = 0;
-    vofa_JustFloat(pid_6020_double_outside[0].set , pid_6020_double_outside[0].fdb);  //发送 设定值 和 反馈值
-  }  
+  //   if(vofa_send_flag == 1)
+  // {    
+  //   vofa_send_flag = 0;
+  //   vofa_JustFloat(pid_6020_double_outside[0].set , pid_6020_double_outside[0].fdb);  //发送 设定值 和 反馈值
+  // }  
   }
 }
 
