@@ -1,0 +1,60 @@
+{
+    "VsCodeTaskButtons.showCounter": true,
+    "VsCodeTaskButtons.tasks": [
+        {
+            "label": "$(wrench) Configure",
+            "task": "CMake Configure",
+            "tooltip": "Run CMake Configure Task"
+        },
+        {
+            "label": "$(tools) Build",
+            "task": "CMake Build",
+            "tooltip": "Run CMake Build Task"
+        },
+        {
+            "label": "$(chip) Flash(DAP)",
+            "task": "Flash(DAP)",
+            "tooltip": "Run Flash(DAP) Task"
+        },
+        {
+            "label": "$(chip) Flash(ST-Link)",
+            "task": "Flash(ST-Link)",
+            "tooltip": "Run Flash(ST-Link) Task"
+        },
+        {
+            "label": "$(chip) Flash(J-Link)",
+            "task": "Flash(J-Link)",
+            "tooltip": "Run Flash(J-Link) Task"
+        }
+    ],
+    "cortex-debug.variableUseNaturalFormat": true,
+
+
+// /*-------------------------------注释设置-----------------------------------------*/
+//注释
+    "editor.tokenColorCustomizations": {
+    "textMateRules": [
+        {
+            "scope": "comment",
+            "settings": {
+                "foreground": "#79d127",  // 普通注释颜色
+                "fontStyle": "italic"
+            }
+        },
+        {
+            "scope": "comment.line.double-slash",  // // 注释
+            "settings": {
+                "foreground": "#7cd442"
+            }
+        },
+        {
+            "scope": "comment.block.documentation",  // /** */ 文档注释
+            "settings": {
+                "foreground": "#72d837fd",
+                "fontStyle": "italic"
+            }
+        }
+    ]
+}
+
+}

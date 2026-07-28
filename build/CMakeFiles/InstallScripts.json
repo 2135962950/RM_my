@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"D:/RoboMaster/Projects/Mike_Dragon/build/cmake_install.cmake",
+		"D:/RoboMaster/Projects/Mike_Dragon/build/cmake/stm32cubemx/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
