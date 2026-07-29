@@ -10,8 +10,11 @@
     50ms 提供 ~5.7x 安全余量，远小于看门狗周期 */
 #define SERIAL_TX_TIMEOUT_MS    50U
 
-#define UARTPORT huart7
-#define UARTInstance UART7
+#define UARTPORT huart1
+#define UARTInstance USART1
+
+// #define UARTPORT huart7
+// #define UARTInstance UART7
 
 /*环形缓冲区*/
 #define RX_BUF_SIZE 256
@@ -35,6 +38,7 @@ uint8_t Serial_GetRxData(void);
 
 uint8_t Serial_ReadLine(char *line_buf, uint16_t max_len);
 
+void HAL_USART1_RxCpltCallback(void);
 void HAL_UART7_RxCpltCallback(void);
 
 #endif

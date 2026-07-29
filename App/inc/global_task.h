@@ -3,6 +3,13 @@
 
 #include "main.h"
 
+// typedef struct
+// {
+//     float yaw_continous;   // 偏航角 (rad) 连续角度
+//     float pitch;           // 俯仰角 (rad) 
+
+
+// }global_state_t;
 
 
 

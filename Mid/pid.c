@@ -25,6 +25,7 @@ pid_type_def pid_3508_single[4];
 pid_type_def pid_2006_single[4];
 pid_type_def pid_6020_single[4];
 pid_type_def pid_4310_single[4];
+
 /*-------------------pid双环(内:速度环[增量式]+外:位置环[位置式])----------------------*/
 
 pid_type_def pid_35008_double_inside[4];
@@ -39,9 +40,18 @@ float pid_6020_double_inside_param[3]={0.3f,0.02f,0.01f};
 pid_type_def pid_6020_double_outside[4];
 float pid_6020_double_outside_param[3]={5.5f,0.01f,0.05f};
 
+/*----------------------云台6020----------------------*/ //yaw+pitch
+pid_type_def global_6020_yaw_inside; 
+float global_6020_yaw_inside_param[3] = {1.3f,0.00f,0.02f}; //yaw
+pid_type_def global_6020_yaw_outside; 
+float global_6020_yaw_outside_param[3] = {0.6f,0.001f,7.00f}; //yaw
+
+pid_type_def global_6020_pitch; 
+float global_6020_pitch_param[3] = {0.0f,0.00f,0.00f}; //pitch
+
 /*------------------------------------PID结构体定义--------------------------------------------*/
 
-
+//限幅函数 对称限幅
 #define LimitMax(input, max)   \
     {                          \
         if (input > max)       \
@@ -53,6 +63,20 @@ float pid_6020_double_outside_param[3]={5.5f,0.01f,0.05f};
             input = -max;      \
         }                      \
     }
+    
+//限幅函数 非对称限幅
+#define Limit(input, max, min)   \
+    {                          \
+        if (input > max)       \
+        {                      \
+            input = max;       \
+        }                      \
+        else if (input < min) \
+        {                      \
+            input = min;      \
+        }                      \
+    }
+
 
 /**
   * @brief          pid struct data init
@@ -163,4 +187,5 @@ void PID_clear(pid_type_def *pid)
     pid->Dbuf[0] = pid->Dbuf[1] = pid->Dbuf[2] = 0.0f;
     pid->out = pid->Pout = pid->Iout = pid->Dout = 0.0f;
     pid->fdb = pid->set = 0.0f;
+    
 }

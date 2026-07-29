@@ -124,10 +124,18 @@ uint8_t Serial_ReadLine(char *line_buf, uint16_t max_len)
 // 	}
 // }
 
-void HAL_UART7_RxCpltCallback(void)
+void HAL_USART1_RxCpltCallback(void)
 {
     Serial_RxFlag = 1;
     rx_buf[rx_write_idx++ % RX_BUF_SIZE] = Serial_RxData;
     HAL_UART_Receive_IT(&UARTPORT, (uint8_t *)&Serial_RxData, 1);
 
+}
+
+
+void HAL_UART7_RxCpltCallback(void)
+{
+    // Serial_RxFlag = 1;
+    // rx_buf[rx_write_idx++ % RX_BUF_SIZE] = Serial_RxData;
+    // HAL_UART_Receive_IT(&UARTPORT, (uint8_t *)&Serial_RxData, 1);
 }

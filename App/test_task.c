@@ -7,6 +7,7 @@
 #include "remote.h"
 #include "can_RT.h"
 #include "vofa.h"
+#include "IMU_task.h"
 #include <fdcan.h>
 #include <stdlib.h>   // for atof
 
@@ -23,6 +24,8 @@ uint32_t ssy = 0;
 
 int16_t speed[4] = {0};
 
+static uint8_t vofa_send_flag = 0;  //vofa发送标志位
+
 
 
 void StarttestTask(void *argument)
@@ -35,7 +38,7 @@ void StarttestTask(void *argument)
   /*-----------------------------------------------------初始化---------------------------------------------------*/
   /*串口*/
   // Serial_Init();
-  // vofa_init();
+  vofa_init();
 
   //BMI初始化
   // while(BMI088_init())
@@ -59,7 +62,14 @@ void StarttestTask(void *argument)
   { 
 
     // ssy++;
-    osDelay(1);
+    osDelay(2);
+        //给vofa发送数据
+    // if(vofa_send_flag == 1)
+    // {    
+    //   vofa_send_flag = 0;
+    //   vofa_JustFloat(imu_data.yaw , imu_data.pitch);  //发送 设定值 和 反馈值
+    // }  
+
 
     /*------------------------vofa测试代码----------------------------------*/
     //
@@ -84,7 +94,7 @@ void StarttestTask(void *argument)
     //遥控控制大疆电机
     // DJ_Motor_control(&hfdcan2TxFrame, DJ_CHASSIS_ALL_ID , speed[0],0,0,0);   //底盘电机
     // DJ_Motor_control(&hfdcan3TxFrame, DJ_GIMBAL_ALL_ID , speed[0],speed[1],0,0);    //云台电机
-    osDelay(2);
+    // osDelay(2);
 
 
     // // //遥控控制达秒电机
@@ -151,11 +161,13 @@ void StarttestTask(void *argument)
 
 void HAL_TIM24_Callback_test_task(void)
 {
-    static uint16_t count = 0; // 定义一个静态计数器变量
-    count++; // 每次中断发生时计数器加1
-    if(count >= 5) 
+    static uint16_t count_0 = 0; // 定义一个静态计数器变量
+    static uint16_t count_1 = 0;
+    count_0++; // 每次中断发生时计数器加1
+    count_1++;
+    if(count_0 >= 5) 
     {
-      count = 0;
+      count_0 = 0;
       /*遥控器控制大疆电机*/
       // speed[0] = (remoter_DR16.ch3) * 5000.0f / 660.0f;
       // speed[1] = (remoter_DR16.ch1) * 5000.0f / 660.0f;
@@ -182,6 +194,11 @@ void HAL_TIM24_Callback_test_task(void)
       // r += 100;
       // g = 100;
       // b = 100;
+    }
+    if(count_1 >= 10)
+    {
+      count_1 = 0;
+      vofa_send_flag = 1;
     }
 }
 

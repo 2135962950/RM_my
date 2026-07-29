@@ -59,32 +59,42 @@ void HAL_FDCAN_RxFifo0Callback_can_RT(FDCAN_HandleTypeDef *hfdcan, uint32_t Rxfi
                 break;          
 	    }
     }   
-    else if(hfdcan == &hfdcan2 || hfdcan == &hfdcan3)
+    else if(hfdcan == &hfdcan2)
     {
-        // DJ电机反馈帧解析(底盘加云台yaw pitch)
         switch (fdcan_rx_header.Identifier)
-        {
-            case CAN_3508_M1_ID:
-            case CAN_3508_M2_ID:
-            case CAN_3508_M3_ID:
-            case CAN_3508_M4_ID:
-            case CAN_YAW_MOTOR_ID:
-            case CAN_PIT_MOTOR_ID:
-            case CAN_TRIGGER_MOTOR_ID:
-            {
-                static uint8_t i = 0;
-                //get motor id
-                i = fdcan_rx_header.Identifier - CAN_3508_M1_ID;
-                get_DJ_motor_measure(&DJ_motor[i], fdcan_rx_data);
+	    {
+ 		    case 0x201: 
+                get_DJ_motor_measure(&DJ_motor[0], fdcan_rx_data);
                 break;
-            }
-        
+ 		    case 0x202: 
+                get_DJ_motor_measure(&DJ_motor[1], fdcan_rx_data);
+                break;
+ 		    case 0x203: 
+                get_DJ_motor_measure(&DJ_motor[2], fdcan_rx_data);
+                break;
+ 		    case 0x204: 
+                get_DJ_motor_measure(&DJ_motor[3], fdcan_rx_data);
+                break;
             default:
-            {
-                break;
-            }
-        }
+                break;          
+	    }
+
     }
+    else if(hfdcan == &hfdcan3)
+    {
+        switch (fdcan_rx_header.Identifier)
+	    {
+ 		    case 0x205: 
+                get_DJ_motor_measure(&DJ_motor[4], fdcan_rx_data);
+                break;
+ 		    case 0x206: 
+                get_DJ_motor_measure(&DJ_motor[5], fdcan_rx_data);
+                break;
+            default:
+                break;          
+	    }
+    }
+
 
 }
 /*--------------------------------------------------CAN数据反馈----------------------------------------------------------------*/

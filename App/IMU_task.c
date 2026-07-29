@@ -1,6 +1,7 @@
 #include "IMU_task.h"
 #include "BMI088driver.h"
 #include "cmsis_os2.h"
+#include "vofa.h"
 
 /* 圆周率常量 */
 #define PI  (3.14159265358979323846f)
@@ -21,7 +22,6 @@ static float integral_fbx, integral_fby, integral_fbz;
 void StartIMUTask(void *argument)
 {
     (void)argument;
-
     /* 初始化 IMU (含陀螺仪零偏校准) */
     IMU_Init();
 
@@ -338,12 +338,18 @@ void IMU_Update(void)
 void HAL_TIM24_Callback_IMU_task(void)
 {
     static uint16_t count = 0;
+    static uint16_t count_1 = 0;
 
     count++;
+    count_1++;
     if (count >= 1)  /* 每1ms 通知一次 */
     {
         count = 0;
         osThreadFlagsSet(IMUTaskHandle, 0x01);
+    }
+    if (count_1 >= 10)  /* 每10ms 通知一次 */
+    {
+        count_1 = 0;
     }
 }
 

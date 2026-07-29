@@ -10,11 +10,12 @@
 
 remoter_DR16_t remoter_DR16 = rc_Init;//遥控器数据解析值
 
+volatile uint32_t rc_heartbeat = 0;  //遥控器接收心跳计数
 
 uint8_t SBUS_MultiRx_Buf[2][RC_FRAME_LENGTH];  //定义遥控器接收的双缓冲区
 
 /**brief: DMA双缓冲区初始化
- * 
+ *
  * @parm:
  * UART_HandleTypeDef *huart:   接收哪个串口数据的结构体指针
  * uint32_t *DstAddress:        第一个缓冲区的地址
@@ -32,7 +33,7 @@ void USART_DMAEx_MultiBuffer_Init(UART_HandleTypeDef *huart, uint8_t *DstAddress
  SET_BIT(huart->Instance->CR3,USART_CR3_DMAR);  //使能串口DMA模式
 
  __HAL_UART_ENABLE_IT(huart, UART_IT_IDLE);  //使能串口的空闲中断
- 
+
 do{__HAL_DMA_DISABLE(huart->hdmarx);
   }while(((DMA_Stream_TypeDef  *)huart->hdmarx->Instance)->CR & DMA_SxCR_EN);  //在设置DMA接收起点和终点时关闭DMA数据传输
 
@@ -53,8 +54,8 @@ __HAL_DMA_ENABLE(huart->hdmarx);	  //使能DMA
 /* ======================== 遥控器数据解析 ======================== */
 /**
  * @brief:
- * 把从遥控器接收的原始数据转化为可用数据 
- *        
+ * 把从遥控器接收的原始数据转化为可用数据
+ *
  * @param rc    解析后遥控器数据指针
  * @param buff  遥控器原始数据指针
  */
@@ -70,18 +71,18 @@ void rc_to_remoter( uint8_t *buff, remoter_DR16_t *rc)
   rc->ch3 -= 1024;
   rc->roll = (buff[16] | (buff[17] << 8)) & 0x07FF;  //左上角滚轮
   rc->roll -= 1024;
- 
+
   rc->sw1 = ((buff[5] >> 4) & 0x000C) >> 2;
   rc->sw2 = (buff[5] >> 4) & 0x0003;//sw1和sw2的值分别由相应的位计算得出
-	
+
   if ((abs(rc->ch0) > 660) || \
       (abs(rc->ch1) > 660) || \
       (abs(rc->ch2) > 660) || \
       (abs(rc->ch3) > 660))
-	  
+
   {
     memset(rc, 0, sizeof(remoter_DR16_t));//如果任一通道的绝对值超过660，表示接收到异常数据，则将rc结构体的所有内容清零
-  }		
+  }
 }
 
 
@@ -89,33 +90,75 @@ void rc_to_remoter( uint8_t *buff, remoter_DR16_t *rc)
 
 //串口5空闲中断
 void HAL_UART5_RxEventCallback(UART_HandleTypeDef *huart,uint16_t Size)
-{ 
+{
 
- if(((((DMA_Stream_TypeDef  *)huart->hdmarx->Instance)->CR) & DMA_SxCR_CT ) == RESET) 
- { 
-	  __HAL_DMA_DISABLE(huart->hdmarx); 
+ if(((((DMA_Stream_TypeDef  *)huart->hdmarx->Instance)->CR) & DMA_SxCR_CT ) == RESET)
+ {
+	  __HAL_DMA_DISABLE(huart->hdmarx);
 
-	  ((DMA_Stream_TypeDef  *)huart->hdmarx->Instance)->CR |= DMA_SxCR_CT; 
- 
-	  __HAL_DMA_SET_COUNTER(huart->hdmarx,SBUS_RX_BUF_NUM); 
+	  ((DMA_Stream_TypeDef  *)huart->hdmarx->Instance)->CR |= DMA_SxCR_CT;
 
-	  if(Size == RC_FRAME_LENGTH) 
-	  { 
-		  rc_to_remoter(SBUS_MultiRx_Buf[0],&remoter_DR16); 
-	  } 
- 
- }else{ 
-	 __HAL_DMA_DISABLE(huart->hdmarx); 
+	  __HAL_DMA_SET_COUNTER(huart->hdmarx,SBUS_RX_BUF_NUM);
 
-	  ((DMA_Stream_TypeDef  *)huart->hdmarx->Instance)->CR &= ~(DMA_SxCR_CT); 
- 
-	  __HAL_DMA_SET_COUNTER(huart->hdmarx,SBUS_RX_BUF_NUM); 
+	  if(Size == RC_FRAME_LENGTH)
+	  {
+		  rc_to_remoter(SBUS_MultiRx_Buf[0],&remoter_DR16);
+		  rc_heartbeat++;
+		  remoter_DR16.connected = 1;  //收到帧,立即标记在线
+	  }
 
-	  if(Size == RC_FRAME_LENGTH) 
-	  { 
-		  rc_to_remoter(SBUS_MultiRx_Buf[1],&remoter_DR16); 
-	  }			 
- } 
-		 __HAL_DMA_ENABLE(huart->hdmarx);				 
+ }else{
+	 __HAL_DMA_DISABLE(huart->hdmarx);
+
+	  ((DMA_Stream_TypeDef  *)huart->hdmarx->Instance)->CR &= ~(DMA_SxCR_CT);
+
+	  __HAL_DMA_SET_COUNTER(huart->hdmarx,SBUS_RX_BUF_NUM);
+
+	  if(Size == RC_FRAME_LENGTH)
+	  {
+		  rc_to_remoter(SBUS_MultiRx_Buf[1],&remoter_DR16);
+		  rc_heartbeat++;
+		  remoter_DR16.connected = 1;  //收到帧,立即标记在线
+	  }
+ }
+		 __HAL_DMA_ENABLE(huart->hdmarx);
 }
 
+/**
+ * @brief 遥控器连接状态检测
+ *
+ * 需在 1ms 定时中断中调用（由 TIM24 回调触发）。
+ * 若心跳在 RC_TIMEOUT_MS 时间内未更新，则标记断连。
+ */
+static void Remote_ConnectionCheck(void)
+{
+    static uint32_t last_heartbeat = 0;
+    static int16_t  offline_ms = 0;
+
+    if(rc_heartbeat == last_heartbeat)
+    {
+        offline_ms++;
+        if(offline_ms >= RC_TIMEOUT_MS)
+        {
+            remoter_DR16.connected = 0;  //超时断连
+            offline_ms = RC_TIMEOUT_MS;  //防止溢出
+        }
+    }
+    else
+    {
+        offline_ms = 0;
+        last_heartbeat = rc_heartbeat;
+        // connected 已在回调中设为 1，此处无需重复
+    }
+}
+
+/**
+ * @brief TIM24 回调 — 遥控器连接检测
+ *
+ * 由 IT_Manage 的 TIM_Callback 在 1ms 定时中断中调用。
+ * 各任务只需读取 remoter_DR16.connected 即可获取连接状态。
+ */
+void HAL_TIM24_Callback_remote(void)
+{
+    Remote_ConnectionCheck();
+}

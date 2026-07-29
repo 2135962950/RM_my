@@ -18,6 +18,7 @@
 #include "Chassis_task.h"
 #include "IMU_task.h"
 #include "global_task.h"
+#include <fdcan.h>
 
 /*--------------------------------------TIM接收中断回调函数--------------------------------------------*/
 
@@ -34,6 +35,8 @@ void TIM_Callback(TIM_HandleTypeDef *htim)
     {
         /*--------IMU_task专用---------*/
         HAL_TIM24_Callback_IMU_task();
+        /*--------remote专用---------*/
+        HAL_TIM24_Callback_remote();
         /*--------test_task专用----------*/
         HAL_TIM24_Callback_test_task();
         /*--------Motor_task专用---------*/
@@ -63,6 +66,10 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef * huart, uint16_t Size)
 //串口接收中断
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
+    if(huart->Instance == USART1)
+    {
+        HAL_USART1_RxCpltCallback();
+    }
     if(huart->Instance == UART7)
     {
         HAL_UART7_RxCpltCallback();
@@ -85,11 +92,20 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t Rxfifo0ITs)
     /*------------can_RT中CAN接收中断---------------------*/
     HAL_FDCAN_RxFifo0Callback_can_RT(hfdcan, Rxfifo0ITs); 
     /*------------Motor_task中CAN接收中断---------------------*/
-    HAL_FDCAN_RxFifo0Callback_Motor_task();  
+    if (hfdcan == &hfdcan1 || hfdcan == &hfdcan2 || hfdcan == &hfdcan3)
+    {
+        HAL_FDCAN_RxFifo0Callback_Motor_task();  
+    }
     /*------------global_task中CAN接收中断--------------------*/
-    HAL_FDCAN_RxFifo0Callback_global_task();
+    if (hfdcan == &hfdcan1 || hfdcan == &hfdcan3)
+    {
+        HAL_FDCAN_RxFifo0Callback_global_task();
+    }
     /*------------chassis_task中CAN接收中断--------------------*/
-    HAL_FDCAN_RxFifo0Callback_chassis_task();
+    if (hfdcan == &hfdcan2)
+    {
+        HAL_FDCAN_RxFifo0Callback_chassis_task();
+    }
 }
 /*----------------------------------------FDCAN接收中断回调------------------------------------------------*/
 

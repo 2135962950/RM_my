@@ -65,6 +65,14 @@ extern pid_type_def pid_6020_double_outside[4];
 extern float pid_6020_double_inside_param[3];
 extern float pid_6020_double_outside_param[3];
 
+/*-----------------云台PID---------------------*/
+extern pid_type_def global_6020_yaw_inside; 
+extern float global_6020_yaw_inside_param[3]; //yaw
+extern pid_type_def global_6020_yaw_outside; 
+extern float global_6020_yaw_outside_param[3]; //yaw
+
+extern pid_type_def global_6020_pitch; 
+extern float global_6020_pitch_param[3]; //pitch
 
 
 

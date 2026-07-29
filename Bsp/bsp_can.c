@@ -78,6 +78,3 @@ void can_filter_init()
 
 
 
-
-
-

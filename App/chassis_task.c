@@ -1,8 +1,8 @@
 #include "Chassis_task.h"
 #include "cmsis_os2.h"
 #include "remote.h"
-#include <pid.h>
-#include <can_RT.h>
+#include "pid.h"
+#include "can_RT.h"
 
 float pid_3508_parm[3] = {9.4117, 0.2353, 0}; //PID参数
 static float vx,vy,w;  //底盘运动方向
@@ -30,7 +30,6 @@ void StartchassisTask(void *argument)
 }
 
 
-
 void HAL_TIM24_Callback_chassis_task()  //1ms
 {
     static uint16_t count_1 = 0;
@@ -50,7 +49,7 @@ void HAL_TIM24_Callback_chassis_task()  //1ms
         count_2 = 0;
         vx = remoter_DR16.ch3;  //左边:上下
         vy = -remoter_DR16.ch2;  //左边:左右
-        w = -remoter_DR16.ch0;   //右边:左右
+        // w = -remoter_DR16.ch0;   //右边:左右
         /*-------------------------------目标值设定-------------------------------*/
         pid_3508_single[0].set = (1/R) * ( vx - vy - (Lx + Ly) * w );  //左前轮
         pid_3508_single[1].set = -(1/R) * ( vx + vy + (Lx + Ly) * w );  //右前轮
@@ -58,10 +57,11 @@ void HAL_TIM24_Callback_chassis_task()  //1ms
         pid_3508_single[2].set = -(1/R) * ( vx - vy + (Lx + Ly) * w );  //右后轮
         if(remoter_DR16.sw1 != 2)
         {
-            pid_3508_single[0].set = 0;  //左前轮
-            pid_3508_single[1].set = 0;  //右前轮
-            pid_3508_single[3].set = 0;  //左后轮
-            pid_3508_single[2].set = 0;  //右后轮
+            PID_clear(&pid_3508_single[0]);     //左前轮
+            PID_clear(&pid_3508_single[1]);     //右前轮
+            PID_clear(&pid_3508_single[3]);     //左后轮
+            PID_clear(&pid_3508_single[2]);     //右后轮
+
         }
         /*----------------------------PID计算------------------------------------------*/
         PID_calc(&pid_3508_single[0] , pid_3508_single[0].fdb , pid_3508_single[0].set);
@@ -73,6 +73,15 @@ void HAL_TIM24_Callback_chassis_task()  //1ms
     {
         count_3 = 0;
     }
+
+    if(remoter_DR16.connected == 0) //遥控器在线检测
+    {
+        PID_clear(&pid_3508_single[0]);     //左前轮
+        PID_clear(&pid_3508_single[1]);     //右前轮
+        PID_clear(&pid_3508_single[3]);     //左后轮
+        PID_clear(&pid_3508_single[2]);     //右后轮
+    }
+
 }
 
 void HAL_FDCAN_RxFifo0Callback_chassis_task(void)
