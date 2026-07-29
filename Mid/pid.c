@@ -64,18 +64,6 @@ float global_6020_pitch_param[3] = {0.0f,0.00f,0.00f}; //pitch
         }                      \
     }
     
-//限幅函数 非对称限幅
-#define Limit(input, max, min)   \
-    {                          \
-        if (input > max)       \
-        {                      \
-            input = max;       \
-        }                      \
-        else if (input < min) \
-        {                      \
-            input = min;      \
-        }                      \
-    }
 
 
 /**
