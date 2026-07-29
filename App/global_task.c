@@ -21,8 +21,9 @@
 
 // static float pid_parm[3] = {0.1 , 0, 0 };
 
-// //PID双环:外环的连续位置信息
-static float continuous_angle = 0;    // 连续角度(上电为0)
+/* 云台状态 (全局) */
+GimbalState_t gimbal_state = {0};
+static volatile uint8_t pitch_init = 1;
 
 
 void StartgiobalTask(void *argument)
@@ -63,15 +64,56 @@ void HAL_TIM24_Callback_global_task()
     {
         count_0 = 0;
         /*--------------------------------6020双环-------------------------------------------------*/
-        /*---------------yaw-----------------------*/
-        global_6020_yaw_outside.set -= remoter_DR16.ch0 * 8192.0f / 660.0f / 15.0f;   //yaw目标值设定
-        // 外环输出值为内环设定值
-        global_6020_yaw_inside.set = PID_calc(&global_6020_yaw_outside,global_6020_yaw_outside.fdb,global_6020_yaw_outside.set);
+        /*---------------yaw (绝对角度控制)-----------------------*/
+
+        /* 1. IMU yaw 解缠绕 → 连续角度 (rad) */
+        if (!gimbal_state.init_flag)
+        {
+            gimbal_state.last_imu_yaw       = imu_data.yaw;
+            gimbal_state.continuous_yaw_rad = imu_data.yaw;
+            gimbal_state.init_flag          = 1;
+            gimbal_state.sync_flag          = 1;   // 首次上电同步目标值
+        }
+        else
+        {
+            float delta = imu_data.yaw - gimbal_state.last_imu_yaw;
+            if (delta > PI_F)
+                delta -= TWO_PI_F;
+            else if (delta < -PI_F)
+                delta += TWO_PI_F;
+            gimbal_state.continuous_yaw_rad += delta;
+            gimbal_state.last_imu_yaw = imu_data.yaw;
+        }
+
+        /* 2. 映射到编码器 ticks, 作为外环反馈值 */
+        float imu_yaw_ticks = gimbal_state.continuous_yaw_rad
+                            * (ENC_PER_REV / TWO_PI_F);
+        global_6020_yaw_outside.fdb = imu_yaw_ticks;
+
+        /* 3. 遥控器 ch0 → 连续角度值指令 → 连续角度累加 */
+        float rate_cmd = (float)remoter_DR16.ch0 / 660.0f
+                       * MAX_YAW_RATE_TICK;                     /* ticks/s */
+        gimbal_state.target_yaw_ticks -= rate_cmd * YAW_LOOP_DT;
+
+        /* 4. 退出保护模式后同步 target 到当前位置, 防止跳动 */
+        if (gimbal_state.sync_flag)
+        {
+            gimbal_state.target_yaw_ticks = imu_yaw_ticks;
+            gimbal_state.sync_flag = 0;
+        }
+
+        global_6020_yaw_outside.set = gimbal_state.target_yaw_ticks;
+
+        /* 5. 外环位置 PID → 内环速度设定值 */
+        global_6020_yaw_inside.set = PID_calc(&global_6020_yaw_outside,
+                                              global_6020_yaw_outside.fdb,
+                                              global_6020_yaw_outside.set);
         /*--------------pitch--------------------------*/
         global_6020_pitch.set -= remoter_DR16.ch1 * 20.0f / 660.0f;           // pitch轴设定值 
-        if(global_6020_pitch.set == 0)          
+        if(pitch_init == 1 && DJ_motor[5].ecd != 0)          
         {
-          global_6020_pitch.set = 6900;                                 //pitch初始位置 6900
+          pitch_init = 0;
+          global_6020_pitch.set = global_6020_pitch.fdb;                       //pitch初始位置为当前位置
         }
         else
         {
@@ -91,19 +133,21 @@ void HAL_TIM24_Callback_global_task()
     /*-----------主动保护程序------------------*/
     if(remoter_DR16.sw1 != 2)
     {
-        PID_clear(&global_6020_yaw_inside);     
-        PID_clear(&global_6020_yaw_outside);   
+        PID_clear(&global_6020_yaw_inside);
+        PID_clear(&global_6020_yaw_outside);
         PID_clear(&global_6020_pitch);
-        continuous_angle = 0;           //yaw持续角度清0
+        pitch_init = 1;                 // 退出保护后重新同步目标值 pitch                 
+        gimbal_state.sync_flag = 1;     // 退出保护后重新同步目标值 yaw
     }
     }
     /*------------遥控器断连保护-----------------------*/
     if(remoter_DR16.connected == 0)   //检测遥控器是否断连
     {
-        continuous_angle = 0;      //持续角度等于断电前反馈值
-        PID_clear(&global_6020_yaw_inside);     
-        PID_clear(&global_6020_yaw_outside);     
-        PID_clear(&global_6020_pitch);     
+        pitch_init = 1;                 // 退出保护后重新同步目标值 pitch                 
+        gimbal_state.sync_flag = 1;     // 退出保护后重新同步目标值 yaw
+        PID_clear(&global_6020_yaw_inside);
+        PID_clear(&global_6020_yaw_outside);
+        PID_clear(&global_6020_pitch);
         PID_clear(&global_6020_pitch);
     }
 }
@@ -114,22 +158,7 @@ void HAL_FDCAN_RxFifo0Callback_global_task()
   /*--------------------------------------------------6020-------------------------------------------------*/
   /*-------------------------------yaw-----------------------------------------------*/
     global_6020_yaw_inside.fdb = DJ_motor[4].speed_rpm * 16384.0f / 320.0f;  //更新6020双环PID 内环的反馈值320映射到16384
-    static uint8_t yaw_ecd_ready = 0;
-    if (!yaw_ecd_ready && DJ_motor[4].ecd) {
-        // 第一帧：last_ecd 被宏设为了 BSS 的 0，需要覆盖为真实值
-        DJ_motor[4].last_ecd = DJ_motor[4].ecd;
-        yaw_ecd_ready = 1;
-        // 不计算 delta，continuous_angle 保持为 0
-    } else {
-        int16_t delta = DJ_motor[4].ecd - DJ_motor[4].last_ecd;
-        if (delta > 4096) {
-            delta -= 8192;
-        } else if (delta < -4096) {
-            delta += 8192;
-        }
-        continuous_angle += delta;
-    }
-    global_6020_yaw_outside.fdb = continuous_angle;
+    /* yaw 外环反馈值已在 TIM 回调中由 IMU 解缠绕计算, 此处不再更新 */
 
     /*---------------------------------pitch---------------------------------------*/
     global_6020_pitch.fdb = DJ_motor[5].ecd;  //更新6020双环PID 内环的反馈值

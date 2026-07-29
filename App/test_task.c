@@ -63,12 +63,14 @@ void StarttestTask(void *argument)
 
     // ssy++;
     osDelay(2);
-        //给vofa发送数据
-    // if(vofa_send_flag == 1)
-    // {    
-    //   vofa_send_flag = 0;
-    //   vofa_JustFloat(imu_data.yaw , imu_data.pitch);  //发送 设定值 和 反馈值
-    // }  
+    //给vofa发送数据
+    if(vofa_send_flag == 1)
+    {
+      vofa_send_flag = 0;
+      // DIAG: 发送 6 个 float — gyro_comp[3] + bias_est[3]
+      // 发送 yaw + pitch 角度 (deg), 观察漂移
+      // vofa_JustFloat(imu_data.yaw * 57.29578f, imu_data.roll * 57.29578f);
+    }  
 
 
     /*------------------------vofa测试代码----------------------------------*/

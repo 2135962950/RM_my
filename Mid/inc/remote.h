@@ -7,7 +7,7 @@
 #define SBUS_RX_BUF_NUM 36   //重置DMA接收数量为遥控器两倍长度36
 #define RC_TIMEOUT_MS   50  //遥控器断连超时阈值 (ms)
 
-extern uint8_t SBUS_MultiRx_Buf[2][RC_FRAME_LENGTH];  //定义遥控器接收的双缓冲区
+extern volatile uint8_t SBUS_MultiRx_Buf[2][RC_FRAME_LENGTH];  //定义遥控器接收的双缓冲区
 
 /**
  * @brief 遥控器数据结构体
@@ -41,17 +41,17 @@ typedef struct
     0,\
 }
 
-/**
+/** 
  * @brief 遥控器接收心跳计数
  * 每次收到有效 DBUS 帧 +1，用于连接状态检测
  */
 extern volatile uint32_t rc_heartbeat;
 
-extern remoter_DR16_t remoter_DR16;  //声明
+extern volatile remoter_DR16_t remoter_DR16;  //声明
 
 
-void USART_DMAEx_MultiBuffer_Init(UART_HandleTypeDef *huart, uint8_t *DstAddress, uint8_t *SecondMemAddress, uint16_t DataLength);
-void rc_to_remoter( uint8_t *buff, remoter_DR16_t *rc);
+void USART_DMAEx_MultiBuffer_Init(UART_HandleTypeDef *huart, volatile uint8_t *DstAddress, volatile uint8_t *SecondMemAddress, uint16_t DataLength);
+void rc_to_remoter( volatile uint8_t *buff, volatile remoter_DR16_t *rc);
 void HAL_TIM24_Callback_remote(void);
 void HAL_UART5_RxEventCallback(UART_HandleTypeDef *huart,uint16_t Size);
 

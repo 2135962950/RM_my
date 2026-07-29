@@ -8,11 +8,11 @@
 
 
 
-remoter_DR16_t remoter_DR16 = rc_Init;//遥控器数据解析值
+volatile remoter_DR16_t remoter_DR16 = rc_Init;//遥控器数据解析值
 
 volatile uint32_t rc_heartbeat = 0;  //遥控器接收心跳计数
 
-uint8_t SBUS_MultiRx_Buf[2][RC_FRAME_LENGTH];  //定义遥控器接收的双缓冲区
+volatile uint8_t SBUS_MultiRx_Buf[2][RC_FRAME_LENGTH];  //定义遥控器接收的双缓冲区
 
 /**brief: DMA双缓冲区初始化
  *
@@ -22,7 +22,7 @@ uint8_t SBUS_MultiRx_Buf[2][RC_FRAME_LENGTH];  //定义遥控器接收的双缓�
  * uint32_t *SecondMemAddress:  第二个缓冲区的地址
  * uint32_t DataLength:         接收数据的长度
  */
-void USART_DMAEx_MultiBuffer_Init(UART_HandleTypeDef *huart, uint8_t *DstAddress, uint8_t *SecondMemAddress, uint16_t DataLength)
+void USART_DMAEx_MultiBuffer_Init(UART_HandleTypeDef *huart, volatile uint8_t *DstAddress, volatile uint8_t *SecondMemAddress, uint16_t DataLength)
 {
  huart->ReceptionType = HAL_UART_RECEPTION_TOIDLE;  //设置 UART 的接收类型为 __"接收直到空闲__
 
@@ -59,7 +59,7 @@ __HAL_DMA_ENABLE(huart->hdmarx);	  //使能DMA
  * @param rc    解析后遥控器数据指针
  * @param buff  遥控器原始数据指针
  */
-void rc_to_remoter( uint8_t *buff, remoter_DR16_t *rc)
+void rc_to_remoter( volatile uint8_t *buff, volatile remoter_DR16_t *rc)
 {//用于处理接收到的遥控器（rc）数据，将接收到的字节解码
   rc->ch0 = (buff[0] | buff[1] << 8) & 0x07FF;  //将buff[0]和buff[1]的值组合为ch0通道的值，并将其限制在11位（通过与0x07FF按位与）
   rc->ch0 -= 1024;                              //由于数据在364到1684，将解码后的数据减去1024，使其中心值为0
@@ -81,7 +81,15 @@ void rc_to_remoter( uint8_t *buff, remoter_DR16_t *rc)
       (abs(rc->ch3) > 660))
 
   {
-    memset(rc, 0, sizeof(remoter_DR16_t));//如果任一通道的绝对值超过660，表示接收到异常数据，则将rc结构体的所有内容清零
+    rc->ch0 = 0;
+    rc->ch1 = 0;
+    rc->ch2 = 0;
+    rc->ch3 = 0;
+    rc->roll = 0;
+    rc->sw1 = 0;
+    rc->sw2 = 0;
+    rc->connected = 0;
+
   }
 }
 

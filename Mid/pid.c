@@ -44,7 +44,7 @@ float pid_6020_double_outside_param[3]={5.5f,0.01f,0.05f};
 pid_type_def global_6020_yaw_inside; 
 float global_6020_yaw_inside_param[3] = {1.3f,0.00f,0.02f}; //yaw
 pid_type_def global_6020_yaw_outside; 
-float global_6020_yaw_outside_param[3] = {0.6f,0.001f,7.00f}; //yaw
+float global_6020_yaw_outside_param[3] = {7.0f,0.01f,25.00f}; //yaw
 
 pid_type_def global_6020_pitch; 
 float global_6020_pitch_param[3] = {30.0f,0.05f,0.00f}; //pitch

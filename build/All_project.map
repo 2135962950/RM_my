@@ -7876,6 +7876,7 @@ Discarded input sections
  .group         0x00000000        0xc CMakeFiles/All_project.dir/Bsp/bsp_IT_Mange.c.obj
  .group         0x00000000        0xc CMakeFiles/All_project.dir/Bsp/bsp_IT_Mange.c.obj
  .group         0x00000000        0xc CMakeFiles/All_project.dir/Bsp/bsp_IT_Mange.c.obj
+ .group         0x00000000        0xc CMakeFiles/All_project.dir/Bsp/bsp_IT_Mange.c.obj
  .text          0x00000000        0x0 CMakeFiles/All_project.dir/Bsp/bsp_IT_Mange.c.obj
  .data          0x00000000        0x0 CMakeFiles/All_project.dir/Bsp/bsp_IT_Mange.c.obj
  .bss           0x00000000        0x0 CMakeFiles/All_project.dir/Bsp/bsp_IT_Mange.c.obj
@@ -9507,7 +9508,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x1c CMakeFiles/All_project.dir/App/test_task.c.obj
  .debug_macro   0x00000000       0x22 CMakeFiles/All_project.dir/App/test_task.c.obj
  .debug_macro   0x00000000       0x34 CMakeFiles/All_project.dir/App/test_task.c.obj
- .debug_macro   0x00000000       0x28 CMakeFiles/All_project.dir/App/test_task.c.obj
+ .debug_macro   0x00000000       0x40 CMakeFiles/All_project.dir/App/test_task.c.obj
  .debug_macro   0x00000000       0x16 CMakeFiles/All_project.dir/App/test_task.c.obj
  .debug_macro   0x00000000       0x16 CMakeFiles/All_project.dir/App/test_task.c.obj
  .debug_macro   0x00000000       0x29 CMakeFiles/All_project.dir/App/test_task.c.obj
@@ -9592,6 +9593,7 @@ Discarded input sections
  .text          0x00000000        0x0 CMakeFiles/All_project.dir/App/Motor_task.c.obj
  .data          0x00000000        0x0 CMakeFiles/All_project.dir/App/Motor_task.c.obj
  .bss           0x00000000        0x0 CMakeFiles/All_project.dir/App/Motor_task.c.obj
+ .bss.line      0x00000000       0x40 CMakeFiles/All_project.dir/App/Motor_task.c.obj
  .debug_macro   0x00000000      0xaf6 CMakeFiles/All_project.dir/App/Motor_task.c.obj
  .debug_macro   0x00000000      0x244 CMakeFiles/All_project.dir/App/Motor_task.c.obj
  .debug_macro   0x00000000       0x2e CMakeFiles/All_project.dir/App/Motor_task.c.obj
@@ -9875,6 +9877,8 @@ Discarded input sections
  .group         0x00000000        0xc CMakeFiles/All_project.dir/App/IMU_task.c.obj
  .group         0x00000000        0xc CMakeFiles/All_project.dir/App/IMU_task.c.obj
  .group         0x00000000        0xc CMakeFiles/All_project.dir/App/IMU_task.c.obj
+ .group         0x00000000        0xc CMakeFiles/All_project.dir/App/IMU_task.c.obj
+ .group         0x00000000        0xc CMakeFiles/All_project.dir/App/IMU_task.c.obj
  .text          0x00000000        0x0 CMakeFiles/All_project.dir/App/IMU_task.c.obj
  .data          0x00000000        0x0 CMakeFiles/All_project.dir/App/IMU_task.c.obj
  .bss           0x00000000        0x0 CMakeFiles/All_project.dir/App/IMU_task.c.obj
@@ -9944,6 +9948,9 @@ Discarded input sections
  .debug_macro   0x00000000       0x34 CMakeFiles/All_project.dir/App/IMU_task.c.obj
  .debug_macro   0x00000000       0x88 CMakeFiles/All_project.dir/App/IMU_task.c.obj
  .debug_macro   0x00000000       0x74 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+ .debug_macro   0x00000000       0x16 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+ .debug_macro   0x00000000       0x3c CMakeFiles/All_project.dir/App/IMU_task.c.obj
+ .group         0x00000000        0xc CMakeFiles/All_project.dir/App/global_task.c.obj
  .group         0x00000000        0xc CMakeFiles/All_project.dir/App/global_task.c.obj
  .group         0x00000000        0xc CMakeFiles/All_project.dir/App/global_task.c.obj
  .group         0x00000000        0xc CMakeFiles/All_project.dir/App/global_task.c.obj
@@ -10082,7 +10089,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x74 CMakeFiles/All_project.dir/App/global_task.c.obj
  .debug_macro   0x00000000       0x34 CMakeFiles/All_project.dir/App/global_task.c.obj
  .debug_macro   0x00000000       0x22 CMakeFiles/All_project.dir/App/global_task.c.obj
- .debug_macro   0x00000000       0x28 CMakeFiles/All_project.dir/App/global_task.c.obj
+ .debug_macro   0x00000000       0x40 CMakeFiles/All_project.dir/App/global_task.c.obj
  .data          0x00000000        0x0 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_aeabi_uldivmod.o)
  .bss           0x00000000        0x0 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_aeabi_uldivmod.o)
  .text          0x00000000        0x0 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
@@ -10298,7 +10305,7 @@ LOAD D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i68
                 0x08000000                g_pfnVectors
                 0x080002cc                        . = ALIGN (0x4)
 
-.text           0x080002d0    0x128d0
+.text           0x080002d0    0x12d38
                 0x080002d0                        . = ALIGN (0x4)
  *(.text)
  .text          0x080002d0       0x30 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_aeabi_uldivmod.o)
@@ -11230,200 +11237,203 @@ LOAD D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i68
                 0x080108ac      0x358 CMakeFiles/All_project.dir/Mid/remote.c.obj
                 0x080108ac                USART_DMAEx_MultiBuffer_Init
  .text.rc_to_remoter
-                0x08010c04      0x1d2 CMakeFiles/All_project.dir/Mid/remote.c.obj
+                0x08010c04      0x23e CMakeFiles/All_project.dir/Mid/remote.c.obj
                 0x08010c04                rc_to_remoter
- *fill*         0x08010dd6        0x2 
+ *fill*         0x08010e42        0x2 
  .text.HAL_UART5_RxEventCallback
-                0x08010dd8      0x6a0 CMakeFiles/All_project.dir/Mid/remote.c.obj
-                0x08010dd8                HAL_UART5_RxEventCallback
+                0x08010e44      0x6a0 CMakeFiles/All_project.dir/Mid/remote.c.obj
+                0x08010e44                HAL_UART5_RxEventCallback
  .text.Remote_ConnectionCheck
-                0x08011478       0x64 CMakeFiles/All_project.dir/Mid/remote.c.obj
+                0x080114e4       0x64 CMakeFiles/All_project.dir/Mid/remote.c.obj
  .text.HAL_TIM24_Callback_remote
-                0x080114dc        0xc CMakeFiles/All_project.dir/Mid/remote.c.obj
-                0x080114dc                HAL_TIM24_Callback_remote
+                0x08011548        0xc CMakeFiles/All_project.dir/Mid/remote.c.obj
+                0x08011548                HAL_TIM24_Callback_remote
  .text.StarttestTask
-                0x080114e8       0x14 CMakeFiles/All_project.dir/App/test_task.c.obj
-                0x080114e8                StarttestTask
+                0x08011554       0x28 CMakeFiles/All_project.dir/App/test_task.c.obj
+                0x08011554                StarttestTask
  .text.HAL_TIM24_Callback_test_task
-                0x080114fc       0x88 CMakeFiles/All_project.dir/App/test_task.c.obj
-                0x080114fc                HAL_TIM24_Callback_test_task
+                0x0801157c       0x88 CMakeFiles/All_project.dir/App/test_task.c.obj
+                0x0801157c                HAL_TIM24_Callback_test_task
  .text.StartMotorTask
-                0x08011584       0x10 CMakeFiles/All_project.dir/App/Motor_task.c.obj
-                0x08011584                StartMotorTask
+                0x08011604       0x10 CMakeFiles/All_project.dir/App/Motor_task.c.obj
+                0x08011604                StartMotorTask
  .text.HAL_TIM24_Callback_Motor_task
-                0x08011594       0x68 CMakeFiles/All_project.dir/App/Motor_task.c.obj
-                0x08011594                HAL_TIM24_Callback_Motor_task
+                0x08011614       0x74 CMakeFiles/All_project.dir/App/Motor_task.c.obj
+                0x08011614                HAL_TIM24_Callback_Motor_task
  .text.HAL_FDCAN_RxFifo0Callback_Motor_task
-                0x080115fc        0xe CMakeFiles/All_project.dir/App/Motor_task.c.obj
-                0x080115fc                HAL_FDCAN_RxFifo0Callback_Motor_task
- *fill*         0x0801160a        0x2 
+                0x08011688        0xe CMakeFiles/All_project.dir/App/Motor_task.c.obj
+                0x08011688                HAL_FDCAN_RxFifo0Callback_Motor_task
+ *fill*         0x08011696        0x2 
  .text.StartchassisTask
-                0x0801160c       0xc8 CMakeFiles/All_project.dir/App/chassis_task.c.obj
-                0x0801160c                StartchassisTask
+                0x08011698       0xc8 CMakeFiles/All_project.dir/App/chassis_task.c.obj
+                0x08011698                StartchassisTask
  .text.HAL_TIM24_Callback_chassis_task
-                0x080116d4      0x288 CMakeFiles/All_project.dir/App/chassis_task.c.obj
-                0x080116d4                HAL_TIM24_Callback_chassis_task
+                0x08011760      0x28c CMakeFiles/All_project.dir/App/chassis_task.c.obj
+                0x08011760                HAL_TIM24_Callback_chassis_task
  .text.HAL_FDCAN_RxFifo0Callback_chassis_task
-                0x0801195c       0x68 CMakeFiles/All_project.dir/App/chassis_task.c.obj
-                0x0801195c                HAL_FDCAN_RxFifo0Callback_chassis_task
+                0x080119ec       0x68 CMakeFiles/All_project.dir/App/chassis_task.c.obj
+                0x080119ec                HAL_FDCAN_RxFifo0Callback_chassis_task
  .text.StartIMUTask
-                0x080119c4       0x20 CMakeFiles/All_project.dir/App/IMU_task.c.obj
-                0x080119c4                StartIMUTask
- .text.invSqrt  0x080119e4       0x78 CMakeFiles/All_project.dir/App/IMU_task.c.obj
-                0x080119e4                invSqrt
+                0x08011a54       0x20 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+                0x08011a54                StartIMUTask
  .text.MahonyAHRSupdate
-                0x08011a5c      0x3c8 CMakeFiles/All_project.dir/App/IMU_task.c.obj
-                0x08011a5c                MahonyAHRSupdate
- .text.fast_asin
-                0x08011e24      0x124 CMakeFiles/All_project.dir/App/IMU_task.c.obj
-                0x08011e24                fast_asin
- .text.fast_atan
-                0x08011f48      0x134 CMakeFiles/All_project.dir/App/IMU_task.c.obj
-                0x08011f48                fast_atan
- .text.fast_atan2
-                0x0801207c       0xdc CMakeFiles/All_project.dir/App/IMU_task.c.obj
-                0x0801207c                fast_atan2
- .text.QuaternionToEuler
-                0x08012158      0x108 CMakeFiles/All_project.dir/App/IMU_task.c.obj
-                0x08012158                QuaternionToEuler
+                0x08011a74      0x3bc CMakeFiles/All_project.dir/App/IMU_task.c.obj
+ .text.apply_gyro_lpf
+                0x08011e30       0xcc CMakeFiles/All_project.dir/App/IMU_task.c.obj
+ .text.detect_stationary
+                0x08011efc      0x1d8 CMakeFiles/All_project.dir/App/IMU_task.c.obj
  .text.IMU_Init
-                0x08012260      0x14c CMakeFiles/All_project.dir/App/IMU_task.c.obj
-                0x08012260                IMU_Init
+                0x080120d4      0x1a4 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+                0x080120d4                IMU_Init
  .text.IMU_Update
-                0x080123ac       0xd8 CMakeFiles/All_project.dir/App/IMU_task.c.obj
-                0x080123ac                IMU_Update
+                0x08012278      0x158 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+                0x08012278                IMU_Update
+ .text.QuaternionToEuler
+                0x080123d0      0x108 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+                0x080123d0                QuaternionToEuler
+ .text.invSqrt  0x080124d8       0x78 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+                0x080124d8                invSqrt
+ .text.fast_asin
+                0x08012550      0x11c CMakeFiles/All_project.dir/App/IMU_task.c.obj
+                0x08012550                fast_asin
+ .text.fast_atan
+                0x0801266c      0x124 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+                0x0801266c                fast_atan
+ .text.fast_atan2
+                0x08012790       0xe0 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+                0x08012790                fast_atan2
  .text.HAL_TIM24_Callback_IMU_task
-                0x08012484       0x54 CMakeFiles/All_project.dir/App/IMU_task.c.obj
-                0x08012484                HAL_TIM24_Callback_IMU_task
+                0x08012870       0x54 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+                0x08012870                HAL_TIM24_Callback_IMU_task
  .text.StartgiobalTask
-                0x080124d8       0xac CMakeFiles/All_project.dir/App/global_task.c.obj
-                0x080124d8                StartgiobalTask
+                0x080128c4       0xac CMakeFiles/All_project.dir/App/global_task.c.obj
+                0x080128c4                StartgiobalTask
  .text.HAL_TIM24_Callback_global_task
-                0x08012584      0x204 CMakeFiles/All_project.dir/App/global_task.c.obj
-                0x08012584                HAL_TIM24_Callback_global_task
+                0x08012970      0x314 CMakeFiles/All_project.dir/App/global_task.c.obj
+                0x08012970                HAL_TIM24_Callback_global_task
  .text.HAL_FDCAN_RxFifo0Callback_global_task
-                0x08012788       0xec CMakeFiles/All_project.dir/App/global_task.c.obj
-                0x08012788                HAL_FDCAN_RxFifo0Callback_global_task
+                0x08012c84       0x58 CMakeFiles/All_project.dir/App/global_task.c.obj
+                0x08012c84                HAL_FDCAN_RxFifo0Callback_global_task
  .text.__udivmoddi4
-                0x08012874      0x2f8 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
-                0x08012874                __udivmoddi4
- .text.memcpy   0x08012b6c       0x1c D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-memcpy-stub.o)
-                0x08012b6c                memcpy
+                0x08012cdc      0x2f8 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
+                0x08012cdc                __udivmoddi4
+ .text.memcpy   0x08012fd4       0x1c D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-memcpy-stub.o)
+                0x08012fd4                memcpy
  *(.glue_7)
- .glue_7        0x08012b88        0x0 linker stubs
+ .glue_7        0x08012ff0        0x0 linker stubs
  *(.glue_7t)
- .glue_7t       0x08012b88        0x0 linker stubs
+ .glue_7t       0x08012ff0        0x0 linker stubs
  *(.eh_frame)
- .eh_frame      0x08012b88        0x0 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+ .eh_frame      0x08012ff0        0x0 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
  *(.init)
- .init          0x08012b88        0x4 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crti.o
-                0x08012b88                _init
- .init          0x08012b8c        0x8 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtn.o
+ .init          0x08012ff0        0x4 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crti.o
+                0x08012ff0                _init
+ .init          0x08012ff4        0x8 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtn.o
  *(.fini)
- .fini          0x08012b94        0x4 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crti.o
-                0x08012b94                _fini
- .fini          0x08012b98        0x8 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtn.o
-                0x08012ba0                        . = ALIGN (0x4)
-                0x08012ba0                        _etext = .
+ .fini          0x08012ffc        0x4 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crti.o
+                0x08012ffc                _fini
+ .fini          0x08013000        0x8 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtn.o
+                0x08013008                        . = ALIGN (0x4)
+                0x08013008                        _etext = .
 
-.vfp11_veneer   0x08012ba0        0x0
- .vfp11_veneer  0x08012ba0        0x0 linker stubs
+.vfp11_veneer   0x08013008        0x0
+ .vfp11_veneer  0x08013008        0x0 linker stubs
 
-.v4_bx          0x08012ba0        0x0
- .v4_bx         0x08012ba0        0x0 linker stubs
+.v4_bx          0x08013008        0x0
+ .v4_bx         0x08013008        0x0 linker stubs
 
-.iplt           0x08012ba0        0x0
- .iplt          0x08012ba0        0x0 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+.iplt           0x08013008        0x0
+ .iplt          0x08013008        0x0 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
 
-.rodata         0x08012ba0      0x1d0
-                0x08012ba0                        . = ALIGN (0x4)
+.rodata         0x08013008      0x1d0
+                0x08013008                        . = ALIGN (0x4)
  *(.rodata)
- .rodata        0x08012ba0       0x4c cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj
- .rodata        0x08012bec        0x5 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- *fill*         0x08012bf1        0x3 
- .rodata        0x08012bf4        0xd cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
- *fill*         0x08012c01        0x3 
- .rodata        0x08012c04       0x43 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
+ .rodata        0x08013008       0x4c cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj
+ .rodata        0x08013054        0x5 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+ *fill*         0x08013059        0x3 
+ .rodata        0x0801305c        0xd cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
+ *fill*         0x08013069        0x3 
+ .rodata        0x0801306c       0x43 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
  *(.rodata*)
- *fill*         0x08012c47        0x1 
+ *fill*         0x080130af        0x1 
  .rodata.D1CorePrescTable
-                0x08012c48       0x10 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
-                0x08012c48                D1CorePrescTable
+                0x080130b0       0x10 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
+                0x080130b0                D1CorePrescTable
  .rodata.flagBitshiftOffset.0
-                0x08012c58        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c.obj
+                0x080130c0        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c.obj
  .rodata.DLCtoBytes
-                0x08012c60       0x10 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj
+                0x080130c8       0x10 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj
  .rodata.UARTPrescTable
-                0x08012c70       0x18 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj
-                0x08012c70                UARTPrescTable
+                0x080130d8       0x18 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj
+                0x080130d8                UARTPrescTable
  .rodata.numerator.1
-                0x08012c88        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
+                0x080130f0        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
  .rodata.denominator.0
-                0x08012c90        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
+                0x080130f8        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
  .rodata.defaultTask_attributes
-                0x08012c98       0x24 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
-                0x08012c98                defaultTask_attributes
+                0x08013100       0x24 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
+                0x08013100                defaultTask_attributes
  .rodata.testTask_attributes
-                0x08012cbc       0x24 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
-                0x08012cbc                testTask_attributes
+                0x08013124       0x24 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
+                0x08013124                testTask_attributes
  .rodata.MotorTask_attributes
-                0x08012ce0       0x24 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
-                0x08012ce0                MotorTask_attributes
+                0x08013148       0x24 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
+                0x08013148                MotorTask_attributes
  .rodata.chassisTask_attributes
-                0x08012d04       0x24 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
-                0x08012d04                chassisTask_attributes
+                0x0801316c       0x24 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
+                0x0801316c                chassisTask_attributes
  .rodata.IMUTask_attributes
-                0x08012d28       0x24 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
-                0x08012d28                IMUTask_attributes
+                0x08013190       0x24 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
+                0x08013190                IMUTask_attributes
  .rodata.giobalTask_attributes
-                0x08012d4c       0x24 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
-                0x08012d4c                giobalTask_attributes
-                0x08012d70                        . = ALIGN (0x4)
+                0x080131b4       0x24 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
+                0x080131b4                giobalTask_attributes
+                0x080131d8                        . = ALIGN (0x4)
 
-.ARM.extab      0x08012d70        0x0
-                0x08012d70                        . = ALIGN (0x4)
+.ARM.extab      0x080131d8        0x0
+                0x080131d8                        . = ALIGN (0x4)
  *(.ARM.extab* .gnu.linkonce.armextab.*)
-                0x08012d70                        . = ALIGN (0x4)
+                0x080131d8                        . = ALIGN (0x4)
 
-.ARM            0x08012d70        0x8
-                0x08012d70                        . = ALIGN (0x4)
-                0x08012d70                        __exidx_start = .
+.ARM            0x080131d8        0x8
+                0x080131d8                        . = ALIGN (0x4)
+                0x080131d8                        __exidx_start = .
  *(.ARM.exidx*)
  .ARM.exidx.text.__udivmoddi4
-                0x08012d70        0x8 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
-                0x08012d78                        __exidx_end = .
-                0x08012d78                        . = ALIGN (0x4)
+                0x080131d8        0x8 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
+                0x080131e0                        __exidx_end = .
+                0x080131e0                        . = ALIGN (0x4)
 
-.preinit_array  0x08012d78        0x0
-                0x08012d78                        . = ALIGN (0x4)
-                0x08012d78                        PROVIDE (__preinit_array_start = .)
+.preinit_array  0x080131e0        0x0
+                0x080131e0                        . = ALIGN (0x4)
+                0x080131e0                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array*)
-                0x08012d78                        PROVIDE (__preinit_array_end = .)
-                0x08012d78                        . = ALIGN (0x4)
+                0x080131e0                        PROVIDE (__preinit_array_end = .)
+                0x080131e0                        . = ALIGN (0x4)
 
-.init_array     0x08012d78        0x4
-                0x08012d78                        . = ALIGN (0x4)
-                0x08012d78                        PROVIDE (__init_array_start = .)
+.init_array     0x080131e0        0x4
+                0x080131e0                        . = ALIGN (0x4)
+                0x080131e0                        PROVIDE (__init_array_start = .)
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array*)
- .init_array    0x08012d78        0x4 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
-                0x08012d7c                        PROVIDE (__init_array_end = .)
-                0x08012d7c                        . = ALIGN (0x4)
+ .init_array    0x080131e0        0x4 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+                0x080131e4                        PROVIDE (__init_array_end = .)
+                0x080131e4                        . = ALIGN (0x4)
 
-.fini_array     0x08012d7c        0x4
-                0x08012d7c                        . = ALIGN (0x4)
+.fini_array     0x080131e4        0x4
+                0x080131e4                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array*)
- .fini_array    0x08012d7c        0x4 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+ .fini_array    0x080131e4        0x4 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
                 [!provide]                        PROVIDE (__fini_array_end = .)
-                0x08012d80                        . = ALIGN (0x4)
-                0x08012d80                        _sidata = LOADADDR (.data)
+                0x080131e8                        . = ALIGN (0x4)
+                0x080131e8                        _sidata = LOADADDR (.data)
 
-.rel.dyn        0x08012d80        0x0
- .rel.iplt      0x08012d80        0x0 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+.rel.dyn        0x080131e8        0x0
+ .rel.iplt      0x080131e8        0x0 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
 
-.data           0x24000000       0xe0 load address 0x08012d80
+.data           0x24000000       0xe4 load address 0x080131e8
                 0x24000000                        . = ALIGN (0x4)
                 0x24000000                        _sdata = .
  *(.data)
@@ -11476,24 +11486,27 @@ LOAD D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i68
  .data.R        0x240000d4        0x4 CMakeFiles/All_project.dir/App/chassis_task.c.obj
  .data.Lx       0x240000d8        0x4 CMakeFiles/All_project.dir/App/chassis_task.c.obj
  .data.Ly       0x240000dc        0x4 CMakeFiles/All_project.dir/App/chassis_task.c.obj
+ .data.pitch_init
+                0x240000e0        0x1 CMakeFiles/All_project.dir/App/global_task.c.obj
  *(.RamFunc)
  *(.RamFunc*)
-                0x240000e0                        . = ALIGN (0x4)
+                0x240000e4                        . = ALIGN (0x4)
+ *fill*         0x240000e1        0x3 
 
 .tm_clone_table
-                0x240000e0        0x0 load address 0x08012e60
+                0x240000e4        0x0 load address 0x080132cc
  .tm_clone_table
-                0x240000e0        0x0 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+                0x240000e4        0x0 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
  .tm_clone_table
-                0x240000e0        0x0 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtend.o
+                0x240000e4        0x0 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtend.o
 
-.igot.plt       0x240000e0        0x0 load address 0x08012e60
- .igot.plt      0x240000e0        0x0 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+.igot.plt       0x240000e4        0x0 load address 0x080132cc
+ .igot.plt      0x240000e4        0x0 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
 
-.tdata          0x240000e0        0x0 load address 0x08012e60
+.tdata          0x240000e4        0x0 load address 0x080132cc
  *(.tdata .tdata.* .gnu.linkonce.td.*)
-                0x240000e0                        . = ALIGN (0x4)
-                0x240000e0                        _edata = .
+                0x240000e4                        . = ALIGN (0x4)
+                0x240000e4                        _edata = .
                 [!provide]                        PROVIDE (__data_end = .)
                 [!provide]                        PROVIDE (__tdata_end = .)
                 [!provide]                        PROVIDE (__tdata_start = ADDR (.tdata))
@@ -11507,11 +11520,11 @@ LOAD D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i68
                 [!provide]                        PROVIDE (__data_source_end = __tdata_source_end)
                 [!provide]                        PROVIDE (__data_source_size = (__data_source_end - __data_source))
 
-.tbss           0x240000e0        0x0 load address 0x08012e60
-                0x240000e0                        _sbss = .
-                0x240000e0                        __bss_start__ = _sbss
+.tbss           0x240000e4        0x0 load address 0x080132cc
+                0x240000e4                        _sbss = .
+                0x240000e4                        __bss_start__ = _sbss
  *(.tbss .tbss.*)
-                0x240000e0                        . = ALIGN (0x4)
+                0x240000e4                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__tbss_end = .)
                 [!provide]                        PROVIDE (__tbss_start = ADDR (.tbss))
                 [!provide]                        PROVIDE (__tbss_size = (__tbss_end - __tbss_start))
@@ -11524,265 +11537,274 @@ LOAD D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i68
                 [!provide]                        PROVIDE (__arm32_tls_tcb_offset = MAX (0x8, __tls_align))
                 [!provide]                        PROVIDE (__arm64_tls_tcb_offset = MAX (0x10, __tls_align))
 
-.bss            0x240000e0     0x5460 load address 0x08012e60
+.bss            0x240000e4     0x54a0 load address 0x080132cc
  *(.bss)
  *(.bss*)
  .bss.completed.1
-                0x240000e0        0x1 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
- *fill*         0x240000e1        0x3 
- .bss.object.0  0x240000e4       0x18 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
- .bss.uwTick    0x240000fc        0x4 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c.obj
-                0x240000fc                uwTick
+                0x240000e4        0x1 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+ *fill*         0x240000e5        0x3 
+ .bss.object.0  0x240000e8       0x18 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+ .bss.uwTick    0x24000100        0x4 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c.obj
+                0x24000100                uwTick
  .bss.xQueueRegistry
-                0x24000100       0x40 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/queue.c.obj
-                0x24000100                xQueueRegistry
+                0x24000104       0x40 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/queue.c.obj
+                0x24000104                xQueueRegistry
  .bss.pxCurrentTCB
-                0x24000140        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
-                0x24000140                pxCurrentTCB
+                0x24000144        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+                0x24000144                pxCurrentTCB
  .bss.pxReadyTasksLists
-                0x24000144      0x460 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+                0x24000148      0x460 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
  .bss.xDelayedTaskList1
-                0x240005a4       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+                0x240005a8       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
  .bss.xDelayedTaskList2
-                0x240005b8       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+                0x240005bc       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
  .bss.pxDelayedTaskList
-                0x240005cc        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .bss.pxOverflowDelayedTaskList
                 0x240005d0        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+ .bss.pxOverflowDelayedTaskList
+                0x240005d4        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
  .bss.xPendingReadyList
-                0x240005d4       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+                0x240005d8       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
  .bss.xTasksWaitingTermination
-                0x240005e8       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+                0x240005ec       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
  .bss.uxDeletedTasksWaitingCleanUp
-                0x240005fc        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+                0x24000600        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
  .bss.xSuspendedTaskList
-                0x24000600       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+                0x24000604       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
  .bss.uxCurrentNumberOfTasks
-                0x24000614        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .bss.xTickCount
                 0x24000618        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .bss.uxTopReadyPriority
+ .bss.xTickCount
                 0x2400061c        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .bss.xSchedulerRunning
+ .bss.uxTopReadyPriority
                 0x24000620        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .bss.xPendedTicks
+ .bss.xSchedulerRunning
                 0x24000624        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .bss.xYieldPending
+ .bss.xPendedTicks
                 0x24000628        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .bss.xNumOfOverflows
+ .bss.xYieldPending
                 0x2400062c        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .bss.uxTaskNumber
+ .bss.xNumOfOverflows
                 0x24000630        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .bss.xNextTaskUnblockTime
+ .bss.uxTaskNumber
                 0x24000634        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .bss.xIdleTaskHandle
+ .bss.xNextTaskUnblockTime
                 0x24000638        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .bss.uxSchedulerSuspended
+ .bss.xIdleTaskHandle
                 0x2400063c        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+ .bss.uxSchedulerSuspended
+                0x24000640        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
  .bss.xActiveTimerList1
-                0x24000640       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
+                0x24000644       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
  .bss.xActiveTimerList2
-                0x24000654       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
+                0x24000658       0x14 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
  .bss.pxCurrentTimerList
-                0x24000668        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
- .bss.pxOverflowTimerList
                 0x2400066c        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
- .bss.xTimerQueue
+ .bss.pxOverflowTimerList
                 0x24000670        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
- .bss.xTimerTaskHandle
+ .bss.xTimerQueue
                 0x24000674        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
- .bss.xLastTime.2
+ .bss.xTimerTaskHandle
                 0x24000678        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
+ .bss.xLastTime.2
+                0x2400067c        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
  .bss.ucStaticTimerQueueStorage.1
-                0x2400067c       0xa0 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
+                0x24000680       0xa0 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
  .bss.xStaticTimerQueue.0
-                0x2400071c       0x50 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
+                0x24000720       0x50 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
  .bss.KernelState
-                0x2400076c        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c.obj
+                0x24000770        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c.obj
  .bss.Idle_TCB.3
-                0x24000770       0x5c cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c.obj
+                0x24000774       0x5c cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c.obj
  .bss.Idle_Stack.2
-                0x240007cc      0x200 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c.obj
+                0x240007d0      0x200 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c.obj
  .bss.Timer_TCB.1
-                0x240009cc       0x5c cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c.obj
+                0x240009d0       0x5c cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c.obj
  .bss.Timer_Stack.0
-                0x24000a28      0x400 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c.obj
- .bss.ucHeap    0x24000e28     0x3c00 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
- .bss.xStart    0x24004a28        0x8 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
- .bss.pxEnd     0x24004a30        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
+                0x24000a2c      0x400 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c.obj
+ .bss.ucHeap    0x24000e2c     0x3c00 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
+ .bss.xStart    0x24004a2c        0x8 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
+ .bss.pxEnd     0x24004a34        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
  .bss.xFreeBytesRemaining
-                0x24004a34        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
- .bss.xMinimumEverFreeBytesRemaining
                 0x24004a38        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
- .bss.xNumberOfSuccessfulAllocations
+ .bss.xMinimumEverFreeBytesRemaining
                 0x24004a3c        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
- .bss.xNumberOfSuccessfulFrees
+ .bss.xNumberOfSuccessfulAllocations
                 0x24004a40        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
- .bss.xBlockAllocatedBit
+ .bss.xNumberOfSuccessfulFrees
                 0x24004a44        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
+ .bss.xBlockAllocatedBit
+                0x24004a48        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
  .bss.ucMaxSysCallPriority
-                0x24004a48        0x1 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c.obj
- *fill*         0x24004a49        0x3 
+                0x24004a4c        0x1 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c.obj
+ *fill*         0x24004a4d        0x3 
  .bss.ulMaxPRIGROUPValue
-                0x24004a4c        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c.obj
+                0x24004a50        0x4 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c.obj
  .bss.defaultTaskHandle
-                0x24004a50        0x4 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
-                0x24004a50                defaultTaskHandle
- .bss.testTaskHandle
                 0x24004a54        0x4 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
-                0x24004a54                testTaskHandle
- .bss.MotorTaskHandle
+                0x24004a54                defaultTaskHandle
+ .bss.testTaskHandle
                 0x24004a58        0x4 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
-                0x24004a58                MotorTaskHandle
- .bss.chassisTaskHandle
+                0x24004a58                testTaskHandle
+ .bss.MotorTaskHandle
                 0x24004a5c        0x4 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
-                0x24004a5c                chassisTaskHandle
- .bss.IMUTaskHandle
+                0x24004a5c                MotorTaskHandle
+ .bss.chassisTaskHandle
                 0x24004a60        0x4 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
-                0x24004a60                IMUTaskHandle
- .bss.giobalTaskHandle
+                0x24004a60                chassisTaskHandle
+ .bss.IMUTaskHandle
                 0x24004a64        0x4 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
-                0x24004a64                giobalTaskHandle
- .bss.hfdcan1   0x24004a68       0xa0 CMakeFiles/All_project.dir/Core/Src/fdcan.c.obj
-                0x24004a68                hfdcan1
- .bss.hfdcan2   0x24004b08       0xa0 CMakeFiles/All_project.dir/Core/Src/fdcan.c.obj
-                0x24004b08                hfdcan2
- .bss.hfdcan3   0x24004ba8       0xa0 CMakeFiles/All_project.dir/Core/Src/fdcan.c.obj
-                0x24004ba8                hfdcan3
+                0x24004a64                IMUTaskHandle
+ .bss.giobalTaskHandle
+                0x24004a68        0x4 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
+                0x24004a68                giobalTaskHandle
+ .bss.hfdcan1   0x24004a6c       0xa0 CMakeFiles/All_project.dir/Core/Src/fdcan.c.obj
+                0x24004a6c                hfdcan1
+ .bss.hfdcan2   0x24004b0c       0xa0 CMakeFiles/All_project.dir/Core/Src/fdcan.c.obj
+                0x24004b0c                hfdcan2
+ .bss.hfdcan3   0x24004bac       0xa0 CMakeFiles/All_project.dir/Core/Src/fdcan.c.obj
+                0x24004bac                hfdcan3
  .bss.HAL_RCC_FDCAN_CLK_ENABLED
-                0x24004c48        0x4 CMakeFiles/All_project.dir/Core/Src/fdcan.c.obj
- .bss.hspi2     0x24004c4c       0x88 CMakeFiles/All_project.dir/Core/Src/spi.c.obj
-                0x24004c4c                hspi2
- .bss.hspi6     0x24004cd4       0x88 CMakeFiles/All_project.dir/Core/Src/spi.c.obj
-                0x24004cd4                hspi6
+                0x24004c4c        0x4 CMakeFiles/All_project.dir/Core/Src/fdcan.c.obj
+ .bss.hspi2     0x24004c50       0x88 CMakeFiles/All_project.dir/Core/Src/spi.c.obj
+                0x24004c50                hspi2
+ .bss.hspi6     0x24004cd8       0x88 CMakeFiles/All_project.dir/Core/Src/spi.c.obj
+                0x24004cd8                hspi6
  .bss.hdma_spi2_rx
-                0x24004d5c       0x78 CMakeFiles/All_project.dir/Core/Src/spi.c.obj
-                0x24004d5c                hdma_spi2_rx
+                0x24004d60       0x78 CMakeFiles/All_project.dir/Core/Src/spi.c.obj
+                0x24004d60                hdma_spi2_rx
  .bss.hdma_spi2_tx
-                0x24004dd4       0x78 CMakeFiles/All_project.dir/Core/Src/spi.c.obj
-                0x24004dd4                hdma_spi2_tx
- .bss.htim24    0x24004e4c       0x4c CMakeFiles/All_project.dir/Core/Src/tim.c.obj
-                0x24004e4c                htim24
- .bss.huart5    0x24004e98       0x94 CMakeFiles/All_project.dir/Core/Src/usart.c.obj
-                0x24004e98                huart5
- .bss.huart7    0x24004f2c       0x94 CMakeFiles/All_project.dir/Core/Src/usart.c.obj
-                0x24004f2c                huart7
- .bss.huart1    0x24004fc0       0x94 CMakeFiles/All_project.dir/Core/Src/usart.c.obj
-                0x24004fc0                huart1
+                0x24004dd8       0x78 CMakeFiles/All_project.dir/Core/Src/spi.c.obj
+                0x24004dd8                hdma_spi2_tx
+ .bss.htim24    0x24004e50       0x4c CMakeFiles/All_project.dir/Core/Src/tim.c.obj
+                0x24004e50                htim24
+ .bss.huart5    0x24004e9c       0x94 CMakeFiles/All_project.dir/Core/Src/usart.c.obj
+                0x24004e9c                huart5
+ .bss.huart7    0x24004f30       0x94 CMakeFiles/All_project.dir/Core/Src/usart.c.obj
+                0x24004f30                huart7
+ .bss.huart1    0x24004fc4       0x94 CMakeFiles/All_project.dir/Core/Src/usart.c.obj
+                0x24004fc4                huart1
  .bss.hdma_uart5_rx
-                0x24005054       0x78 CMakeFiles/All_project.dir/Core/Src/usart.c.obj
-                0x24005054                hdma_uart5_rx
- .bss.htim23    0x240050cc       0x4c CMakeFiles/All_project.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj
-                0x240050cc                htim23
- .bss.rx_buf    0x24005118      0x100 CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
-                0x24005118                rx_buf
+                0x24005058       0x78 CMakeFiles/All_project.dir/Core/Src/usart.c.obj
+                0x24005058                hdma_uart5_rx
+ .bss.htim23    0x240050d0       0x4c CMakeFiles/All_project.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj
+                0x240050d0                htim23
+ .bss.rx_buf    0x2400511c      0x100 CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
+                0x2400511c                rx_buf
  .bss.rx_write_idx
-                0x24005218        0x2 CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
-                0x24005218                rx_write_idx
+                0x2400521c        0x2 CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
+                0x2400521c                rx_write_idx
  .bss.Serial_RxData
-                0x2400521a        0x1 CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
-                0x2400521a                Serial_RxData
+                0x2400521e        0x1 CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
+                0x2400521e                Serial_RxData
  .bss.Serial_RxFlag
-                0x2400521b        0x1 CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
-                0x2400521b                Serial_RxFlag
- .bss.DJ_motor  0x2400521c       0x5a CMakeFiles/All_project.dir/Mid/can_RT.c.obj
-                0x2400521c                DJ_motor
- *fill*         0x24005276        0x2 
+                0x2400521f        0x1 CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
+                0x2400521f                Serial_RxFlag
+ .bss.DJ_motor  0x24005220       0x5a CMakeFiles/All_project.dir/Mid/can_RT.c.obj
+                0x24005220                DJ_motor
+ *fill*         0x2400527a        0x2 
  .bss.fdcan_rx_data.0
-                0x24005278        0x8 CMakeFiles/All_project.dir/Mid/can_RT.c.obj
+                0x2400527c        0x8 CMakeFiles/All_project.dir/Mid/can_RT.c.obj
  .bss.pid_3508_single
-                0x24005280      0x120 CMakeFiles/All_project.dir/Mid/pid.c.obj
-                0x24005280                pid_3508_single
+                0x24005284      0x120 CMakeFiles/All_project.dir/Mid/pid.c.obj
+                0x24005284                pid_3508_single
  .bss.global_6020_yaw_inside
-                0x240053a0       0x48 CMakeFiles/All_project.dir/Mid/pid.c.obj
-                0x240053a0                global_6020_yaw_inside
+                0x240053a4       0x48 CMakeFiles/All_project.dir/Mid/pid.c.obj
+                0x240053a4                global_6020_yaw_inside
  .bss.global_6020_yaw_outside
-                0x240053e8       0x48 CMakeFiles/All_project.dir/Mid/pid.c.obj
-                0x240053e8                global_6020_yaw_outside
+                0x240053ec       0x48 CMakeFiles/All_project.dir/Mid/pid.c.obj
+                0x240053ec                global_6020_yaw_outside
  .bss.global_6020_pitch
-                0x24005430       0x48 CMakeFiles/All_project.dir/Mid/pid.c.obj
-                0x24005430                global_6020_pitch
+                0x24005434       0x48 CMakeFiles/All_project.dir/Mid/pid.c.obj
+                0x24005434                global_6020_pitch
  .bss.remoter_DR16
-                0x24005478        0xd CMakeFiles/All_project.dir/Mid/remote.c.obj
-                0x24005478                remoter_DR16
- *fill*         0x24005485        0x3 
+                0x2400547c        0xd CMakeFiles/All_project.dir/Mid/remote.c.obj
+                0x2400547c                remoter_DR16
+ *fill*         0x24005489        0x3 
  .bss.rc_heartbeat
-                0x24005488        0x4 CMakeFiles/All_project.dir/Mid/remote.c.obj
-                0x24005488                rc_heartbeat
+                0x2400548c        0x4 CMakeFiles/All_project.dir/Mid/remote.c.obj
+                0x2400548c                rc_heartbeat
  .bss.SBUS_MultiRx_Buf
-                0x2400548c       0x24 CMakeFiles/All_project.dir/Mid/remote.c.obj
-                0x2400548c                SBUS_MultiRx_Buf
+                0x24005490       0x24 CMakeFiles/All_project.dir/Mid/remote.c.obj
+                0x24005490                SBUS_MultiRx_Buf
  .bss.last_heartbeat.1
-                0x240054b0        0x4 CMakeFiles/All_project.dir/Mid/remote.c.obj
+                0x240054b4        0x4 CMakeFiles/All_project.dir/Mid/remote.c.obj
  .bss.offline_ms.0
-                0x240054b4        0x2 CMakeFiles/All_project.dir/Mid/remote.c.obj
- *fill*         0x240054b6        0x2 
- .bss.speed     0x240054b8        0x8 CMakeFiles/All_project.dir/App/test_task.c.obj
-                0x240054b8                speed
+                0x240054b8        0x2 CMakeFiles/All_project.dir/Mid/remote.c.obj
+ *fill*         0x240054ba        0x2 
+ .bss.speed     0x240054bc        0x8 CMakeFiles/All_project.dir/App/test_task.c.obj
+                0x240054bc                speed
  .bss.vofa_send_flag
-                0x240054c0        0x1 CMakeFiles/All_project.dir/App/test_task.c.obj
- *fill*         0x240054c1        0x1 
+                0x240054c4        0x1 CMakeFiles/All_project.dir/App/test_task.c.obj
+ *fill*         0x240054c5        0x1 
  .bss.count_0.1
-                0x240054c2        0x2 CMakeFiles/All_project.dir/App/test_task.c.obj
+                0x240054c6        0x2 CMakeFiles/All_project.dir/App/test_task.c.obj
  .bss.count_1.0
-                0x240054c4        0x2 CMakeFiles/All_project.dir/App/test_task.c.obj
+                0x240054c8        0x2 CMakeFiles/All_project.dir/App/test_task.c.obj
+ .bss.vofa_send_flag
+                0x240054ca        0x1 CMakeFiles/All_project.dir/App/Motor_task.c.obj
+ *fill*         0x240054cb        0x1 
  .bss.count_1.2
-                0x240054c6        0x2 CMakeFiles/All_project.dir/App/Motor_task.c.obj
+                0x240054cc        0x2 CMakeFiles/All_project.dir/App/Motor_task.c.obj
  .bss.count_2.1
-                0x240054c8        0x2 CMakeFiles/All_project.dir/App/Motor_task.c.obj
+                0x240054ce        0x2 CMakeFiles/All_project.dir/App/Motor_task.c.obj
  .bss.count_3.0
-                0x240054ca        0x2 CMakeFiles/All_project.dir/App/Motor_task.c.obj
- .bss.vx        0x240054cc        0x4 CMakeFiles/All_project.dir/App/chassis_task.c.obj
- .bss.vy        0x240054d0        0x4 CMakeFiles/All_project.dir/App/chassis_task.c.obj
- .bss.w         0x240054d4        0x4 CMakeFiles/All_project.dir/App/chassis_task.c.obj
+                0x240054d0        0x2 CMakeFiles/All_project.dir/App/Motor_task.c.obj
+ *fill*         0x240054d2        0x2 
+ .bss.vx        0x240054d4        0x4 CMakeFiles/All_project.dir/App/chassis_task.c.obj
+ .bss.vy        0x240054d8        0x4 CMakeFiles/All_project.dir/App/chassis_task.c.obj
+ .bss.w         0x240054dc        0x4 CMakeFiles/All_project.dir/App/chassis_task.c.obj
  .bss.count_1.2
-                0x240054d8        0x2 CMakeFiles/All_project.dir/App/chassis_task.c.obj
+                0x240054e0        0x2 CMakeFiles/All_project.dir/App/chassis_task.c.obj
  .bss.count_2.1
-                0x240054da        0x2 CMakeFiles/All_project.dir/App/chassis_task.c.obj
+                0x240054e2        0x2 CMakeFiles/All_project.dir/App/chassis_task.c.obj
  .bss.count_3.0
-                0x240054dc        0x2 CMakeFiles/All_project.dir/App/chassis_task.c.obj
- *fill*         0x240054de        0x2 
- .bss.imu_data  0x240054e0       0x44 CMakeFiles/All_project.dir/App/IMU_task.c.obj
-                0x240054e0                imu_data
- .bss.integral_fbx
-                0x24005524        0x4 CMakeFiles/All_project.dir/App/IMU_task.c.obj
- .bss.integral_fby
-                0x24005528        0x4 CMakeFiles/All_project.dir/App/IMU_task.c.obj
- .bss.integral_fbz
-                0x2400552c        0x4 CMakeFiles/All_project.dir/App/IMU_task.c.obj
- .bss.count.1   0x24005530        0x2 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+                0x240054e4        0x2 CMakeFiles/All_project.dir/App/chassis_task.c.obj
+ *fill*         0x240054e6        0x2 
+ .bss.imu_data  0x240054e8       0x50 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+                0x240054e8                imu_data
+ .bss.gyro_lpf_state
+                0x24005538        0xc CMakeFiles/All_project.dir/App/IMU_task.c.obj
+ .bss.gyro_ema  0x24005544        0xc CMakeFiles/All_project.dir/App/IMU_task.c.obj
+ .bss.gyro_sq_ema
+                0x24005550        0xc CMakeFiles/All_project.dir/App/IMU_task.c.obj
+ .bss.gyro_ema_ready
+                0x2400555c        0x4 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+ .bss.stationary_cnt
+                0x24005560        0x4 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+ .bss.stationary_flag
+                0x24005564        0x4 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+ .bss.count.1   0x24005568        0x2 CMakeFiles/All_project.dir/App/IMU_task.c.obj
  .bss.count_1.0
-                0x24005532        0x2 CMakeFiles/All_project.dir/App/IMU_task.c.obj
- .bss.continuous_angle
-                0x24005534        0x4 CMakeFiles/All_project.dir/App/global_task.c.obj
- .bss.count_0.3
-                0x24005538        0x2 CMakeFiles/All_project.dir/App/global_task.c.obj
- .bss.count_1.2
-                0x2400553a        0x2 CMakeFiles/All_project.dir/App/global_task.c.obj
- .bss.count_2.1
-                0x2400553c        0x2 CMakeFiles/All_project.dir/App/global_task.c.obj
- .bss.yaw_ecd_ready.0
-                0x2400553e        0x1 CMakeFiles/All_project.dir/App/global_task.c.obj
+                0x2400556a        0x2 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+ .bss.gimbal_state
+                0x2400556c       0x10 CMakeFiles/All_project.dir/App/global_task.c.obj
+                0x2400556c                gimbal_state
+ .bss.count_0.2
+                0x2400557c        0x2 CMakeFiles/All_project.dir/App/global_task.c.obj
+ .bss.count_1.1
+                0x2400557e        0x2 CMakeFiles/All_project.dir/App/global_task.c.obj
+ .bss.count_2.0
+                0x24005580        0x2 CMakeFiles/All_project.dir/App/global_task.c.obj
  *(COMMON)
-                0x24005540                        . = ALIGN (0x4)
- *fill*         0x2400553f        0x1 
-                0x24005540                        _ebss = .
-                0x24005540                        __bss_end__ = _ebss
+                0x24005584                        . = ALIGN (0x4)
+ *fill*         0x24005582        0x2 
+                0x24005584                        _ebss = .
+                0x24005584                        __bss_end__ = _ebss
                 [!provide]                        PROVIDE (__bss_end = .)
                 [!provide]                        PROVIDE (__non_tls_bss_start = ADDR (.bss))
                 [!provide]                        PROVIDE (__bss_start = __tbss_start)
                 [!provide]                        PROVIDE (__bss_size = (__bss_end - __bss_start))
 
 ._user_heap_stack
-                0x24005540      0x600 load address 0x08012e60
-                0x24005540                        . = ALIGN (0x8)
+                0x24005584      0x604 load address 0x080132cc
+                0x24005588                        . = ALIGN (0x8)
+ *fill*         0x24005584        0x4 
                 [!provide]                        PROVIDE (end = .)
-                0x24005540                        PROVIDE (_end = .)
-                0x24005740                        . = (. + _Min_Heap_Size)
- *fill*         0x24005540      0x200 
-                0x24005b40                        . = (. + _Min_Stack_Size)
- *fill*         0x24005740      0x400 
-                0x24005b40                        . = ALIGN (0x8)
+                0x24005588                        PROVIDE (_end = .)
+                0x24005788                        . = (. + _Min_Heap_Size)
+ *fill*         0x24005588      0x200 
+                0x24005b88                        . = (. + _Min_Stack_Size)
+ *fill*         0x24005788      0x400 
+                0x24005b88                        . = ALIGN (0x8)
 OUTPUT(All_project.elf elf32-littlearm)
 LOAD linker stubs
 
@@ -11952,7 +11974,7 @@ LOAD linker stubs
  .comment       0x00000046       0x47 CMakeFiles/All_project.dir/App/IMU_task.c.obj
  .comment       0x00000046       0x47 CMakeFiles/All_project.dir/App/global_task.c.obj
 
-.debug_frame    0x00000000     0x9020
+.debug_frame    0x00000000     0x9078
  .debug_frame   0x00000000       0x20 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libc_nano.a(libc_a-memset.o)
  .debug_frame   0x00000020       0x2c D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libc_nano.a(libc_a-init.o)
  .debug_frame   0x0000004c       0x78 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
@@ -11995,17 +12017,17 @@ LOAD linker stubs
  .debug_frame   0x000088f0      0x1d4 CMakeFiles/All_project.dir/Mid/can_RT.c.obj
  .debug_frame   0x00008ac4       0x88 CMakeFiles/All_project.dir/Mid/pid.c.obj
  .debug_frame   0x00008b4c       0x74 CMakeFiles/All_project.dir/Mid/vofa.c.obj
- .debug_frame   0x00008bc0       0xc0 CMakeFiles/All_project.dir/Mid/remote.c.obj
- .debug_frame   0x00008c80       0x50 CMakeFiles/All_project.dir/App/test_task.c.obj
- .debug_frame   0x00008cd0       0x70 CMakeFiles/All_project.dir/App/Motor_task.c.obj
- .debug_frame   0x00008d40       0x6c CMakeFiles/All_project.dir/App/chassis_task.c.obj
- .debug_frame   0x00008dac      0x178 CMakeFiles/All_project.dir/App/IMU_task.c.obj
- .debug_frame   0x00008f24       0x74 CMakeFiles/All_project.dir/App/global_task.c.obj
- .debug_frame   0x00008f98       0x2c D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_aeabi_uldivmod.o)
- .debug_frame   0x00008fc4       0x34 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
- .debug_frame   0x00008ff8       0x28 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-memcpy-stub.o)
+ .debug_frame   0x00008bc0       0xc4 CMakeFiles/All_project.dir/Mid/remote.c.obj
+ .debug_frame   0x00008c84       0x50 CMakeFiles/All_project.dir/App/test_task.c.obj
+ .debug_frame   0x00008cd4       0x70 CMakeFiles/All_project.dir/App/Motor_task.c.obj
+ .debug_frame   0x00008d44       0x6c CMakeFiles/All_project.dir/App/chassis_task.c.obj
+ .debug_frame   0x00008db0      0x1c8 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+ .debug_frame   0x00008f78       0x78 CMakeFiles/All_project.dir/App/global_task.c.obj
+ .debug_frame   0x00008ff0       0x2c D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_aeabi_uldivmod.o)
+ .debug_frame   0x0000901c       0x34 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
+ .debug_frame   0x00009050       0x28 D:/RoboMaster/toolchain/toolchain/arm-gnu-toolchain-14.3.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard\libg_nano.a(libc_a-memcpy-stub.o)
 
-.debug_info     0x00000000    0x319db
+.debug_info     0x00000000    0x31cac
  .debug_info    0x00000000      0xbf0 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
  .debug_info    0x00000bf0     0x2bae cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj
  .debug_info    0x0000379e     0x18c1 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj
@@ -12027,34 +12049,34 @@ LOAD linker stubs
  .debug_info    0x0001ac44     0x3d7b cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c.obj
  .debug_info    0x0001e9bf      0x4d5 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
  .debug_info    0x0001ee94      0x4de cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c.obj
- .debug_info    0x0001f372      0xfea CMakeFiles/All_project.dir/Core/Src/main.c.obj
- .debug_info    0x0002035c      0x682 CMakeFiles/All_project.dir/Core/Src/gpio.c.obj
- .debug_info    0x000209de      0x4fb CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
- .debug_info    0x00020ed9      0x817 CMakeFiles/All_project.dir/Core/Src/dma.c.obj
- .debug_info    0x000216f0     0x15e1 CMakeFiles/All_project.dir/Core/Src/fdcan.c.obj
- .debug_info    0x00022cd1     0x156f CMakeFiles/All_project.dir/Core/Src/spi.c.obj
- .debug_info    0x00024240     0x10a4 CMakeFiles/All_project.dir/Core/Src/tim.c.obj
- .debug_info    0x000252e4     0x15ec CMakeFiles/All_project.dir/Core/Src/usart.c.obj
- .debug_info    0x000268d0     0x181d CMakeFiles/All_project.dir/Core/Src/stm32h7xx_it.c.obj
- .debug_info    0x000280ed      0x808 CMakeFiles/All_project.dir/Core/Src/stm32h7xx_hal_msp.c.obj
- .debug_info    0x000288f5     0x108e CMakeFiles/All_project.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj
- .debug_info    0x00029983       0x30 CMakeFiles/All_project.dir/startup_stm32h723xx.s.obj
- .debug_info    0x000299b3     0x1463 CMakeFiles/All_project.dir/Bsp/bsp_IT_Mange.c.obj
- .debug_info    0x0002ae16      0xb29 CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
- .debug_info    0x0002b93f      0x3b3 CMakeFiles/All_project.dir/Bsp/BMI088driver.c.obj
- .debug_info    0x0002bcf2      0xa66 CMakeFiles/All_project.dir/Bsp/BMI088Middleware.c.obj
- .debug_info    0x0002c758      0xc01 CMakeFiles/All_project.dir/Bsp/bsp_can.c.obj
- .debug_info    0x0002d359     0x1160 CMakeFiles/All_project.dir/Mid/can_RT.c.obj
- .debug_info    0x0002e4b9      0x410 CMakeFiles/All_project.dir/Mid/pid.c.obj
- .debug_info    0x0002e8c9      0x189 CMakeFiles/All_project.dir/Mid/vofa.c.obj
- .debug_info    0x0002ea52      0xa43 CMakeFiles/All_project.dir/Mid/remote.c.obj
- .debug_info    0x0002f495      0x202 CMakeFiles/All_project.dir/App/test_task.c.obj
- .debug_info    0x0002f697      0x19f CMakeFiles/All_project.dir/App/Motor_task.c.obj
- .debug_info    0x0002f836      0xdbe CMakeFiles/All_project.dir/App/chassis_task.c.obj
- .debug_info    0x000305f4      0x61d CMakeFiles/All_project.dir/App/IMU_task.c.obj
- .debug_info    0x00030c11      0xdca CMakeFiles/All_project.dir/App/global_task.c.obj
+ .debug_info    0x0001f372      0xff9 CMakeFiles/All_project.dir/Core/Src/main.c.obj
+ .debug_info    0x0002036b      0x682 CMakeFiles/All_project.dir/Core/Src/gpio.c.obj
+ .debug_info    0x000209ed      0x4fb CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
+ .debug_info    0x00020ee8      0x817 CMakeFiles/All_project.dir/Core/Src/dma.c.obj
+ .debug_info    0x000216ff     0x15e1 CMakeFiles/All_project.dir/Core/Src/fdcan.c.obj
+ .debug_info    0x00022ce0     0x156f CMakeFiles/All_project.dir/Core/Src/spi.c.obj
+ .debug_info    0x0002424f     0x10a4 CMakeFiles/All_project.dir/Core/Src/tim.c.obj
+ .debug_info    0x000252f3     0x15ec CMakeFiles/All_project.dir/Core/Src/usart.c.obj
+ .debug_info    0x000268df     0x181d CMakeFiles/All_project.dir/Core/Src/stm32h7xx_it.c.obj
+ .debug_info    0x000280fc      0x808 CMakeFiles/All_project.dir/Core/Src/stm32h7xx_hal_msp.c.obj
+ .debug_info    0x00028904     0x108e CMakeFiles/All_project.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj
+ .debug_info    0x00029992       0x30 CMakeFiles/All_project.dir/startup_stm32h723xx.s.obj
+ .debug_info    0x000299c2     0x1457 CMakeFiles/All_project.dir/Bsp/bsp_IT_Mange.c.obj
+ .debug_info    0x0002ae19      0xb29 CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
+ .debug_info    0x0002b942      0x3b3 CMakeFiles/All_project.dir/Bsp/BMI088driver.c.obj
+ .debug_info    0x0002bcf5      0xa66 CMakeFiles/All_project.dir/Bsp/BMI088Middleware.c.obj
+ .debug_info    0x0002c75b      0xc01 CMakeFiles/All_project.dir/Bsp/bsp_can.c.obj
+ .debug_info    0x0002d35c     0x1160 CMakeFiles/All_project.dir/Mid/can_RT.c.obj
+ .debug_info    0x0002e4bc      0x410 CMakeFiles/All_project.dir/Mid/pid.c.obj
+ .debug_info    0x0002e8cc      0x189 CMakeFiles/All_project.dir/Mid/vofa.c.obj
+ .debug_info    0x0002ea55      0xa3b CMakeFiles/All_project.dir/Mid/remote.c.obj
+ .debug_info    0x0002f490      0x202 CMakeFiles/All_project.dir/App/test_task.c.obj
+ .debug_info    0x0002f692      0x1ec CMakeFiles/All_project.dir/App/Motor_task.c.obj
+ .debug_info    0x0002f87e      0xdc3 CMakeFiles/All_project.dir/App/chassis_task.c.obj
+ .debug_info    0x00030641      0x773 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+ .debug_info    0x00030db4      0xef8 CMakeFiles/All_project.dir/App/global_task.c.obj
 
-.debug_abbrev   0x00000000     0x6690
+.debug_abbrev   0x00000000     0x671b
  .debug_abbrev  0x00000000      0x153 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
  .debug_abbrev  0x00000153      0x276 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj
  .debug_abbrev  0x000003c9      0x296 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj
@@ -12096,14 +12118,14 @@ LOAD linker stubs
  .debug_abbrev  0x00005761      0x243 CMakeFiles/All_project.dir/Mid/can_RT.c.obj
  .debug_abbrev  0x000059a4      0x147 CMakeFiles/All_project.dir/Mid/pid.c.obj
  .debug_abbrev  0x00005aeb       0xde CMakeFiles/All_project.dir/Mid/vofa.c.obj
- .debug_abbrev  0x00005bc9      0x206 CMakeFiles/All_project.dir/Mid/remote.c.obj
- .debug_abbrev  0x00005dcf      0x135 CMakeFiles/All_project.dir/App/test_task.c.obj
- .debug_abbrev  0x00005f04       0xfd CMakeFiles/All_project.dir/App/Motor_task.c.obj
- .debug_abbrev  0x00006001      0x22d CMakeFiles/All_project.dir/App/chassis_task.c.obj
- .debug_abbrev  0x0000622e      0x23a CMakeFiles/All_project.dir/App/IMU_task.c.obj
- .debug_abbrev  0x00006468      0x228 CMakeFiles/All_project.dir/App/global_task.c.obj
+ .debug_abbrev  0x00005bc9      0x208 CMakeFiles/All_project.dir/Mid/remote.c.obj
+ .debug_abbrev  0x00005dd1      0x135 CMakeFiles/All_project.dir/App/test_task.c.obj
+ .debug_abbrev  0x00005f06      0x10e CMakeFiles/All_project.dir/App/Motor_task.c.obj
+ .debug_abbrev  0x00006014      0x22d CMakeFiles/All_project.dir/App/chassis_task.c.obj
+ .debug_abbrev  0x00006241      0x2a1 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+ .debug_abbrev  0x000064e2      0x239 CMakeFiles/All_project.dir/App/global_task.c.obj
 
-.debug_aranges  0x00000000     0x22e8
+.debug_aranges  0x00000000     0x22f8
  .debug_aranges
                 0x00000000       0x30 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
  .debug_aranges
@@ -12195,12 +12217,12 @@ LOAD linker stubs
  .debug_aranges
                 0x00002220       0x30 CMakeFiles/All_project.dir/App/chassis_task.c.obj
  .debug_aranges
-                0x00002250       0x68 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+                0x00002250       0x78 CMakeFiles/All_project.dir/App/IMU_task.c.obj
  .debug_aranges
-                0x000022b8       0x30 CMakeFiles/All_project.dir/App/global_task.c.obj
+                0x000022c8       0x30 CMakeFiles/All_project.dir/App/global_task.c.obj
 
 .debug_rnglists
-                0x00000000     0x1ad7
+                0x00000000     0x1ae4
  .debug_rnglists
                 0x00000000       0x21 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
  .debug_rnglists
@@ -12292,11 +12314,11 @@ LOAD linker stubs
  .debug_rnglists
                 0x00001a44       0x21 CMakeFiles/All_project.dir/App/chassis_task.c.obj
  .debug_rnglists
-                0x00001a65       0x50 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+                0x00001a65       0x5e CMakeFiles/All_project.dir/App/IMU_task.c.obj
  .debug_rnglists
-                0x00001ab5       0x22 CMakeFiles/All_project.dir/App/global_task.c.obj
+                0x00001ac3       0x21 CMakeFiles/All_project.dir/App/global_task.c.obj
 
-.debug_macro    0x00000000    0x3ac06
+.debug_macro    0x00000000    0x3aca5
  .debug_macro   0x00000000      0x2bd cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
  .debug_macro   0x000002bd      0xaf6 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
  .debug_macro   0x00000db3       0x2e cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
@@ -12415,36 +12437,38 @@ LOAD linker stubs
  .debug_macro   0x00037060      0x2d6 CMakeFiles/All_project.dir/Core/Src/stm32h7xx_it.c.obj
  .debug_macro   0x00037336      0x2cc CMakeFiles/All_project.dir/Core/Src/stm32h7xx_hal_msp.c.obj
  .debug_macro   0x00037602      0x2bd CMakeFiles/All_project.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj
- .debug_macro   0x000378bf      0x3a5 CMakeFiles/All_project.dir/Bsp/bsp_IT_Mange.c.obj
- .debug_macro   0x00037c64       0x34 CMakeFiles/All_project.dir/Bsp/bsp_IT_Mange.c.obj
- .debug_macro   0x00037c98       0x28 CMakeFiles/All_project.dir/Bsp/bsp_IT_Mange.c.obj
- .debug_macro   0x00037cc0      0x387 CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
- .debug_macro   0x00038047       0x16 CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
- .debug_macro   0x0003805d       0x9e CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
- .debug_macro   0x000380fb      0x112 CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
- .debug_macro   0x0003820d       0x16 CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
- .debug_macro   0x00038223       0x4c CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
- .debug_macro   0x0003826f      0x311 CMakeFiles/All_project.dir/Bsp/BMI088driver.c.obj
- .debug_macro   0x00038580       0x88 CMakeFiles/All_project.dir/Bsp/BMI088driver.c.obj
- .debug_macro   0x00038608      0x396 CMakeFiles/All_project.dir/Bsp/BMI088driver.c.obj
- .debug_macro   0x0003899e       0x10 CMakeFiles/All_project.dir/Bsp/BMI088driver.c.obj
- .debug_macro   0x000389ae      0x2e2 CMakeFiles/All_project.dir/Bsp/BMI088Middleware.c.obj
- .debug_macro   0x00038c90      0x2e4 CMakeFiles/All_project.dir/Bsp/bsp_can.c.obj
- .debug_macro   0x00038f74      0x2ff CMakeFiles/All_project.dir/Mid/can_RT.c.obj
- .debug_macro   0x00039273      0x2f5 CMakeFiles/All_project.dir/Mid/pid.c.obj
- .debug_macro   0x00039568      0x165 CMakeFiles/All_project.dir/Mid/vofa.c.obj
- .debug_macro   0x000396cd      0x34c CMakeFiles/All_project.dir/Mid/remote.c.obj
- .debug_macro   0x00039a19      0x3f9 CMakeFiles/All_project.dir/App/test_task.c.obj
- .debug_macro   0x00039e12       0x10 CMakeFiles/All_project.dir/App/test_task.c.obj
- .debug_macro   0x00039e22       0x8e CMakeFiles/All_project.dir/App/test_task.c.obj
- .debug_macro   0x00039eb0      0x3c7 CMakeFiles/All_project.dir/App/Motor_task.c.obj
- .debug_macro   0x0003a277      0x31a CMakeFiles/All_project.dir/App/chassis_task.c.obj
- .debug_macro   0x0003a591       0x1c CMakeFiles/All_project.dir/App/chassis_task.c.obj
- .debug_macro   0x0003a5ad      0x313 CMakeFiles/All_project.dir/App/IMU_task.c.obj
- .debug_macro   0x0003a8c0       0x22 CMakeFiles/All_project.dir/App/IMU_task.c.obj
- .debug_macro   0x0003a8e2      0x324 CMakeFiles/All_project.dir/App/global_task.c.obj
+ .debug_macro   0x000378bf      0x3a4 CMakeFiles/All_project.dir/Bsp/bsp_IT_Mange.c.obj
+ .debug_macro   0x00037c63       0x34 CMakeFiles/All_project.dir/Bsp/bsp_IT_Mange.c.obj
+ .debug_macro   0x00037c97       0x40 CMakeFiles/All_project.dir/Bsp/bsp_IT_Mange.c.obj
+ .debug_macro   0x00037cd7       0x28 CMakeFiles/All_project.dir/Bsp/bsp_IT_Mange.c.obj
+ .debug_macro   0x00037cff      0x387 CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
+ .debug_macro   0x00038086       0x16 CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
+ .debug_macro   0x0003809c       0x9e CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
+ .debug_macro   0x0003813a      0x112 CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
+ .debug_macro   0x0003824c       0x16 CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
+ .debug_macro   0x00038262       0x4c CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
+ .debug_macro   0x000382ae      0x311 CMakeFiles/All_project.dir/Bsp/BMI088driver.c.obj
+ .debug_macro   0x000385bf       0x88 CMakeFiles/All_project.dir/Bsp/BMI088driver.c.obj
+ .debug_macro   0x00038647      0x396 CMakeFiles/All_project.dir/Bsp/BMI088driver.c.obj
+ .debug_macro   0x000389dd       0x10 CMakeFiles/All_project.dir/Bsp/BMI088driver.c.obj
+ .debug_macro   0x000389ed      0x2e2 CMakeFiles/All_project.dir/Bsp/BMI088Middleware.c.obj
+ .debug_macro   0x00038ccf      0x2e4 CMakeFiles/All_project.dir/Bsp/bsp_can.c.obj
+ .debug_macro   0x00038fb3      0x2ff CMakeFiles/All_project.dir/Mid/can_RT.c.obj
+ .debug_macro   0x000392b2      0x2f5 CMakeFiles/All_project.dir/Mid/pid.c.obj
+ .debug_macro   0x000395a7      0x165 CMakeFiles/All_project.dir/Mid/vofa.c.obj
+ .debug_macro   0x0003970c      0x34c CMakeFiles/All_project.dir/Mid/remote.c.obj
+ .debug_macro   0x00039a58      0x3f9 CMakeFiles/All_project.dir/App/test_task.c.obj
+ .debug_macro   0x00039e51       0x10 CMakeFiles/All_project.dir/App/test_task.c.obj
+ .debug_macro   0x00039e61       0x8e CMakeFiles/All_project.dir/App/test_task.c.obj
+ .debug_macro   0x00039eef      0x3c7 CMakeFiles/All_project.dir/App/Motor_task.c.obj
+ .debug_macro   0x0003a2b6      0x31a CMakeFiles/All_project.dir/App/chassis_task.c.obj
+ .debug_macro   0x0003a5d0       0x1c CMakeFiles/All_project.dir/App/chassis_task.c.obj
+ .debug_macro   0x0003a5ec      0x334 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+ .debug_macro   0x0003a920       0x3a CMakeFiles/All_project.dir/App/IMU_task.c.obj
+ .debug_macro   0x0003a95a      0x329 CMakeFiles/All_project.dir/App/global_task.c.obj
+ .debug_macro   0x0003ac83       0x22 CMakeFiles/All_project.dir/App/global_task.c.obj
 
-.debug_line     0x00000000    0x2e3ba
+.debug_line     0x00000000    0x2e5a4
  .debug_line    0x00000000      0x999 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
  .debug_line    0x00000999     0x3f5d cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj
  .debug_line    0x000048f6     0x1d9b cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj
@@ -12486,62 +12510,62 @@ LOAD linker stubs
  .debug_line    0x00028a85      0xae2 CMakeFiles/All_project.dir/Mid/can_RT.c.obj
  .debug_line    0x00029567      0x9ef CMakeFiles/All_project.dir/Mid/pid.c.obj
  .debug_line    0x00029f56      0x3ea CMakeFiles/All_project.dir/Mid/vofa.c.obj
- .debug_line    0x0002a340      0xc72 CMakeFiles/All_project.dir/Mid/remote.c.obj
- .debug_line    0x0002afb2      0x9e0 CMakeFiles/All_project.dir/App/test_task.c.obj
- .debug_line    0x0002b992      0x99d CMakeFiles/All_project.dir/App/Motor_task.c.obj
- .debug_line    0x0002c32f      0x9c9 CMakeFiles/All_project.dir/App/chassis_task.c.obj
- .debug_line    0x0002ccf8      0xce6 CMakeFiles/All_project.dir/App/IMU_task.c.obj
- .debug_line    0x0002d9de      0x9dc CMakeFiles/All_project.dir/App/global_task.c.obj
+ .debug_line    0x0002a340      0xc7f CMakeFiles/All_project.dir/Mid/remote.c.obj
+ .debug_line    0x0002afbf      0x9e8 CMakeFiles/All_project.dir/App/test_task.c.obj
+ .debug_line    0x0002b9a7      0x9a0 CMakeFiles/All_project.dir/App/Motor_task.c.obj
+ .debug_line    0x0002c347      0x9c9 CMakeFiles/All_project.dir/App/chassis_task.c.obj
+ .debug_line    0x0002cd10      0xe82 CMakeFiles/All_project.dir/App/IMU_task.c.obj
+ .debug_line    0x0002db92      0xa12 CMakeFiles/All_project.dir/App/global_task.c.obj
 
-.debug_str      0x00000000   0x169cdf
- .debug_str     0x00000000   0x169cdf cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
+.debug_str      0x00000000   0x169eba
+ .debug_str     0x00000000   0x169eba cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
                              0x152c95 (size before relaxing)
- .debug_str     0x00169cdf   0x153e22 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj
- .debug_str     0x00169cdf   0x1537cf cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj
- .debug_str     0x00169cdf   0x1535fa cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c.obj
- .debug_str     0x00169cdf   0x153024 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc.c.obj
- .debug_str     0x00169cdf   0x15353c cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c.obj
- .debug_str     0x00169cdf   0x152ca1 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c.obj
- .debug_str     0x00169cdf   0x15340b cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c.obj
- .debug_str     0x00169cdf   0x1530a9 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c.obj
- .debug_str     0x00169cdf   0x153ce0 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c.obj
- .debug_str     0x00169cdf   0x1549d6 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj
- .debug_str     0x00169cdf   0x1533a7 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.obj
- .debug_str     0x00169cdf   0x153bc4 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj
- .debug_str     0x00169cdf   0x153184 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
- .debug_str     0x00169cdf     0xa601 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/list.c.obj
- .debug_str     0x00169cdf     0xc0f1 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/queue.c.obj
- .debug_str     0x00169cdf     0xcbae cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .debug_str     0x00169cdf     0xc673 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
- .debug_str     0x00169cdf   0x15a7f8 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c.obj
- .debug_str     0x00169cdf     0xaf43 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
- .debug_str     0x00169cdf     0x87fd cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c.obj
- .debug_str     0x00169cdf   0x1586b0 CMakeFiles/All_project.dir/Core/Src/main.c.obj
- .debug_str     0x00169cdf   0x152b5c CMakeFiles/All_project.dir/Core/Src/gpio.c.obj
- .debug_str     0x00169cdf   0x1577c7 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
- .debug_str     0x00169cdf   0x153280 CMakeFiles/All_project.dir/Core/Src/dma.c.obj
- .debug_str     0x00169cdf   0x153c1e CMakeFiles/All_project.dir/Core/Src/fdcan.c.obj
- .debug_str     0x00169cdf   0x153d4e CMakeFiles/All_project.dir/Core/Src/spi.c.obj
- .debug_str     0x00169cdf   0x153a62 CMakeFiles/All_project.dir/Core/Src/tim.c.obj
- .debug_str     0x00169cdf   0x153d68 CMakeFiles/All_project.dir/Core/Src/usart.c.obj
- .debug_str     0x00169cdf   0x153a35 CMakeFiles/All_project.dir/Core/Src/stm32h7xx_it.c.obj
- .debug_str     0x00169cdf   0x153270 CMakeFiles/All_project.dir/Core/Src/stm32h7xx_hal_msp.c.obj
- .debug_str     0x00169cdf   0x153975 CMakeFiles/All_project.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj
- .debug_str     0x00169cdf       0x7e CMakeFiles/All_project.dir/startup_stm32h723xx.s.obj
- .debug_str     0x00169cdf   0x154141 CMakeFiles/All_project.dir/Bsp/bsp_IT_Mange.c.obj
- .debug_str     0x00169cdf   0x153909 CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
- .debug_str     0x00169cdf   0x1548df CMakeFiles/All_project.dir/Bsp/BMI088driver.c.obj
- .debug_str     0x00169cdf   0x15302d CMakeFiles/All_project.dir/Bsp/BMI088Middleware.c.obj
- .debug_str     0x00169cdf   0x152fee CMakeFiles/All_project.dir/Bsp/bsp_can.c.obj
- .debug_str     0x00169cdf   0x153580 CMakeFiles/All_project.dir/Mid/can_RT.c.obj
- .debug_str     0x00169cdf   0x152b41 CMakeFiles/All_project.dir/Mid/pid.c.obj
- .debug_str     0x00169cdf     0x743c CMakeFiles/All_project.dir/Mid/vofa.c.obj
- .debug_str     0x00169cdf   0x1530e0 CMakeFiles/All_project.dir/Mid/remote.c.obj
- .debug_str     0x00169cdf   0x1538b2 CMakeFiles/All_project.dir/App/test_task.c.obj
- .debug_str     0x00169cdf   0x1534a4 CMakeFiles/All_project.dir/App/Motor_task.c.obj
- .debug_str     0x00169cdf   0x1533a2 CMakeFiles/All_project.dir/App/chassis_task.c.obj
- .debug_str     0x00169cdf   0x153077 CMakeFiles/All_project.dir/App/IMU_task.c.obj
- .debug_str     0x00169cdf   0x153529 CMakeFiles/All_project.dir/App/global_task.c.obj
+ .debug_str     0x00169eba   0x153e22 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj
+ .debug_str     0x00169eba   0x1537cf cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj
+ .debug_str     0x00169eba   0x1535fa cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c.obj
+ .debug_str     0x00169eba   0x153024 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc.c.obj
+ .debug_str     0x00169eba   0x15353c cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c.obj
+ .debug_str     0x00169eba   0x152ca1 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c.obj
+ .debug_str     0x00169eba   0x15340b cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c.obj
+ .debug_str     0x00169eba   0x1530a9 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c.obj
+ .debug_str     0x00169eba   0x153ce0 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c.obj
+ .debug_str     0x00169eba   0x1549d6 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj
+ .debug_str     0x00169eba   0x1533a7 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.obj
+ .debug_str     0x00169eba   0x153bc4 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj
+ .debug_str     0x00169eba   0x153184 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
+ .debug_str     0x00169eba     0xa601 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/list.c.obj
+ .debug_str     0x00169eba     0xc0f1 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/queue.c.obj
+ .debug_str     0x00169eba     0xcbae cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+ .debug_str     0x00169eba     0xc673 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
+ .debug_str     0x00169eba   0x15a7f8 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c.obj
+ .debug_str     0x00169eba     0xaf43 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
+ .debug_str     0x00169eba     0x87fd cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c.obj
+ .debug_str     0x00169eba   0x1586b0 CMakeFiles/All_project.dir/Core/Src/main.c.obj
+ .debug_str     0x00169eba   0x152b5c CMakeFiles/All_project.dir/Core/Src/gpio.c.obj
+ .debug_str     0x00169eba   0x1577c7 CMakeFiles/All_project.dir/Core/Src/freertos.c.obj
+ .debug_str     0x00169eba   0x153280 CMakeFiles/All_project.dir/Core/Src/dma.c.obj
+ .debug_str     0x00169eba   0x153c1e CMakeFiles/All_project.dir/Core/Src/fdcan.c.obj
+ .debug_str     0x00169eba   0x153d4e CMakeFiles/All_project.dir/Core/Src/spi.c.obj
+ .debug_str     0x00169eba   0x153a62 CMakeFiles/All_project.dir/Core/Src/tim.c.obj
+ .debug_str     0x00169eba   0x153d68 CMakeFiles/All_project.dir/Core/Src/usart.c.obj
+ .debug_str     0x00169eba   0x153a35 CMakeFiles/All_project.dir/Core/Src/stm32h7xx_it.c.obj
+ .debug_str     0x00169eba   0x153270 CMakeFiles/All_project.dir/Core/Src/stm32h7xx_hal_msp.c.obj
+ .debug_str     0x00169eba   0x153975 CMakeFiles/All_project.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj
+ .debug_str     0x00169eba       0x7e CMakeFiles/All_project.dir/startup_stm32h723xx.s.obj
+ .debug_str     0x00169eba   0x15423a CMakeFiles/All_project.dir/Bsp/bsp_IT_Mange.c.obj
+ .debug_str     0x00169eba   0x153909 CMakeFiles/All_project.dir/Bsp/bsp_serial.c.obj
+ .debug_str     0x00169eba   0x1548df CMakeFiles/All_project.dir/Bsp/BMI088driver.c.obj
+ .debug_str     0x00169eba   0x15302d CMakeFiles/All_project.dir/Bsp/BMI088Middleware.c.obj
+ .debug_str     0x00169eba   0x152fee CMakeFiles/All_project.dir/Bsp/bsp_can.c.obj
+ .debug_str     0x00169eba   0x153580 CMakeFiles/All_project.dir/Mid/can_RT.c.obj
+ .debug_str     0x00169eba   0x152b41 CMakeFiles/All_project.dir/Mid/pid.c.obj
+ .debug_str     0x00169eba     0x743c CMakeFiles/All_project.dir/Mid/vofa.c.obj
+ .debug_str     0x00169eba   0x1530d9 CMakeFiles/All_project.dir/Mid/remote.c.obj
+ .debug_str     0x00169eba   0x153923 CMakeFiles/All_project.dir/App/test_task.c.obj
+ .debug_str     0x00169eba   0x1534ca CMakeFiles/All_project.dir/App/Motor_task.c.obj
+ .debug_str     0x00169eba   0x1533a2 CMakeFiles/All_project.dir/App/chassis_task.c.obj
+ .debug_str     0x00169eba   0x15319a CMakeFiles/All_project.dir/App/IMU_task.c.obj
+ .debug_str     0x00169eba   0x1536c4 CMakeFiles/All_project.dir/App/global_task.c.obj
 
 .debug_line_str
                 0x00000000      0x137
