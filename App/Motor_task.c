@@ -24,8 +24,8 @@
 // static float pid_parm[3] = {30.0, 0.05, 0 };
 
 // 解析 VOFA+ 发来的命令，例如 "Kp:12.34\n"
-static char line[64];
-static uint8_t vofa_send_flag = 0;  //vofa发送标志位
+// static char line[64];
+// static uint8_t vofa_send_flag = 0;  //vofa发送标志位
 
 // // //PID双环:外环的连续位置信息
 // static float continuous_angle = 0;    // 连续角度(上电为0)
@@ -50,24 +50,24 @@ void StartMotorTask(void *argument)
     osDelay(2);
 
     // // 接收vofa数据
-    while (Serial_ReadLine(line, sizeof(line))) 
-    {
-        if (strncmp(line, "Kp:", 3) == 0) {
-            global_6020_pitch.Kp = atof(line + 3);
-        } else if (strncmp(line, "Ki:", 3) == 0) {
-            global_6020_pitch.Ki = atof(line + 3);
-        } else if (strncmp(line, "Kd:", 3) == 0) {
-            global_6020_pitch.Kd = atof(line + 3);
-        }
-        // 要加别的命令，加 else if 即可
-    }
+    // while (Serial_ReadLine(line, sizeof(line))) 
+    // {
+    //     if (strncmp(line, "Kp:", 3) == 0) {
+    //         pid_chassis_follow.Kp = atof(line + 3);
+    //     } else if (strncmp(line, "Ki:", 3) == 0) {
+    //         pid_chassis_follow.Ki = atof(line + 3);
+    //     } else if (strncmp(line, "Kd:", 3) == 0) {
+    //         pid_chassis_follow.Kd = atof(line + 3);
+    //     }
+    //     // 要加别的命令，加 else if 即可
+    // }
 
     // 给vofa发送数据
-    if(vofa_send_flag == 1)
-    {    
-      vofa_send_flag = 0;
-      vofa_JustFloat(global_6020_pitch.set , global_6020_pitch.fdb);  //发送 设定值 和 反馈值
-    }  
+    // if(vofa_send_flag == 1)
+    // {    
+    //   vofa_send_flag = 0;
+    //   vofa_JustFloat(pid_chassis_follow.set , pid_chassis_follow.fdb);  //发送 设定值 和 反馈值
+    // }  
   }
 }
 
@@ -88,10 +88,10 @@ void HAL_TIM24_Callback_Motor_task()  //1ms
   {
     count_1 = 0;
   }
-  if(count_2 >= 10)
+  if(count_2 >= 50)
   {
     count_2 = 0;
-    vofa_send_flag = 1;
+    // vofa_send_flag = 1;
   }
   /*------------遥控器断连保护-----------------------*/
   // if(remoter_DR16.connected == 0)   //检测遥控器是否断连

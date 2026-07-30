@@ -19,8 +19,6 @@
     }
 
 
-static float pid_parm[3] = {0.1 , 0, 0 };
-
 /* 云台状态 (全局) */
 GimbalState_t gimbal_state = {0};
 static volatile uint8_t pitch_init = 1;
@@ -42,7 +40,6 @@ void StartgiobalTask(void *argument)
         DJ_Motor_control(&hfdcan3TxFrame, DJ_GIMBAL_ALL_ID , global_6020_yaw_inside.out,global_6020_pitch.out,0,0);   //大疆0x1FE电机
         osDelay(2);
     }
-
 }
 
 
@@ -107,7 +104,7 @@ float imu_to_ecd_pitch(float roll , float max, float min)  //pitch轴陀螺仪ro
 void global_protect()
 {
     /*------------遥控器断连保护-----------------------*/
-    if(remoter_DR16.connected == 0 || remoter_DR16.sw1 != 2)   //检测遥控器是否断连 or 主动保护
+    if(remoter_DR16.connected == 0 )   //检测遥控器是否断连 
     {
         pitch_init = 1;                 // 退出保护后重新同步目标值 pitch                 
         gimbal_state.sync_flag = 1;     // 退出保护后重新同步目标值 yaw

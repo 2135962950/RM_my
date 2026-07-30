@@ -40,11 +40,18 @@ float pid_6020_double_inside_param[3]={0.3f,0.02f,0.01f};
 pid_type_def pid_6020_double_outside[4];
 float pid_6020_double_outside_param[3]={5.5f,0.01f,0.05f};
 
-/*----------------------云台6020----------------------*/ //yaw+pitch
+/*-----------------------底盘PID--------------------------*/
+pid_type_def pid_chassis_3508[4];   //底盘电机PID
+float pid_chassis_3508_param[3] = {9.4117, 0.2353, 0};
+
+pid_type_def pid_chassis_follow;    //底盘跟随PID
+float pid_chassis_follow_param[3] = {0.7, 0, 4.0};
+
+/*----------------------云台----------------------*/ //yaw+pitch
 pid_type_def global_6020_yaw_inside; 
 float global_6020_yaw_inside_param[3] = {1.3f,0.00f,0.02f}; //yaw
 pid_type_def global_6020_yaw_outside; 
-float global_6020_yaw_outside_param[3] = {7.0f,0.01f,30.00f}; //yaw
+float global_6020_yaw_outside_param[3] = {6.6f,0.015f,75.00f}; //yaw
 
 pid_type_def global_6020_pitch; 
 float global_6020_pitch_param[3] = {35.0f,0.0f,20.50f}; //pitch
@@ -128,6 +135,55 @@ float PID_calc(pid_type_def *pid, float ref, float set)
     pid->set = set;
     pid->fdb = ref;
     pid->error[0] = set - ref;
+    if (pid->mode == PID_POSITION)
+    {
+        pid->Pout = pid->Kp * pid->error[0];
+        pid->Iout += pid->Ki * pid->error[0];
+        pid->Dbuf[2] = pid->Dbuf[1];
+        pid->Dbuf[1] = pid->Dbuf[0];
+        pid->Dbuf[0] = (pid->error[0] - pid->error[1]);
+        pid->Dout = pid->Kd * pid->Dbuf[0];
+        LimitMax(pid->Iout, pid->max_iout);
+        pid->out = pid->Pout + pid->Iout + pid->Dout;
+        LimitMax(pid->out, pid->max_out);
+    }
+    else if (pid->mode == PID_DELTA)
+    {
+        pid->Pout = pid->Kp * (pid->error[0] - pid->error[1]);
+        pid->Iout = pid->Ki * pid->error[0];
+        pid->Dbuf[2] = pid->Dbuf[1];
+        pid->Dbuf[1] = pid->Dbuf[0];
+        pid->Dbuf[0] = (pid->error[0] - 2.0f * pid->error[1] + pid->error[2]);
+        pid->Dout = pid->Kd * pid->Dbuf[0];
+        pid->out += pid->Pout + pid->Iout + pid->Dout;
+        LimitMax(pid->out, pid->max_out);
+    }
+    return pid->out;
+}
+
+/**
+  * @brief          pid计算 (误差死区版)
+  * @param[out]     pid: PID结构数据指针
+  * @param[in]      ref: 反馈数据
+  * @param[in]      set: 设定值
+  * @retval         pid输出
+  */
+float PID_calc_zone(pid_type_def *pid, float ref, float set, float zone)
+{
+    if (pid == NULL)
+    {
+        return 0.0f;
+    }
+
+    pid->error[2] = pid->error[1];
+    pid->error[1] = pid->error[0];
+    pid->set = set;
+    pid->fdb = ref;
+    pid->error[0] = set - ref;
+    if(pid->error[0] < zone && pid->error[0] > -zone)
+    {
+        pid->error[0] = 0;
+    }
     if (pid->mode == PID_POSITION)
     {
         pid->Pout = pid->Kp * pid->error[0];

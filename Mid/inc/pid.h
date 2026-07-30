@@ -62,8 +62,13 @@ extern pid_type_def pid_6020_double_outside[4];
 
 /*------------------------------------------------pid结构体声明----------------------------------------------------*/
 
-extern float pid_6020_double_inside_param[3];
-extern float pid_6020_double_outside_param[3];
+/*-----------------------底盘PID--------------------------*/
+extern pid_type_def pid_chassis_3508[4];  
+extern float pid_chassis_3508_param[3];
+ 
+extern pid_type_def pid_chassis_follow;
+extern float pid_chassis_follow_param[3];
+
 
 /*-----------------云台PID---------------------*/
 extern pid_type_def global_6020_yaw_inside; 
@@ -113,6 +118,16 @@ extern void PID_init(pid_type_def *pid, PID_MODE mode, const float PID[3], float
   * @retval         pid输出
   */
 extern float PID_calc(pid_type_def *pid, float ref, float set);
+
+/**
+  * @brief          pid计算 (误差死区版)
+  * @param[out]     pid: PID结构数据指针
+  * @param[in]      ref: 反馈数据
+  * @param[in]      set: 设定值
+  * @retval         pid输出
+  */
+extern float PID_calc_zone(pid_type_def *pid, float ref, float set, float zone);
+
 
 /**
   * @brief          pid out clear

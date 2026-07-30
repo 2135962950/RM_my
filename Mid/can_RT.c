@@ -84,11 +84,11 @@ void HAL_FDCAN_RxFifo0Callback_can_RT(FDCAN_HandleTypeDef *hfdcan, uint32_t Rxfi
     {
         switch (fdcan_rx_header.Identifier)
 	    {
- 		    case 0x205: 
-                get_DJ_motor_measure(&DJ_motor[4], fdcan_rx_data);
-                break;
  		    case 0x206: 
                 get_DJ_motor_measure(&DJ_motor[5], fdcan_rx_data);
+                break;
+ 		    case 0x205: 
+                get_DJ_motor_measure(&DJ_motor[4], fdcan_rx_data);
                 break;
             default:
                 break;          

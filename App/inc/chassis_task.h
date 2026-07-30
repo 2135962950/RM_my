@@ -10,9 +10,17 @@
 void HAL_TIM24_Callback_chassis_task();  //1ms
 void HAL_FDCAN_RxFifo0Callback_chassis_task(void);
 
+typedef enum
+{
+    ALONE_MODE = 0 ,         //独立运行模式
+    FOLLOW_MODE = 1 ,        //跟随云台模式
+    ROTATION_MODE = 2        //旋转模式
+    
+}chassis_mode;
+
 typedef struct 
 {
-    uint8_t mode;   //底盘模式
+    chassis_mode mode;   //底盘模式
     float vx;       //速度 x
     float vy;       //速度 y
     float w;        //转速 w
@@ -20,7 +28,13 @@ typedef struct
 }ChassisState_t;
 
 
+void chassis_init();    //底盘初始化
+void chassis_protect();   //底盘保护
+void chassis_pid_update();   //底盘pid更新
+void chassis_calculate();
 
-void chassis_protect();
+
+
+
 #endif
 
