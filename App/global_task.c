@@ -19,7 +19,7 @@
     }
 
 
-// static float pid_parm[3] = {0.1 , 0, 0 };
+static float pid_parm[3] = {0.1 , 0, 0 };
 
 /* 云台状态 (全局) */
 GimbalState_t gimbal_state = {0};
@@ -54,7 +54,7 @@ void HAL_TIM24_Callback_global_task()
     count_0++;
     count_1++;
     count_2++;
-
+ 
 
     if(count_2 >= 1)
     {
@@ -65,6 +65,62 @@ void HAL_TIM24_Callback_global_task()
         count_0 = 0;
         /*--------------------------------6020双环-------------------------------------------------*/
         /*---------------yaw (绝对角度控制)-----------------------*/
+        yaw_pid_update(); //pid数据更新 yaw
+        /*--------------pitch--------------------------*/
+        // pitch_pid_update(); //pid数据更新 pitch
+    }
+    if(count_1 >= 2)
+    {
+        count_1 = 0;
+        /*------------------------------6020双环------------------------------------*/
+        /*-----------------------------yaw----------------------------------------*/
+        PID_calc(&global_6020_yaw_inside ,global_6020_yaw_inside.fdb , global_6020_yaw_inside.set); //yaw内环计算 (双环时使用)
+
+        /*---------------------------pitch-----------------------------------------*/
+        pitch_pid_update(); //pid数据更新 pitch
+        PID_calc(&global_6020_pitch ,global_6020_pitch.fdb , global_6020_pitch.set); //pitch轴计算
+    }
+
+    /*------------云台保护-----------------------*/
+    global_protect();
+}
+
+
+void HAL_FDCAN_RxFifo0Callback_global_task()
+{
+  /*--------------------------------------------------6020-------------------------------------------------*/
+  /*-------------------------------yaw-----------------------------------------------*/
+    global_6020_yaw_inside.fdb = DJ_motor[4].speed_rpm * 16384.0f / 320.0f;  //更新6020双环PID 内环的反馈值320映射到16384
+    /* yaw 外环反馈值已在 TIM 回调中由 IMU 解缠绕计算, 此处不再更新 */
+}
+
+
+
+
+float imu_to_ecd_pitch(float roll , float max, float min)  //pitch轴陀螺仪roo映射到编码器位置
+{
+    float pitch_ecd = 1388.8889 * roll + 7061.111;       //映射
+    Limit(pitch_ecd, max, min);                               //限幅
+    return pitch_ecd;
+}
+
+void global_protect()
+{
+    /*------------遥控器断连保护-----------------------*/
+    if(remoter_DR16.connected == 0 || remoter_DR16.sw1 != 2)   //检测遥控器是否断连 or 主动保护
+    {
+        pitch_init = 1;                 // 退出保护后重新同步目标值 pitch                 
+        gimbal_state.sync_flag = 1;     // 退出保护后重新同步目标值 yaw
+        PID_clear(&global_6020_yaw_inside);
+        PID_clear(&global_6020_yaw_outside);
+        PID_clear(&global_6020_pitch);
+    }
+
+}
+
+void yaw_pid_update()
+{
+    if(IMU_init_OK == 0) return;  //判断IMU是否初始化
 
         /* 1. IMU yaw 解缠绕 → 连续角度 (rad) */
         if (!gimbal_state.init_flag)
@@ -78,7 +134,7 @@ void HAL_TIM24_Callback_global_task()
         {
             float delta = imu_data.yaw - gimbal_state.last_imu_yaw;
             if (delta > PI_F)
-                delta -= TWO_PI_F;
+                delta -= TWO_PI_F;  
             else if (delta < -PI_F)
                 delta += TWO_PI_F;
             gimbal_state.continuous_yaw_rad += delta;
@@ -91,9 +147,9 @@ void HAL_TIM24_Callback_global_task()
         global_6020_yaw_outside.fdb = imu_yaw_ticks;
 
         /* 3. 遥控器 ch0 → 连续角度值指令 → 连续角度累加 */
-        float rate_cmd = (float)remoter_DR16.ch0 / 660.0f
+        float rate_cmd = (float)remoter_DR16.ch0 / RC_MAX
                        * MAX_YAW_RATE_TICK;                     /* ticks/s */
-        gimbal_state.target_yaw_ticks -= rate_cmd * YAW_LOOP_DT;
+        gimbal_state.target_yaw_ticks -= rate_cmd * YAW_SEN;
 
         /* 4. 退出保护模式后同步 target 到当前位置, 防止跳动 */
         if (gimbal_state.sync_flag)
@@ -108,59 +164,22 @@ void HAL_TIM24_Callback_global_task()
         global_6020_yaw_inside.set = PID_calc(&global_6020_yaw_outside,
                                               global_6020_yaw_outside.fdb,
                                               global_6020_yaw_outside.set);
-        /*--------------pitch--------------------------*/
-        global_6020_pitch.set -= remoter_DR16.ch1 * 20.0f / 660.0f;           // pitch轴设定值 
-        if(pitch_init == 1 && DJ_motor[5].ecd != 0)          
-        {
-          pitch_init = 0;
-          global_6020_pitch.set = global_6020_pitch.fdb;                       //pitch初始位置为当前位置
-        }
-        else
-        {
-          Limit(global_6020_pitch.set, 7450, 6100);                              //pitch轴限幅: 6100~7450
-        }
-    }
-    if(count_1 >= 2)
-    {
-        count_1 = 0;
-        /*------------------------------6020双环------------------------------------*/
-        /*-----------------------------yaw----------------------------------------*/
-        PID_calc(&global_6020_yaw_inside ,global_6020_yaw_inside.fdb , global_6020_yaw_inside.set); //yaw内环计算 (双环时使用)
-
-        /*---------------------------pitch-----------------------------------------*/
-        PID_calc(&global_6020_pitch ,global_6020_pitch.fdb , global_6020_pitch.set); //pitch轴计算
-
-    /*-----------主动保护程序------------------*/
-    if(remoter_DR16.sw1 != 2)
-    {
-        PID_clear(&global_6020_yaw_inside);
-        PID_clear(&global_6020_yaw_outside);
-        PID_clear(&global_6020_pitch);
-        pitch_init = 1;                 // 退出保护后重新同步目标值 pitch                 
-        gimbal_state.sync_flag = 1;     // 退出保护后重新同步目标值 yaw
-    }
-    }
-    /*------------遥控器断连保护-----------------------*/
-    if(remoter_DR16.connected == 0)   //检测遥控器是否断连
-    {
-        pitch_init = 1;                 // 退出保护后重新同步目标值 pitch                 
-        gimbal_state.sync_flag = 1;     // 退出保护后重新同步目标值 yaw
-        PID_clear(&global_6020_yaw_inside);
-        PID_clear(&global_6020_yaw_outside);
-        PID_clear(&global_6020_pitch);
-        PID_clear(&global_6020_pitch);
-    }
 }
 
-
-void HAL_FDCAN_RxFifo0Callback_global_task()
+void pitch_pid_update()
 {
-  /*--------------------------------------------------6020-------------------------------------------------*/
-  /*-------------------------------yaw-----------------------------------------------*/
-    global_6020_yaw_inside.fdb = DJ_motor[4].speed_rpm * 16384.0f / 320.0f;  //更新6020双环PID 内环的反馈值320映射到16384
-    /* yaw 外环反馈值已在 TIM 回调中由 IMU 解缠绕计算, 此处不再更新 */
+    if(IMU_init_OK == 0) return;  //判断IMU是否初始化
 
-    /*---------------------------------pitch---------------------------------------*/
-    global_6020_pitch.fdb = DJ_motor[5].ecd;  //更新6020双环PID 内环的反馈值
+
+    global_6020_pitch.set -= remoter_DR16.ch1 * PITCH_SEN / RC_MAX;           // pitch轴设定值 
+    global_6020_pitch.fdb = imu_to_ecd_pitch(imu_data.roll, PITCH_ECD_MAX, PITCH_ECD_MIN);    //反馈值更新
+    if(pitch_init == 1 && DJ_motor[5].ecd != 0)                         //复位或遥控器重连后
+    {
+      pitch_init = 0;
+      global_6020_pitch.set = global_6020_pitch.fdb;                       //pitch初始位置为当前位置
+    }
+    else
+    {
+      Limit(global_6020_pitch.set, PITCH_ECD_MAX, PITCH_ECD_MIN);     //pitch轴目标值限幅: 6100~7450
+    }
 }
-

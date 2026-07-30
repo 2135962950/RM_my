@@ -53,7 +53,10 @@ typedef struct
     float bias_est[3];    /* 在线零偏估计 (rad/s), 静止时动态更新 */
 } IMU_Data_t;
 
-/* 全局姿态数据 */
+//IMU初始化完成标志
+extern volatile uint8_t IMU_init_OK;
+
+/* 全局姿态数据 */ 
 extern IMU_Data_t imu_data;
 
 /*==============================================================================

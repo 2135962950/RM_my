@@ -26,7 +26,7 @@ extern osThreadId_t IMUTaskHandle;
 
 /* 全局姿态数据 */
 IMU_Data_t imu_data;
-
+volatile uint8_t IMU_init_OK = 0;
 /*==============================================================================
  * 模块私有静态变量
  *==============================================================================*/
@@ -52,7 +52,7 @@ void StartIMUTask(void *argument)
 {
     (void)argument;
     IMU_Init();
-
+    IMU_init_OK = 1; //IMU初始化完成
     for (;;)
     {
         osThreadFlagsWait(0x01, osFlagsWaitAny, osWaitForever);

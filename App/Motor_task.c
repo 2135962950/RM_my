@@ -36,7 +36,7 @@ void StartMotorTask(void *argument)
   (void)argument;  // 未使用参数
 
   /*--------------------------------------------------初始化--------------------------------------------------------*/
-  // vofa_init(); 
+  vofa_init(); 
   // can_filter_init();//can初始化
   /*-------------------------------------------pid初始化-----------------------------------------*/
 
@@ -49,25 +49,25 @@ void StartMotorTask(void *argument)
     // DJ_Motor_control(&hfdcan3TxFrame, DJ_GIMBAL_ALL_ID , global_6020_yaw_inside.out,global_6020_pitch.out,0,0);   //大疆0x1FE电机
     osDelay(2);
 
-    // 接收vofa数据
-    // while (Serial_ReadLine(line, sizeof(line))) 
-    // {
-    //     if (strncmp(line, "Kp:", 3) == 0) {
-    //         global_6020_yaw_outside.Kp = atof(line + 3);
-    //     } else if (strncmp(line, "Ki:", 3) == 0) {
-    //         global_6020_yaw_outside.Ki = atof(line + 3);
-    //     } else if (strncmp(line, "Kd:", 3) == 0) {
-    //         global_6020_yaw_outside.Kd = atof(line + 3);
-    //     }
-    //     // 要加别的命令，加 else if 即可
-    // }
+    // // 接收vofa数据
+    while (Serial_ReadLine(line, sizeof(line))) 
+    {
+        if (strncmp(line, "Kp:", 3) == 0) {
+            global_6020_pitch.Kp = atof(line + 3);
+        } else if (strncmp(line, "Ki:", 3) == 0) {
+            global_6020_pitch.Ki = atof(line + 3);
+        } else if (strncmp(line, "Kd:", 3) == 0) {
+            global_6020_pitch.Kd = atof(line + 3);
+        }
+        // 要加别的命令，加 else if 即可
+    }
 
     // 给vofa发送数据
-    // if(vofa_send_flag == 1)
-    // {    
-    //   vofa_send_flag = 0;
-    //   vofa_JustFloat(global_6020_yaw_outside.set , global_6020_yaw_outside.fdb);  //发送 设定值 和 反馈值
-    // }  
+    if(vofa_send_flag == 1)
+    {    
+      vofa_send_flag = 0;
+      vofa_JustFloat(global_6020_pitch.set , global_6020_pitch.fdb);  //发送 设定值 和 反馈值
+    }  
   }
 }
 
@@ -88,7 +88,7 @@ void HAL_TIM24_Callback_Motor_task()  //1ms
   {
     count_1 = 0;
   }
-  if(count_2 >= 50)
+  if(count_2 >= 10)
   {
     count_2 = 0;
     vofa_send_flag = 1;

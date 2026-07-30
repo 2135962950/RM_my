@@ -1,14 +1,14 @@
-#include "Chassis_task.h"
+#include "chassis_task.h"
 #include "cmsis_os2.h"
 #include "remote.h"
 #include "pid.h"
 #include "can_RT.h"
 
 float pid_3508_parm[3] = {9.4117, 0.2353, 0}; //PID参数
-static float vx,vy,w;  //底盘运动方向
-static float R = 0.075;    //车轮半径
-static float Lx = 0.28313 / 2.0;   //底盘中心到轮子的 纵向半轴距（前后方向的一半）
-static float Ly = 0.28275 / 2.0;   //底盘中心到轮子的 横向半轮距（左右方向的一半）
+// static float vx,vy,w;  //底盘运动方向
+
+
+ChassisState_t chassis_state = {0};   //底盘状态初始化
 
 void StartchassisTask(void *argument)
 {
@@ -47,22 +47,14 @@ void HAL_TIM24_Callback_chassis_task()  //1ms
     if(count_2 >= 2) //2ms
     {
         count_2 = 0;
-        vx = remoter_DR16.ch3;  //左边:上下
-        vy = -remoter_DR16.ch2;  //左边:左右
+        chassis_state.vx = remoter_DR16.ch3;  //左边:上下
+        chassis_state.vy = -remoter_DR16.ch2;  //左边:左右
         // w = -remoter_DR16.ch0;   //右边:左右
         /*-------------------------------目标值设定-------------------------------*/
-        pid_3508_single[0].set = (1/R) * ( vx - vy - (Lx + Ly) * w );  //左前轮
-        pid_3508_single[1].set = -(1/R) * ( vx + vy + (Lx + Ly) * w );  //右前轮
-        pid_3508_single[3].set = (1/R) * ( vx + vy - (Lx + Ly) * w );  //左后轮
-        pid_3508_single[2].set = -(1/R) * ( vx - vy + (Lx + Ly) * w );  //右后轮
-        if(remoter_DR16.sw1 != 2)
-        {
-            PID_clear(&pid_3508_single[0]);     //左前轮
-            PID_clear(&pid_3508_single[1]);     //右前轮
-            PID_clear(&pid_3508_single[3]);     //左后轮
-            PID_clear(&pid_3508_single[2]);     //右后轮
-
-        }
+        pid_3508_single[0].set = (1/R) * ( chassis_state.vx - chassis_state.vy - (Lx + Ly) * chassis_state.w );  //左前轮
+        pid_3508_single[1].set = -(1/R) * ( chassis_state.vx + chassis_state.vy + (Lx + Ly) * chassis_state.w );  //右前轮
+        pid_3508_single[3].set = (1/R) * ( chassis_state.vx + chassis_state.vy - (Lx + Ly) * chassis_state.w );  //左后轮
+        pid_3508_single[2].set = -(1/R) * ( chassis_state.vx - chassis_state.vy + (Lx + Ly) * chassis_state.w );  //右后轮
         /*----------------------------PID计算------------------------------------------*/
         PID_calc(&pid_3508_single[0] , pid_3508_single[0].fdb , pid_3508_single[0].set);
         PID_calc(&pid_3508_single[1] , pid_3508_single[1].fdb , pid_3508_single[1].set);
@@ -73,14 +65,7 @@ void HAL_TIM24_Callback_chassis_task()  //1ms
     {
         count_3 = 0;
     }
-
-    if(remoter_DR16.connected == 0) //遥控器在线检测
-    {
-        PID_clear(&pid_3508_single[0]);     //左前轮
-        PID_clear(&pid_3508_single[1]);     //右前轮
-        PID_clear(&pid_3508_single[3]);     //左后轮
-        PID_clear(&pid_3508_single[2]);     //右后轮
-    }
+    chassis_protect();
 
 }
 
@@ -93,3 +78,14 @@ void HAL_FDCAN_RxFifo0Callback_chassis_task(void)
   pid_3508_single[3].fdb = DJ_motor[3].speed_rpm;  //更新3508单环PID的反馈值
 }
 
+
+void chassis_protect()          //底盘保护
+{
+    if(remoter_DR16.connected == 0 || remoter_DR16.sw1 != 2)
+    {
+        PID_clear(&pid_3508_single[0]);     //左前轮
+        PID_clear(&pid_3508_single[1]);     //右前轮
+        PID_clear(&pid_3508_single[3]);     //左后轮
+        PID_clear(&pid_3508_single[2]);     //右后轮
+    }
+}
