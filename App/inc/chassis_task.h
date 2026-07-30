@@ -3,9 +3,11 @@
 
 #include "main.h"
 
-#define R   0.075     //车轮半径
-#define Lx  0.28313 / 2.0   //底盘中心到轮子的 纵向半轴距（前后方向的一半）   
-#define Ly  0.28275 / 2.0   //底盘中心到轮子的 横向半轮距（左右方向的一半）
+#define R           0.075          //车轮半径
+#define Lx          0.28313 / 2.0  //底盘中心到轮子的 纵向半轴距（前后方向的一半）
+#define Ly          0.28275 / 2.0  //底盘中心到轮子的 横向半轮距（左右方向的一半）
+#define CENTER_ECD  2714            //云台yaw编码器正向参考值(云台指向底盘正前方时的ecd)
+#define DEAD_ZONE   30              //底盘跟随PID的误差 死区
 
 void HAL_TIM24_Callback_chassis_task();  //1ms
 void HAL_FDCAN_RxFifo0Callback_chassis_task(void);
