@@ -157,3 +157,8 @@
 280	555	8071075452630229	All_project.elf	727cb505f77cbbd6
 104	2843	8071094690788533	CMakeFiles/All_project.dir/App/chassis_task.c.obj	c1fe0f6cb25ad780
 2844	4664	8071094718166948	All_project.elf	727cb505f77cbbd6
+22	286	8071129681944681	CMakeFiles/All_project.dir/App/global_task.c.obj	80f9c12b0e961133
+15	314	8071129681888575	CMakeFiles/All_project.dir/App/IMU_task.c.obj	a36106fc822a6404
+4	327	8071129681714160	CMakeFiles/All_project.dir/Bsp/bsp_IT_Mange.c.obj	98b0a348d892091c
+9	373	8071129681714160	CMakeFiles/All_project.dir/App/test_task.c.obj	1e50d353cdf3cab8
+373	707	8071129685431276	All_project.elf	727cb505f77cbbd6

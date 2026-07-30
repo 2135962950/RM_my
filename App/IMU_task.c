@@ -15,11 +15,87 @@
 #include "IMU_task.h"
 #include "BMI088driver.h"
 #include "cmsis_os2.h"
+#include "stm32h7xx_hal.h"
 #include <string.h>
 
 /* 圆周率常量 */
 #define PI      (3.14159265358979323846f)
 #define HALF_PI (1.57079632679489661923f)
+
+/*==============================================================================
+ * Flash 校准存储
+ *
+ * 首次启动校准 3 秒并存入 Flash, 之后启动直接加载 (0 秒)
+ * 格式: magic(4B) + offset[3](12B) + crc(4B) = 20B → 填充到 32B FlashWord
+ *==============================================================================*/
+typedef struct {
+    uint32_t magic;
+    float    gyro_offset[3];
+    uint32_t crc;
+} calib_data_t;
+
+static calib_data_t calib_buf __attribute__((aligned(32)));
+
+static uint32_t Calib_CRC32(const uint8_t *data, int len)
+{
+    uint32_t crc = 0xFFFFFFFF;
+    for (int i = 0; i < len; i++) {
+        crc ^= data[i];
+        for (int j = 0; j < 8; j++)
+            crc = (crc >> 1) ^ (0xEDB88320 & -(crc & 1));
+    }
+    return ~crc;
+}
+
+/* 从 Flash 加载, 返回 1=成功 */
+static int Calib_Load(float offset[3])
+{
+    const calib_data_t *p = (const calib_data_t *)CALIB_FLASH_ADDR;
+    if (p->magic != CALIB_MAGIC) return 0;
+    uint32_t crc = Calib_CRC32((const uint8_t *)p->gyro_offset, 12);
+    if (crc != p->crc) return 0;
+    offset[0] = p->gyro_offset[0];
+    offset[1] = p->gyro_offset[1];
+    offset[2] = p->gyro_offset[2];
+    return 1;
+}
+
+/* 写入 Flash, 返回 1=成功 */
+static int Calib_Save(const float offset[3])
+{
+    calib_buf.magic = CALIB_MAGIC;
+    calib_buf.gyro_offset[0] = offset[0];
+    calib_buf.gyro_offset[1] = offset[1];
+    calib_buf.gyro_offset[2] = offset[2];
+    calib_buf.crc = Calib_CRC32((const uint8_t *)calib_buf.gyro_offset, 12);
+
+    HAL_FLASH_Unlock();
+
+    FLASH_EraseInitTypeDef erase = {
+        .TypeErase = FLASH_TYPEERASE_SECTORS,
+        .Banks     = FLASH_BANK_1,
+        .Sector    = CALIB_FLASH_SECTOR,
+        .NbSectors = 1,
+    };
+    uint32_t err;
+    if (HAL_FLASHEx_Erase(&erase, &err) != HAL_OK) {
+        HAL_FLASH_Lock();
+        return 0;
+    }
+
+    uint32_t *src = (uint32_t *)&calib_buf;
+    for (int i = 0; i < 8; i++) {
+        if (HAL_FLASH_Program(FLASH_TYPEPROGRAM_FLASHWORD,
+                              CALIB_FLASH_ADDR + i * 4,
+                              (uint32_t)(src + i)) != HAL_OK) {
+            HAL_FLASH_Lock();
+            return 0;
+        }
+    }
+
+    HAL_FLASH_Lock();
+    return 1;
+}
 
 /* FreeRTOS 任务句柄 */
 extern osThreadId_t IMUTaskHandle;
@@ -242,7 +318,64 @@ void IMU_Init(void)
     gyro_lpf_state[1] = first_gyro[1];
     gyro_lpf_state[2] = first_gyro[2];
 
-    /* 陀螺仪零偏校准: 采集 GYRO_CALI_NUM 次取平均 */
+    /*------------------------------------------------------------------
+     * 陀螺仪零偏: 优先从 Flash 加载, 无效则重新校准并存入 Flash
+     *------------------------------------------------------------------*/
+    if (Calib_Load(imu_data.gyro_offset))
+    {
+        /* Flash 中有有效校准数据, 直接使用 (0 秒等待) */
+    }
+    else
+    {
+        /* 首次启动或数据无效: 执行校准 (需保持静止) */
+        imu_data.gyro_offset[0] = 0.0f;
+        imu_data.gyro_offset[1] = 0.0f;
+        imu_data.gyro_offset[2] = 0.0f;
+
+        for (cali_cnt = 0; cali_cnt < GYRO_CALI_NUM; cali_cnt++)
+        {
+            float raw_gyro[3], filtered_gyro[3];
+            BMI088_read(raw_gyro, imu_data.accel, &imu_data.temp);
+            apply_gyro_lpf(raw_gyro, filtered_gyro);
+            imu_data.gyro_offset[0] += filtered_gyro[0];
+            imu_data.gyro_offset[1] += filtered_gyro[1];
+            imu_data.gyro_offset[2] += filtered_gyro[2];
+            osDelay(1);
+        }
+
+        imu_data.gyro_offset[0] /= (float)GYRO_CALI_NUM;
+        imu_data.gyro_offset[1] /= (float)GYRO_CALI_NUM;
+        imu_data.gyro_offset[2] /= (float)GYRO_CALI_NUM;
+
+        /* 存入 Flash, 下次启动直接复用 */
+        Calib_Save(imu_data.gyro_offset);
+    }
+
+    /* 初始在线零偏 = 校准值 */
+    imu_data.bias_est[0] = imu_data.gyro_offset[0];
+    imu_data.bias_est[1] = imu_data.gyro_offset[1];
+    imu_data.bias_est[2] = imu_data.gyro_offset[2];
+
+    /* 初始化陀螺仪输出 */
+    imu_data.gyro[0] = 0.0f;
+    imu_data.gyro[1] = 0.0f;
+    imu_data.gyro[2] = 0.0f;
+
+    /* 静止检测将在首次 IMU_Update 时自动初始化 */
+    gyro_ema_ready = 0;
+    stationary_cnt = 0;
+    stationary_flag = 0;
+}
+
+/*==============================================================================
+ * 强制重新校准 (用户可在需要时调用, 如温度剧变后)
+ *
+ * 重新执行 3 秒校准并更新 Flash, 校准期间机器人必须静止
+ *==============================================================================*/
+void IMU_ForceRecalibrate(void)
+{
+    uint16_t cali_cnt;
+
     imu_data.gyro_offset[0] = 0.0f;
     imu_data.gyro_offset[1] = 0.0f;
     imu_data.gyro_offset[2] = 0.0f;
@@ -262,20 +395,11 @@ void IMU_Init(void)
     imu_data.gyro_offset[1] /= (float)GYRO_CALI_NUM;
     imu_data.gyro_offset[2] /= (float)GYRO_CALI_NUM;
 
-    /* 初始在线零偏 = 启动校准值 */
     imu_data.bias_est[0] = imu_data.gyro_offset[0];
     imu_data.bias_est[1] = imu_data.gyro_offset[1];
     imu_data.bias_est[2] = imu_data.gyro_offset[2];
 
-    /* 初始化陀螺仪输出 */
-    imu_data.gyro[0] = 0.0f;
-    imu_data.gyro[1] = 0.0f;
-    imu_data.gyro[2] = 0.0f;
-
-    /* 静止检测将在首次 IMU_Update 时自动初始化 */
-    gyro_ema_ready = 0;
-    stationary_cnt = 0;
-    stationary_flag = 0;
+    Calib_Save(imu_data.gyro_offset);
 }
 
 /*==============================================================================

@@ -7,8 +7,16 @@
  * 采样与校准参数
  *==============================================================================*/
 #define IMU_SAMPLE_FREQ        (1000.0f)   /* 采样频率 Hz */
-#define GYRO_CALI_NUM          (5000)      /* 陀螺仪零偏校准采样次数 (5秒) */
+#define GYRO_CALI_DURATION_S   (3)         /* 校准时长 (秒), 仅首次或强制时执行 */
+#define GYRO_CALI_NUM          (GYRO_CALI_DURATION_S * 1000)  /* 校准采样次数 */
 #define GRAVITY                (9.81f)     /* 重力加速度 m/s^2 */
+
+/*==============================================================================
+ * Flash 校准存储 (STM32H723 最后扇区 0x080E0000)
+ *==============================================================================*/
+#define CALIB_FLASH_ADDR       0x080E0000
+#define CALIB_FLASH_SECTOR     FLASH_SECTOR_7
+#define CALIB_MAGIC            0x494D5543  /* "IMUC" */
 
 /*==============================================================================
  * 陀螺仪低通滤波器 (1阶 IIR, fc≈80Hz @ 1kHz)
@@ -63,6 +71,7 @@ extern IMU_Data_t imu_data;
  * 函数声明
  *==============================================================================*/
 void IMU_Init(void);
+void IMU_ForceRecalibrate(void);
 void HAL_TIM24_Callback_IMU_task(void);
 void IMU_Update(void);
 void QuaternionToEuler(void);
