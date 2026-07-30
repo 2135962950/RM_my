@@ -5,6 +5,25 @@
 #include "can_RT.h"
 #include "global_task.h"
 
+
+ChassisState_t chassis_state = {0};   //底盘状态初始化
+
+void StartchassisTask(void *argument)
+{
+    (void)argument;
+    /*------------------------------电机PID初始化------------------------------*/
+    chassis_init();
+    // chassis_state.mode = ALONE_MODE;
+    for(;;)
+    {
+        DJ_Motor_control(&hfdcan2TxFrame, DJ_CHASSIS_ALL_ID , pid_chassis_3508[0].out,
+                                                              pid_chassis_3508[1].out,
+                                                              pid_chassis_3508[2].out,
+                                                              pid_chassis_3508[3].out);   //大疆0x200电机
+        osDelay(2);
+    }
+}
+
 /* 快速 sin/cos (多项式逼近, 误差 ~5e-6 rad) */
 static float fast_sinf(float x)
 {
@@ -27,24 +46,6 @@ static float fast_cosf(float x)
     return fast_sinf(x + 1.57079632679f);
 }
 
-
-ChassisState_t chassis_state = {0};   //底盘状态初始化
-
-void StartchassisTask(void *argument)
-{
-    (void)argument;
-    /*------------------------------电机PID初始化------------------------------*/
-    chassis_init();
-    // chassis_state.mode = ALONE_MODE;
-    for(;;)
-    {
-        DJ_Motor_control(&hfdcan2TxFrame, DJ_CHASSIS_ALL_ID , pid_chassis_3508[0].out,
-                                                              pid_chassis_3508[1].out,
-                                                              pid_chassis_3508[2].out,
-                                                              pid_chassis_3508[3].out);   //大疆0x200电机
-        osDelay(2);
-    }
-}
 
 
 void HAL_TIM24_Callback_chassis_task()  //1ms
@@ -148,23 +149,23 @@ void chassis_calculate()    //底盘运动学解算
     {
         case ALONE_MODE:    //独立模式
         {
-            chassis_state.vx = remoter_DR16.ch3;  //左边:上下
-            chassis_state.vy = -remoter_DR16.ch2;  //左边:左右
-            chassis_state.w = remoter_DR16.roll;   //右边:左右
+            chassis_state.vx = remoter_DR16.ch3 * RC_SEN_JOY;  //左边:上下
+            chassis_state.vy = -remoter_DR16.ch2 * RC_SEN_JOY;  //左边:左右
+            chassis_state.w = remoter_DR16.roll * RC_SEN_ROLL;   //ROLL滑轮
             break;
         }
         case FOLLOW_MODE:    //跟随模式 
         {
-            chassis_state.vx = remoter_DR16.ch3;  //左边:上下
-            chassis_state.vy = -remoter_DR16.ch2;  //左边:左右
+            chassis_state.vx = remoter_DR16.ch3 * RC_SEN_JOY;  //左边:上下
+            chassis_state.vy = -remoter_DR16.ch2 * RC_SEN_JOY;  //左边:左右
             chassis_state.w = -pid_chassis_follow.out;   //转速为 跟随PID的输出
             break;
         }
         case ROTATION_MODE:     //旋转模式
         {
             /* 遥控器速度: 云台正方向为平移正方向 */
-            float vx_gimbal = remoter_DR16.ch3;          //云台坐标系 前后
-            float vy_gimbal = -remoter_DR16.ch2;         //云台坐标系 左右
+            float vx_gimbal = remoter_DR16.ch3 * RC_SEN_JOY;          //云台坐标系 前后
+            float vy_gimbal = -remoter_DR16.ch2 * RC_SEN_JOY;         //云台坐标系 左右
 
             /* 云台相对底盘的偏转角(编码器) */
             float delta_ecd = (float)DJ_motor[4].ecd - CENTER_ECD;

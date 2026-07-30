@@ -6,6 +6,8 @@
 #define R           0.075          //车轮半径
 #define Lx          0.28313 / 2.0  //底盘中心到轮子的 纵向半轴距（前后方向的一半）
 #define Ly          0.28275 / 2.0  //底盘中心到轮子的 横向半轮距（左右方向的一半）
+#define RC_SEN_JOY  0.5f           //遥控器摇杆灵敏度
+#define RC_SEN_ROLL 1.0f           //遥控器ROLL滑轮灵敏度
 #define CENTER_ECD  2714            //云台yaw编码器正向参考值(云台指向底盘正前方时的ecd)
 #define DEAD_ZONE   30              //底盘跟随PID的误差 死区
 
@@ -24,11 +26,10 @@ typedef struct
 {
     chassis_mode mode;   //底盘模式
     float vx;       //速度 x
-    float vy;       //速度 y
+    float vy;       //速度 y 
     float w;        //转速 w
     float current_ecd;  //位置云台yaw电机编码器位置
 }ChassisState_t;
-
 
 void chassis_init();    //底盘初始化
 void chassis_protect();   //底盘保护
